@@ -1,167 +1,119 @@
-# AI-Based Plant Leaf Disease Detection Using Deep Learning
+# KrishiAI — Smart Plant Health Assistant (AI-Based Plant Leaf Disease Detection)
 
-A student project implementing plant-leaf image classification with **MobileNetV2 transfer learning**, TensorFlow/Keras, and Streamlit.
+**Healthy Crops. Smarter Farming. Better Future.**  
+**ಆರೋಗ್ಯಕರ ಬೆಳೆಗಳು. ಸ್ಮಾರ್ಟ್ ಕೃಷಿ. ಉತ್ತಮ ಭವಿಷ್ಯ.**
 
-> This repository includes the trained field-adapted model and evaluation evidence, but not the datasets. The reported results cover an internal PlantVillage test set and a small 20-image PlantDoc grape test set; see `outputs/metrics.json` and the limitations below before interpreting them. Never present these results as a guarantee of field reliability.
+KrishiAI is a farmer-friendly, bilingual (**English & ಕನ್ನಡ**) plant leaf disease detection platform built with **Streamlit**, **TensorFlow/Keras**, **MobileNetV2**, and **Transfer Learning**. It enables farmers and agricultural users to upload a plant leaf photograph, receive instant AI-assisted disease predictions across **38 plant health classes (14 crops)**, and view simple symptom, cause, treatment, and prevention guidance.
 
-## 1. Method
+> **Evaluation Scope:** This repository includes the trained field-adapted MobileNetV2 model (`models/plant_disease_mobilenetv2.keras`) and evaluation outputs (`outputs/metrics.json`, `outputs/classification_report.txt`, `outputs/confusion_matrix.png`), but not the raw PlantVillage/PlantDoc image datasets. Reported metrics cover an internal PlantVillage test set (8,146 images, **97.07%** accuracy) and a small external PlantDoc grape test set (20 images, **75.0%** accuracy). AI predictions are advisory and not a guaranteed diagnosis.
 
-1. Read labelled images from class-specific folders.
-2. Split images into training (70%), validation (15%), and test (15%) partitions using stratification.
-3. Resize images to 224 × 224 RGB.
-4. Apply training-only augmentation (flip, rotation, zoom, contrast).
-5. Use ImageNet-pretrained MobileNetV2 as the feature extractor.
-6. Train a new classification head, then fine-tune selected upper layers.
-7. Evaluate on the held-out internal test set.
-8. Optionally evaluate externally on PlantDoc after mapping its folder names to training class names.
-9. Display predictions and available evaluation outputs in Streamlit.
+---
 
-## 2. Dataset layout
+## Key Features
 
-Use image-folder format:
+- **Bilingual Interface (English & ಕನ್ನಡ):** Full UI, navigation, instructions, disease names, symptoms, causes, treatment, prevention tips, and error messages in both English and Kannada (`Inter` + `Noto Sans Kannada`).
+- **Light & Dark Mode:** Accessible forest-green Light Mode and deep-forest Dark Mode persisted across navigation and refreshes.
+- **Farmer-Friendly Disease Detection:** Drag-and-drop image upload (`JPG`, `JPEG`, `PNG` up to 10 MB), image preview, clear photo tips, progress indicator, and double-submit protection.
+- **Structured Prediction Results:** Health status badge (Healthy / Disease Detected / Low Confidence), confidence progress bar, 5-part guidance (Disease Information, Symptoms, Possible Causes, Recommended Treatment, Prevention Tips), Top 3 AI matches, downloadable `.txt` report, and print support.
+- **Model Performance Dashboard:** Real internal vs. external evaluation metrics, grouped comparison chart, searchable per-class precision/recall/F1 table, and confusion matrix.
+- **Responsive Design:** Works cleanly across desktop, tablet, and mobile screens.
 
-```text
-data/
-  plantvillage/
-    class_one/
-      image001.jpg
-    class_two/
-      image002.jpg
-  plantdoc/
-    plantdoc_folder_one/
-    plantdoc_folder_two/
-```
+---
 
-The actual PlantVillage class folders are discovered automatically. The model class list is saved to `models/class_names.json`.
+## Working Procedure
 
-PlantDoc labels often differ from PlantVillage labels. `plantdoc_class_map.json` contains only the two grape labels used for field adaptation: generic grape leaves are treated as healthy, and grape black rot maps to the matching PlantVillage class. Do not force a mapping if the disease categories are not genuinely equivalent.
+### 1. End-to-End System Workflow (How KrishiAI Works)
+1. **Image Acquisition:** The user captures or selects a clear, well-lit photograph of a single plant leaf (`JPG`, `JPEG`, or `PNG`, max 10 MB).
+2. **Preprocessing:** `utils.load_rgb_image()` opens the image in RGB mode and resizes it to `224 × 224` pixels using bilinear resampling to match MobileNetV2's input shape.
+3. **Deep Learning Inference:** The preprocessed image tensor `(1, 224, 224, 3)` is passed to the trained **MobileNetV2** transfer-learning model (`models/plant_disease_mobilenetv2.keras`), which outputs probability scores across all 38 classes in `models/class_names.json`.
+4. **Result Interpretation & Guidance:** The top-ranked class and confidence percentage are displayed alongside Top-3 matches. If confidence is below `60%`, a low-confidence warning is shown. `i18n.py` maps the predicted class to farmer-friendly English/Kannada guidance (symptoms, possible causes, recommended treatment, and prevention tips).
+5. **Report Export:** The user can download a text summary (`krishiai_plant_report.txt`), print the report, or reset to analyze another leaf.
 
-For a fair external evaluation, use a PlantDoc image set that has not been used for training or tuning. PlantVillage and PlantDoc can differ in image conditions and class taxonomy.
+### 2. Farmer Usage Procedure (5 Simple Steps)
+1. **Take a photograph** of the plant leaf in natural daylight.
+2. **Upload the photograph** on the **Disease Detection** page.
+3. **Click Detect Disease** (`ರೋಗವನ್ನು ಪತ್ತೆಹಚ್ಚಿ`).
+4. **View the AI prediction** and confidence score.
+5. **Read the recommended treatment and prevention tips** (and consult a local agricultural specialist for severe or spreading symptoms).
 
-## 3. Install (Windows PowerShell)
+---
 
-Python 3.10 or 3.11 is recommended for broad TensorFlow compatibility.
+## Local Setup & Run Instructions (Windows PowerShell)
+
+Python **3.10 or 3.11** is recommended for TensorFlow compatibility.
 
 ```powershell
+# 1. Clone the repository
+git clone https://github.com/sagargrao/krushiai.git
+cd krushiai
+
+# 2. Create and activate a virtual environment
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
+
+# 3. Install runtime dependencies
 python -m pip install --upgrade pip
-pip install -r requirements-train.txt
+pip install -r requirements.txt
+
+# 4. Run the KrishiAI web application
+python -m streamlit run app.py
 ```
 
-If `py -3.11` is unavailable, install a supported Python version and create the environment with `python -m venv .venv`.
+Open the local URL printed by Streamlit (typically `http://localhost:8501`) in your browser.
 
-## 4. Train
+---
 
-Place PlantVillage training images under `data/plantvillage/`, then run:
+## Model Training & Evaluation (Optional)
 
-```powershell
-python train.py
-```
+If you want to retrain or re-evaluate the model on your own PlantVillage / PlantDoc datasets:
 
-Optional custom dataset path and epoch counts:
+1. Install training dependencies:
+   ```powershell
+   pip install -r requirements-train.txt
+   ```
+2. Place PlantVillage class folders under `data/plantvillage/<class_name>/image.jpg` and run:
+   ```powershell
+   python train.py
+   ```
+   Optional custom dataset path and epoch counts:
+   ```powershell
+   python train.py --data "D:\datasets\PlantVillage" --epochs-head 12 --epochs-fine 8
+   ```
+3. Evaluate on the held-out internal test split (and optionally PlantDoc):
+   ```powershell
+   python evaluate.py
+   python evaluate.py --skip-plantdoc
+   python evaluate.py --plantdoc "D:\datasets\PlantDoc"
+   ```
+4. Field adaptation on PlantDoc grape images + PlantVillage replay:
+   ```powershell
+   python adapt_plantdoc.py
+   ```
 
-```powershell
-python train.py --data "D:\datasets\PlantVillage" --epochs-head 12 --epochs-fine 8
-```
+---
 
-To build the model without downloading ImageNet weights (not recommended for the main experiment):
-
-```powershell
-python train.py --no-pretrained
-```
-
-The first normal run may download ImageNet weights and requires an internet connection. Training time depends on dataset size and hardware.
-
-Generated files:
-- `models/plant_disease_mobilenetv2.keras`
-- `models/class_names.json`
-- `outputs/data_split.csv`
-- `outputs/training_curves.png`
-
-## 5. Evaluate
-
-```powershell
-python evaluate.py
-```
-
-For the downloaded PlantDoc archive, evaluate only its untouched test split:
-
-```powershell
-python evaluate.py --plantdoc "data\plantdoc-source\PlantDoc-Dataset-master\test"
-```
-
-Skip external PlantDoc evaluation:
-
-```powershell
-python evaluate.py --skip-plantdoc
-```
-
-Or specify its directory:
-
-```powershell
-python evaluate.py --plantdoc "D:\datasets\PlantDoc"
-```
-
-Generated files:
-- `outputs/metrics.json`
-- `outputs/classification_report.txt`
-- `outputs/confusion_matrix.png`
-
-The evaluation script reports internal test metrics separately from PlantDoc external metrics. PlantDoc is evaluated only for classes that have been explicitly mapped in `plantdoc_class_map.json`.
-
-## 5. Adapt to grape field photos
-
-The PlantDoc archive should be extracted to `data/plantdoc-source/PlantDoc-Dataset-master/`, preserving its official `train/` and `test/` folders. Adapt the classifier using only PlantDoc's training split and balanced PlantVillage replay:
-
-```powershell
-python adapt_plantdoc.py
-```
-
-The script holds out part of PlantDoc's training split for validation, leaves the official test split untouched, and writes a candidate model to `models/plant_disease_mobilenetv2_field_candidate.keras` with results in `outputs/plantdoc_adaptation.json`. Review the held-out results before replacing the production model. This small external test set is useful for detecting the original domain error but is not a guarantee of field reliability.
-
-The current app uses the field-adapted checkpoint at `models/plant_disease_mobilenetv2.keras`; the original PlantVillage-only checkpoint is preserved as `models/plant_disease_mobilenetv2_plantvillage.keras`.
-
-## 6. Run the application
-
-```powershell
-streamlit run app.py
-```
-
-The browser opens the local Streamlit interface. Upload a clear JPG or PNG leaf photograph and click **Analyse image**.
-
-## 7. Project files
+## Project Structure
 
 | File | Purpose |
 |---|---|
-| `app.py` | Streamlit UI and image prediction |
-| `train.py` | Dataset split, transfer learning, fine-tuning |
-| `model.py` | MobileNetV2 architecture |
-| `evaluate.py` | Internal and optional external evaluation |
-| `utils.py` | Dataset discovery, image loading, JSON helpers |
-| `config.py` | Paths and hyperparameters |
-| `plantdoc_class_map.json` | Explicit PlantDoc-to-training class mapping |
-| `requirements.txt` | Runtime dependencies |
-| `requirements-train.txt` | Training dependencies |
+| `app.py` | Main KrishiAI Streamlit application, navigation, MobileNetV2 inference & UI |
+| `i18n.py` | English & Kannada translations, crop/disease formatters, and structured care guidance |
+| `styles.py` | Light/Dark theme tokens, responsive CSS, and inline SVG graphics |
+| `config.py` | Paths, image size (`224×224`), and training hyperparameters |
+| `utils.py` | Dataset discovery, RGB image loading/resizing, and JSON helpers |
+| `model.py` | MobileNetV2 transfer-learning architecture |
+| `train.py` | Stratified train/val/test split, training, and fine-tuning |
+| `evaluate.py` | Internal PlantVillage and external PlantDoc evaluation |
+| `adapt_plantdoc.py` | Field-adaptation script for PlantDoc grape images |
+| `models/` | Trained `.keras` checkpoints and `class_names.json` (38 classes) |
+| `outputs/` | `metrics.json`, `classification_report.txt`, `confusion_matrix.png`, `plantdoc_adaptation.json` |
+| `requirements.txt` | Runtime dependencies for the Streamlit web app |
+| `requirements-train.txt` | Full training and evaluation dependencies |
 
-## 8. Notes and limitations
+---
 
-- The model predicts only the categories present in the training folders.
-- A confidence score is not a calibrated probability or a guarantee of diagnosis.
-- Image-only classification can be affected by lighting, background, camera quality, cultivar, growth stage, and disease similarity.
-- External PlantDoc evaluation must use a defensible class mapping and report the number of evaluated images.
-- Do not claim a metric until it has been produced by running evaluation on the actual held-out data.
-- For research-quality evaluation, ensure near-duplicate images do not cross dataset splits. This starter project removes unreadable images but does not perform perceptual duplicate detection.
-- Review dataset licenses and attribution requirements before redistributing data.
+## Limitations & Disclaimer
 
-## 9. Troubleshooting
-
-**Model not found:** Run `python train.py` first.
-
-**Dataset folder not found:** Check that each class is a subfolder of `data/plantvillage`.
-
-**Only one class detected:** Ensure at least two class subfolders contain supported image files.
-
-**PlantDoc says no mapped classes:** Edit `plantdoc_class_map.json` using exact class names from `models/class_names.json`.
-
-**TensorFlow installation issue:** Use Python 3.10 or 3.11 in a fresh virtual environment and install the pinned-compatible TensorFlow release available for your OS.
+- The model only predicts among the 38 plant-health categories present in `models/class_names.json`.
+- A confidence score is not a guaranteed diagnosis; lighting, blur, background clutter, and camera quality can affect predictions.
+- Always consult a local agricultural specialist or extension officer before applying chemical treatments.

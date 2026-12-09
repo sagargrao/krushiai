@@ -1,130 +1,721 @@
-"""Streamlit interface for plant leaf disease classification."""
+"""KrishiAI — Smart Plant Health Assistant (Streamlit Application)."""
 import json
-from pathlib import Path
+import re
+from io import BytesIO
+
 import numpy as np
-import streamlit as st
-import tensorflow as tf
 import pandas as pd
+import streamlit as st
+import streamlit.components.v1 as components
+import tensorflow as tf
 
-from config import MODEL_PATH, CLASS_NAMES_PATH, IMAGE_SIZE, METRICS_PATH, CONFUSION_MATRIX_PATH, TRAINING_CURVES_PATH
-from utils import load_rgb_image, load_class_names
+from config import (
+    CLASS_NAMES_PATH,
+    CLASSIFICATION_REPORT_PATH,
+    CONFUSION_MATRIX_PATH,
+    METRICS_PATH,
+    MODEL_PATH,
+    TRAINING_CURVES_PATH,
+)
+from i18n import CROPS_LIST, TRANSLATIONS, disease_label, treatment_for
+from styles import LEAF_LOGO_SVG, UPLOAD_LEAF_SVG, build_css, get_theme_colors
+from utils import load_class_names, load_rgb_image
 
-st.set_page_config(page_title="Plant Disease Detection", page_icon="🌿", layout="wide")
+MAX_FILE_BYTES = 10 * 1024 * 1024
 
-st.markdown("""
-<style>
-.main {background: #f7faf7;}
-.block-container {padding-top: 2rem;}
-h1, h2, h3 {color: #174d2a;}
-[data-testid="stMetric"] {background: white; padding: 14px; border-radius: 12px;}
-</style>
-""", unsafe_allow_html=True)
+st.set_page_config(
+    page_title="KrishiAI — Smart Plant Health Assistant",
+    page_icon="🌿",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 
+# ---------------------------------------------------------------------------
+# Session state initialization & URL query-param persistence
+# ---------------------------------------------------------------------------
+if "language" not in st.session_state:
+    qp_lang = st.query_params.get("lang", "en")
+    st.session_state.language = qp_lang if qp_lang in ("en", "kn") else "en"
+if "theme" not in st.session_state:
+    qp_theme = st.query_params.get("theme", "light")
+    st.session_state.theme = qp_theme if qp_theme in ("light", "dark") else "light"
+if "page" not in st.session_state:
+    qp_page = st.query_params.get("page", "home")
+    st.session_state.page = qp_page if qp_page in ("home", "detect", "performance", "about") else "home"
+if "uploaded_bytes" not in st.session_state:
+    st.session_state.uploaded_bytes = None
+if "uploaded_name" not in st.session_state:
+    st.session_state.uploaded_name = None
+if "uploader_key" not in st.session_state:
+    st.session_state.uploader_key = 0
+if "prediction" not in st.session_state:
+    st.session_state.prediction = None
+if "is_predicting" not in st.session_state:
+    st.session_state.is_predicting = False
+
+
+def set_language(next_lang: str):
+    st.session_state.language = next_lang
+    st.query_params["lang"] = next_lang
+
+
+def set_theme(next_theme: str):
+    st.session_state.theme = next_theme
+    st.query_params["theme"] = next_theme
+
+
+def go(next_page: str):
+    st.session_state.page = next_page
+    st.query_params["page"] = next_page
+
+
+def reset_upload():
+    st.session_state.uploaded_bytes = None
+    st.session_state.uploaded_name = None
+    st.session_state.prediction = None
+    st.session_state.is_predicting = False
+    st.session_state.uploader_key += 1
+
+
+lang = st.session_state.language
+dark = st.session_state.theme == "dark"
+T = TRANSLATIONS[lang]
+colors = get_theme_colors(dark)
+
+st.markdown(build_css(dark), unsafe_allow_html=True)
+
+# ---------------------------------------------------------------------------
+# Model & artifact loading (cached)
+# ---------------------------------------------------------------------------
 @st.cache_resource
-def load_artifacts(model_modified_ns, classes_modified_ns):
+def load_artifacts(model_mtime, class_mtime):
     if not MODEL_PATH.exists() or not CLASS_NAMES_PATH.exists():
         return None, None
-    model = tf.keras.models.load_model(MODEL_PATH)
-    classes = load_class_names(CLASS_NAMES_PATH)
-    return model, classes
+    loaded_model = tf.keras.models.load_model(MODEL_PATH)
+    names = load_class_names(CLASS_NAMES_PATH)
+    return loaded_model, names
 
-def predict(model, image_array):
-    batch = np.expand_dims(image_array, axis=0).astype(np.float32)
-    probabilities = model.predict(batch, verbose=0)[0]
-    order = np.argsort(probabilities)[::-1]
-    return [(classes_idx, float(probabilities[classes_idx])) for classes_idx in order]
 
-st.title("🌿 AI-Based Plant Leaf Disease Detection")
-st.caption("MobileNetV2 • Transfer Learning • Streamlit")
+@st.cache_data
+def load_metrics_data():
+    if not METRICS_PATH.exists():
+        return {}
+    with METRICS_PATH.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@st.cache_data
+def load_per_class_report():
+    if not CLASSIFICATION_REPORT_PATH.exists():
+        return pd.DataFrame()
+    rows = []
+    pattern = re.compile(r"^\s*(.+?)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+)\s*$")
+    with CLASSIFICATION_REPORT_PATH.open("r", encoding="utf-8") as f:
+        for line in f:
+            if "PLANTDOC EXTERNAL SET" in line:
+                break
+            m = pattern.match(line)
+            if m:
+                cls_name, prec, rec, f1, sup = m.groups()
+                if cls_name in ("macro avg", "weighted avg"):
+                    continue
+                rows.append({
+                    "raw_class": cls_name,
+                    "Precision": float(prec) * 100,
+                    "Recall": float(rec) * 100,
+                    "F1 Score": float(f1) * 100,
+                    "Support": int(sup),
+                })
+    return pd.DataFrame(rows)
+
+
 model_mtime = MODEL_PATH.stat().st_mtime_ns if MODEL_PATH.exists() else None
-classes_mtime = CLASS_NAMES_PATH.stat().st_mtime_ns if CLASS_NAMES_PATH.exists() else None
-model, class_names = load_artifacts(model_mtime, classes_mtime)
+class_mtime = CLASS_NAMES_PATH.stat().st_mtime_ns if CLASS_NAMES_PATH.exists() else None
+model, class_names = load_artifacts(model_mtime, class_mtime)
 
-with st.sidebar:
-    st.header("Project")
-    st.write("Upload a plant leaf photograph to receive a model-based class prediction.")
-    page = st.radio("Navigate", ["Disease diagnosis", "Model performance", "About"])
+# ---------------------------------------------------------------------------
+# Top Navigation Bar (2-tier clean layout so nothing truncates in EN or KN)
+# ---------------------------------------------------------------------------
+top_cols = st.columns([4.5, 1.8, 1.35, 1.55], vertical_alignment="center")
+with top_cols[0]:
+    st.markdown(
+        f'<div class="brand-wrap"><div class="brand-mark">{LEAF_LOGO_SVG}</div>'
+        f'<div><div class="brand-title">{T["brand"]}</div>'
+        f'<div class="brand-sub">{T["brand_sub"]}</div></div></div>',
+        unsafe_allow_html=True,
+    )
 
-if model is None:
-    st.warning("A trained model was not found. Train the model first using `python train.py`.")
-    st.code("python train.py\npython evaluate.py\nstreamlit run app.py", language="bash")
-    st.stop()
+with top_cols[1]:
+    lang_btn_label = "🇮🇳 ಕನ್ನಡ" if lang == "en" else "🇬🇧 English"
+    if st.button(lang_btn_label, key="lang_toggle", use_container_width=True):
+        set_language("kn" if lang == "en" else "en")
+        st.rerun()
 
-if page == "Disease diagnosis":
-    st.subheader("Upload a leaf image")
-    uploaded = st.file_uploader("Choose a JPG, JPEG, or PNG image", type=["jpg", "jpeg", "png"])
-    if uploaded:
-        try:
-            image = load_rgb_image(uploaded)
-            left, right = st.columns([1, 1])
-            with left:
-                st.image(image.astype("uint8"), caption="Uploaded leaf image", use_container_width=True)
-            with right:
-                if st.button("Analyse image", type="primary", use_container_width=True):
-                    with st.spinner("Analysing image..."):
-                        batch = np.expand_dims(image, axis=0)
-                        probs = model.predict(batch, verbose=0)[0]
-                        ranked = np.argsort(probs)[::-1]
-                        best = int(ranked[0])
-                        confidence = float(probs[best])
-                    st.success(f"Predicted class: **{class_names[best]}**")
-                    st.metric("Model confidence", f"{confidence*100:.2f}%")
-                    if confidence < 0.60:
-                        st.warning("Low-confidence prediction. Try a clearer image or consult an agricultural expert.")
-                    st.write("Top predictions")
-                    table = pd.DataFrame({
-                        "Class": [class_names[int(i)] for i in ranked[:3]],
-                        "Probability": [f"{probs[i]*100:.2f}%" for i in ranked[:3]]
-                    })
-                    st.dataframe(table, hide_index=True, use_container_width=True)
-                    st.caption("Confidence is the model's predicted probability, not a guarantee of diagnosis.")
-        except ValueError as exc:
-            st.error(str(exc))
-    else:
-        st.info("For best results, use a clear, well-lit image with the leaf visible.")
+with top_cols[2]:
+    theme_btn_label = f"🌙 {T['theme_dark']}" if not dark else f"☀️ {T['theme_light']}"
+    if st.button(theme_btn_label, key="theme_toggle", use_container_width=True):
+        set_theme("dark" if not dark else "light")
+        st.rerun()
 
-elif page == "Model performance":
-    st.subheader("Evaluation results")
-    if METRICS_PATH.exists():
-        with METRICS_PATH.open(encoding="utf-8") as f:
-            metrics = json.load(f)
-        internal = metrics.get("internal_test", {})
-        if "accuracy" in internal:
-            a, b, c, d = st.columns(4)
-            a.metric("Accuracy", f"{internal['accuracy']*100:.2f}%")
-            b.metric("Macro precision", f"{internal['macro_precision']*100:.2f}%")
-            c.metric("Macro recall", f"{internal['macro_recall']*100:.2f}%")
-            d.metric("Macro F1", f"{internal['macro_f1']*100:.2f}%")
-        field_test = metrics.get("plantdoc_external", {})
-        if "accuracy" in field_test:
-            st.subheader("Field-photo test (PlantDoc)")
-            st.metric(
-                "Accuracy",
-                f"{field_test['accuracy']*100:.1f}%",
-                help=f"{field_test.get('images_evaluated', 0)} held-out PlantDoc grape images"
+with top_cols[3]:
+    if st.button(T["get_started"], key="nav_cta", type="primary", use_container_width=True):
+        go("detect")
+        st.rerun()
+
+pcols = st.columns([1.05, 1.35, 1.75, 0.95])
+pages = [
+    ("home", f"🏠 {T['home']}"),
+    ("detect", f"🔬 {T['detect']}"),
+    ("performance", f"📊 {T['performance']}"),
+    ("about", f"ℹ️ {T['about']}"),
+]
+for col, (pid, plabel) in zip(pcols, pages):
+    btn_type = "primary" if st.session_state.page == pid else "secondary"
+    if col.button(plabel, key=f"nav_{pid}", type=btn_type, use_container_width=True):
+        go(pid)
+        st.rerun()
+
+st.markdown('<div class="nav-divider"></div>', unsafe_allow_html=True)
+
+# ---------------------------------------------------------------------------
+# Report helper
+# ---------------------------------------------------------------------------
+def build_report_text(display_name: str, confidence_pct: float, status_text: str, category_text: str, guide: dict) -> str:
+    return (
+        f"KrishiAI - {T['brand_sub']}\n"
+        f"========================================\n"
+        f"{T['result']}: {display_name}\n"
+        f"{T['health_status']}: {status_text}\n"
+        f"{T['disease_category']}: {category_text}\n"
+        f"{T['confidence']}: {confidence_pct:.2f}%\n\n"
+        f"{T['symptoms']}:\n{guide['symptoms']}\n\n"
+        f"{T['causes']}:\n{guide['causes']}\n\n"
+        f"{T['treatment']}:\n{guide['treatment']}\n\n"
+        f"{T['prevention']}:\n{guide['prevention']}\n\n"
+        f"Note: {T['disclaimer']}\n"
+    )
+
+
+# ---------------------------------------------------------------------------
+# PAGE 1: HOME
+# ---------------------------------------------------------------------------
+page = st.session_state.page
+
+if page == "home":
+    st.markdown(
+        f"""
+        <div class="hero-box">
+            <div class="hero-badge">🌱 {T["hero_badge"]}</div>
+            <div class="hero-title">{T["hero_title"]}</div>
+            <p style="color:rgba(255,255,255,0.94) !important;">{T["hero_desc"]}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    cta1, cta2, _ = st.columns([1.85, 1.55, 3.6])
+    if cta1.button(f"🔍 {T['start']}", key="hero_start", type="primary", use_container_width=True):
+        go("detect")
+        st.rerun()
+    if cta2.button(T["learn"], key="hero_learn", use_container_width=True):
+        go("about")
+        st.rerun()
+
+    st.markdown("<div style='height:0.85rem'></div>", unsafe_allow_html=True)
+    stat_cols = st.columns(4)
+    stats = [
+        ("🌿", T["stat_classes"]),
+        ("🎯", T["stat_accuracy"]),
+        ("🗣️", T["stat_bilingual"]),
+        ("⚡", T["stat_instant"]),
+    ]
+    for col, (icon, label) in zip(stat_cols, stats):
+        col.markdown(
+            f"""
+            <div class="stat-strip">
+                <div class="stat-icon">{icon}</div>
+                <div class="stat-text">{label}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        f"""
+        <div class="section-header">
+            <h2 class="section-title">{T["how"]}</h2>
+            <p class="section-sub">{T["how_sub"]}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    steps = [
+        (T["step1_title"], T["step1"]),
+        (T["step2_title"], T["step2"]),
+        (T["step3_title"], T["step3"]),
+        (T["step4_title"], T["step4"]),
+        (T["step5_title"], T["step5"]),
+    ]
+    step_cols = st.columns(5)
+    for idx, (col, (stitle, sdesc)) in enumerate(zip(step_cols, steps), start=1):
+        col.markdown(
+            f"""
+            <div class="step-card">
+                <div class="step-num">{idx}</div>
+                <div class="step-title">{stitle}</div>
+                <div class="step-desc">{sdesc}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    crops_html = "".join(f'<span class="crop-pill">🌱 {crop}</span>' for crop in CROPS_LIST[lang])
+    st.markdown(
+        f"""
+        <div class="k-card" style="margin-top:1.5rem">
+            <h3>{T["crops_title"]}</h3>
+            <p class="muted">{T["crops_sub"]}</p>
+            <div class="crop-pills">{crops_html}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+# ---------------------------------------------------------------------------
+# PAGE 2: DISEASE DETECTION
+# ---------------------------------------------------------------------------
+elif page == "detect":
+    st.markdown(
+        f"""
+        <div class="section-header" style="margin-top:0">
+            <h1 class="section-title">{T["check_title"]}</h1>
+            <p class="section-sub">{T["check_desc"]}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if model is None:
+        st.warning(T["model_missing"])
+
+    left, right = st.columns([1.2, 0.95], gap="large")
+
+    with left:
+        with st.container(border=True):
+            st.markdown(f"### 📷 {T['upload_title']}")
+
+            uploaded_file = st.file_uploader(
+                T["upload_label"],
+                type=["jpg", "jpeg", "png"],
+                key=f"leaf_uploader_{st.session_state.uploader_key}",
+                help=T["upload_formats"],
             )
-            st.caption(
-                "This small external test is separate from PlantVillage; it indicates "
-                "field-photo performance, not a guarantee of diagnosis."
+
+            if uploaded_file is not None:
+                raw_bytes = uploaded_file.getvalue()
+                if len(raw_bytes) > MAX_FILE_BYTES:
+                    st.error(T["file_too_large"])
+                else:
+                    if raw_bytes != st.session_state.uploaded_bytes:
+                        st.session_state.uploaded_bytes = raw_bytes
+                        st.session_state.uploaded_name = uploaded_file.name
+                        st.session_state.prediction = None
+
+            if st.session_state.uploaded_bytes is not None:
+                try:
+                    preview_array = load_rgb_image(BytesIO(st.session_state.uploaded_bytes))
+                    st.image(
+                        st.session_state.uploaded_bytes,
+                        caption=f"{st.session_state.uploaded_name or ''} • {T['image_ready']}",
+                        use_container_width=True,
+                    )
+
+                    act1, act2 = st.columns(2)
+                    if act1.button(
+                        f"🗑️ {T['remove']}",
+                        key="btn_remove_img",
+                        use_container_width=True,
+                        disabled=st.session_state.is_predicting,
+                    ):
+                        reset_upload()
+                        st.rerun()
+
+                    if act2.button(
+                        f"🔬 {T['detect_btn']}",
+                        key="btn_detect",
+                        type="primary",
+                        use_container_width=True,
+                        disabled=(model is None or st.session_state.is_predicting),
+                    ):
+                        st.session_state.is_predicting = True
+                        progress_bar = st.progress(15, text=T["analyzing"])
+                        with st.spinner(T["analyzing"]):
+                            batch = np.expand_dims(preview_array, axis=0)
+                            progress_bar.progress(55, text=T["analyzing"])
+                            probabilities = model.predict(batch, verbose=0)[0]
+                            progress_bar.progress(90, text=T["analyzing"])
+                            ranked = np.argsort(probabilities)[::-1]
+                            best = int(ranked[0])
+                            st.session_state.prediction = {
+                                "name": class_names[best],
+                                "confidence": float(probabilities[best]),
+                                "ranked": [int(i) for i in ranked[:3]],
+                                "probs": [float(probabilities[i]) for i in ranked[:3]],
+                            }
+                            progress_bar.progress(100, text=T["analysis_done"])
+                        st.session_state.is_predicting = False
+                        st.rerun()
+
+                except ValueError:
+                    st.error(T["invalid"])
+                    st.session_state.uploaded_bytes = None
+            else:
+                st.markdown(
+                    f'<div class="upload-empty">{UPLOAD_LEAF_SVG}'
+                    f'<h4>{T["upload_empty_title"]}</h4>'
+                    f'<p>{T["upload_hint"]}</p>'
+                    f'<p style="margin-top:0.35rem; font-weight:600; font-size:0.84rem;">{T["upload_formats"]}</p>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+
+    with right:
+        st.markdown(f"### 💡 {T['instructions']}")
+        tips = [
+            ("☀️", T["tip1"]),
+            ("🍃", T["tip2"]),
+            ("🔍", T["tip3"]),
+            ("1️⃣", T["tip4"]),
+        ]
+        for icon, tip_text in tips:
+            st.markdown(
+                f"""
+                <div class="tip-item">
+                    <div class="tip-badge">{icon}</div>
+                    <div class="tip-text">{tip_text}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
-        st.json(metrics)
-    else:
-        st.info("No evaluation metrics found. Run `python evaluate.py` after training.")
+
+        st.markdown(
+            f"""
+            <div class="k-card" style="margin-top:0.9rem">
+                <h4>🤖 {T["next_title"]}</h4>
+                <p class="muted" style="font-size:0.92rem">{T["next_desc"]}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    # Prediction Results Section
+    prediction = st.session_state.prediction
+    if prediction and st.session_state.uploaded_bytes is not None:
+        raw_name = prediction["name"]
+        conf = prediction["confidence"]
+        conf_pct = conf * 100.0
+        is_healthy = "healthy" in raw_name.lower()
+        is_low_conf = conf < 0.60
+
+        if is_healthy and not is_low_conf:
+            status_cls = "status-healthy"
+            status_txt = f"✅ {T['healthy']}"
+            bar_color = "#22C55E"
+        elif is_low_conf:
+            status_cls = "status-uncertain"
+            status_txt = f"⚠️ {T['uncertain']}"
+            bar_color = "#F59E0B"
+        else:
+            status_cls = "status-disease"
+            status_txt = f"🩺 {T['disease']}"
+            bar_color = "#EA580C"
+
+        guide = treatment_for(raw_name, lang=lang, no_specific_msg=T["no_specific"])
+        category_txt = T[guide["category_key"]]
+        display_disease = disease_label(raw_name, lang=lang)
+
+        st.markdown("<div style='height:1.4rem'></div>", unsafe_allow_html=True)
+        st.markdown(f"## 📋 {T['result']}")
+
+        res_left, res_right = st.columns([0.95, 1.35], gap="large")
+        with res_left:
+            st.image(st.session_state.uploaded_bytes, use_container_width=True)
+
+        with res_right:
+            st.markdown(
+                f"""
+                <div class="k-card">
+                    <span class="status-pill {status_cls}">{status_txt}</span>
+                    <h2 style="margin:0.85rem 0 0.25rem 0 !important; font-size:1.55rem !important;">{display_disease}</h2>
+                    <p class="muted" style="margin-bottom:0.9rem; font-weight:600;">{T["disease_category"]}: {category_txt}</p>
+                    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.95rem;">
+                        <span>{T["confidence"]}</span>
+                        <span style="color:{bar_color};">{conf_pct:.2f}%</span>
+                    </div>
+                    <div class="conf-track">
+                        <div class="conf-fill" style="width:{min(max(conf_pct, 2), 100):.1f}%; background:{bar_color};"></div>
+                    </div>
+                    <p class="muted" style="font-size:0.86rem;">{T["disclaimer"]}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            if is_low_conf:
+                st.warning(T["low_conf"])
+
+        st.markdown("<div style='height:0.9rem'></div>", unsafe_allow_html=True)
+        g1, g2 = st.columns(2, gap="medium")
+        with g1:
+            st.markdown(
+                f"""
+                <div class="k-card" style="margin-bottom:0.85rem">
+                    <h3>ℹ️ {T["disease_info"]}</h3>
+                    <p><strong>{T["health_status"]}:</strong> {status_txt}</p>
+                    <p style="margin-top:0.4rem"><strong>{T["disease_category"]}:</strong> {category_txt}</p>
+                    <p style="margin-top:0.55rem" class="muted">{T["disclaimer"]}</p>
+                </div>
+                <div class="k-card" style="margin-bottom:0.85rem">
+                    <h3>🔎 {T["symptoms"]}</h3>
+                    <p>{guide["symptoms"]}</p>
+                </div>
+                <div class="k-card">
+                    <h3>🧬 {T["causes"]}</h3>
+                    <p>{guide["causes"]}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        with g2:
+            st.markdown(
+                f"""
+                <div class="k-card" style="margin-bottom:0.85rem">
+                    <h3>💊 {T["treatment"]}</h3>
+                    <p>{guide["treatment"]}</p>
+                </div>
+                <div class="k-card">
+                    <h3>🛡️ {T["prevention"]}</h3>
+                    <p>{guide["prevention"]}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        st.markdown(f"### 📊 {T['top_predictions']}")
+        top_df = pd.DataFrame({
+            T["col_disease"]: [disease_label(class_names[i], lang=lang) for i in prediction["ranked"]],
+            T["col_probability"]: [f"{p * 100:.2f}%" for p in prediction["probs"]],
+        })
+        st.dataframe(top_df, hide_index=True, use_container_width=True)
+
+        b1, b2, b3 = st.columns(3)
+        if b1.button(f"🔄 {T['another']}", key="btn_another", use_container_width=True):
+            reset_upload()
+            st.rerun()
+
+        report_str = build_report_text(display_disease, conf_pct, status_txt, category_txt, guide)
+        b2.download_button(
+            f"⬇️ {T['download']}",
+            data=report_str,
+            file_name="krishiai_plant_report.txt",
+            mime="text/plain",
+            use_container_width=True,
+        )
+        if b3.button(f"🖨️ {T['print']}", key="btn_print", use_container_width=True):
+            components.html("<script>window.parent.print()</script>", height=0)
+
+# ---------------------------------------------------------------------------
+# PAGE 3: MODEL PERFORMANCE
+# ---------------------------------------------------------------------------
+elif page == "performance":
+    st.markdown(
+        f"""
+        <div class="section-header" style="margin-top:0">
+            <h1 class="section-title">{T["performance_title"]}</h1>
+            <p class="section-sub">{T["performance_intro"]}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    metrics = load_metrics_data()
+    internal = metrics.get("internal_test", {})
+    external = metrics.get("plantdoc_external", {})
+
+    mcols = st.columns(5)
+    metric_cards = [
+        (T["accuracy"], internal.get("accuracy")),
+        (T["precision"], internal.get("macro_precision")),
+        (T["recall"], internal.get("macro_recall")),
+        (T["f1"], internal.get("macro_f1")),
+        (T["classes"], len(class_names) if class_names else None),
+    ]
+    for col, (label, val) in zip(mcols, metric_cards):
+        if isinstance(val, float):
+            shown = f"{val * 100:.2f}%"
+        elif val is not None:
+            shown = str(val)
+        else:
+            shown = "—"
+        col.markdown(
+            f"""
+            <div class="metric-card">
+                <div class="metric-value">{shown}</div>
+                <div class="metric-label">{label}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("<div style='height:1.1rem'></div>", unsafe_allow_html=True)
+    d1, d2 = st.columns(2, gap="medium")
+    with d1:
+        n_int = internal.get("images_evaluated", "—")
+        n_cls = len(class_names) if class_names else 38
+        st.markdown(
+            f"""
+            <div class="k-card">
+                <h3>🧪 {T["internal"]}</h3>
+                <p>{T["internal_desc"].format(n=n_int, c=n_cls)}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with d2:
+        n_ext = external.get("images_evaluated", "—")
+        ext_acc = external.get("accuracy")
+        ext_extra = f" • {T['accuracy']}: {ext_acc * 100:.1f}%" if isinstance(ext_acc, float) else ""
+        st.markdown(
+            f"""
+            <div class="k-card">
+                <h3>🌾 {T["external"]}</h3>
+                <p>{T["external_desc"].format(n=n_ext)}{ext_extra}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        f"""
+        <div class="k-card" style="margin-top:1rem">
+            <h3>⚙️ {T["training_info_title"]}</h3>
+            <p>{T["training_info_body"]}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if internal and external and "accuracy" in external:
+        st.markdown(f"### 📊 {T['benchmark_chart_title']}")
+        chart_df = pd.DataFrame({
+            T["internal"]: [
+                internal.get("accuracy", 0) * 100,
+                internal.get("macro_precision", 0) * 100,
+                internal.get("macro_recall", 0) * 100,
+                internal.get("macro_f1", 0) * 100,
+            ],
+            T["external"]: [
+                external.get("accuracy", 0) * 100,
+                external.get("macro_precision", 0) * 100,
+                external.get("macro_recall", 0) * 100,
+                external.get("macro_f1", 0) * 100,
+            ],
+        }, index=[T["accuracy"], T["precision"], T["recall"], T["f1"]])
+        st.bar_chart(chart_df, stack=False, height=320)
+
+    per_class_df = load_per_class_report()
+    if not per_class_df.empty:
+        st.markdown(f"### 📑 {T['per_class_title']}")
+        query = st.text_input(T["per_class_search"], placeholder="Tomato, Grape, Potato...")
+        shown_df = per_class_df.copy()
+        shown_df[T["col_disease"]] = shown_df["raw_class"].apply(lambda c: disease_label(c, lang=lang))
+        if query.strip():
+            q = query.strip().lower()
+            shown_df = shown_df[
+                shown_df["raw_class"].str.lower().str.contains(q)
+                | shown_df[T["col_disease"]].str.lower().str.contains(q)
+            ]
+        display_cols = [T["col_disease"], "Precision", "Recall", "F1 Score", "Support"]
+        st.dataframe(
+            shown_df[display_cols].style.format({"Precision": "{:.1f}%", "Recall": "{:.1f}%", "F1 Score": "{:.1f}%"}),
+            hide_index=True,
+            use_container_width=True,
+        )
+
     if CONFUSION_MATRIX_PATH.exists():
-        st.image(str(CONFUSION_MATRIX_PATH), caption="Internal test confusion matrix", use_container_width=True)
+        st.markdown(f"### 🧩 {T['confusion_title']}")
+        st.image(str(CONFUSION_MATRIX_PATH), use_container_width=True)
     if TRAINING_CURVES_PATH.exists():
-        st.image(str(TRAINING_CURVES_PATH), caption="Training and validation curves", use_container_width=True)
+        st.markdown(f"### 📈 {T['curves_title']}")
+        st.image(str(TRAINING_CURVES_PATH), use_container_width=True)
 
+# ---------------------------------------------------------------------------
+# PAGE 4: ABOUT
+# ---------------------------------------------------------------------------
 else:
-    st.subheader("About this project")
-    st.write("""
-    This application demonstrates plant leaf image classification using MobileNetV2
-    and transfer learning. A user uploads a leaf image, the application resizes it
-    to 224 × 224 pixels, and the trained model predicts one of the classes learned
-    from the training dataset.
-    """)
-    st.write("**Model:** MobileNetV2 with an ImageNet-pretrained feature extractor.")
-    st.write("**Input:** RGB plant leaf image.")
-    st.write("**Output:** Predicted training class and confidence score.")
-    st.write("**Supported classes:** " + ", ".join(class_names))
-    st.warning("This is an educational decision-support prototype, not a substitute for laboratory diagnosis or advice from an agricultural specialist.")
+    st.markdown(
+        f"""
+        <div class="section-header" style="margin-top:0">
+            <h1 class="section-title">{T["about_title"]}</h1>
+            <p class="section-sub">{T["about_sub"]}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    ab_left, ab_right = st.columns([1.2, 0.95], gap="large")
+    with ab_left:
+        benefits_li = "".join(f"<li style='margin-bottom:0.4rem'>{item}</li>" for item in T["about_benefits_list"])
+        st.markdown(
+            f"""
+            <div class="k-card" style="margin-bottom:0.9rem">
+                <h3>🌿 {T["about_what_title"]}</h3>
+                <p>{T["about_what_body"]}</p>
+            </div>
+            <div class="k-card" style="margin-bottom:0.9rem">
+                <h3>🧠 {T["about_how_title"]}</h3>
+                <p>{T["about_how_body"]}</p>
+            </div>
+            <div class="k-card" style="margin-bottom:0.9rem">
+                <h3>🚜 {T["about_benefits_title"]}</h3>
+                <ul style="margin:0.4rem 0 0 1.1rem; padding:0;">{benefits_li}</ul>
+            </div>
+            <div class="k-card">
+                <h3>⚙️ {T["about_tech_title"]}</h3>
+                <p>{T["about_tech_body"]}</p>
+                <div class="crop-pills">
+                    <span class="crop-pill">Python</span>
+                    <span class="crop-pill">Streamlit</span>
+                    <span class="crop-pill">TensorFlow</span>
+                    <span class="crop-pill">MobileNetV2</span>
+                    <span class="crop-pill">Transfer Learning</span>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with ab_right:
+        st.markdown(
+            f"""
+            <div style="border-radius:24px; min-height:380px; background:linear-gradient(135deg, rgba(22,101,52,0.55), rgba(34,197,94,0.22)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat; box-shadow:0 16px 36px rgba(22,101,52,0.16); margin-bottom:1rem;"></div>
+            <div class="k-card">
+                <h3>📖 {T["how"]}</h3>
+                <p style="margin-bottom:0.5rem">1. {T["step1"]}</p>
+                <p style="margin-bottom:0.5rem">2. {T["step2"]}</p>
+                <p style="margin-bottom:0.5rem">3. {T["step3"]}</p>
+                <p style="margin-bottom:0.5rem">4. {T["step4"]}</p>
+                <p>5. {T["step5"]}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+# ---------------------------------------------------------------------------
+# Footer
+# ---------------------------------------------------------------------------
+st.markdown(
+    f'<div class="k-footer"><strong>KrishiAI</strong> • {T["tagline"]}</div>',
+    unsafe_allow_html=True,
+)
