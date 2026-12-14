@@ -107,7 +107,9 @@ def split_field_validation(paths, labels):
 
 def metrics_for(model, paths, labels, class_names):
     images = np.asarray([load_rgb_image(path) for path in paths], dtype=np.float32)
-    probabilities = model.predict(images, batch_size=BATCH_SIZE, verbose=0)
+    from model import inference_model
+
+    probabilities = inference_model(model).predict(images, batch_size=BATCH_SIZE, verbose=0)
     predictions = probabilities.argmax(axis=1)
     labels = np.asarray(labels, dtype=np.int32)
     result = {

@@ -1,0 +1,17 @@
+{
+  "images_evaluated": 236,
+  "unreadable_skipped": 0,
+  "classes_present": 27,
+  "accuracy": 0.538135593220339,
+  "top3_accuracy": 0.7838983050847458,
+  "macro_precision": 0.5511645247756358,
+  "macro_recall": 0.5310539254983699,
+  "macro_f1": 0.5218138580048114,
+  "confidence_threshold": 0.6,
+  "share_above_threshold": 0.7161016949152542,
+  "accuracy_above_threshold": 0.6272189349112426,
+  "accuracy_below_threshold": 0.31343283582089554,
+  "dataset": "PlantDoc test split (field photos)",
+  "model": "plant_disease_mobilenetv2_v3_field.keras",
+  "unmapped_folders": []
+}

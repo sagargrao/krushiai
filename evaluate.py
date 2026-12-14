@@ -53,7 +53,9 @@ def main():
     if not MODEL_PATH.exists():
         raise FileNotFoundError(f"Model not found: {MODEL_PATH}. Run python train.py first.")
     class_names = load_class_names(CLASS_NAMES_PATH)
-    model = tf.keras.models.load_model(MODEL_PATH)
+    from model import inference_model
+
+    model = inference_model(tf.keras.models.load_model(MODEL_PATH, compile=False))  # deterministic predictions
 
     with open(SPLIT_FILE, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))

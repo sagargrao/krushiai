@@ -1,0 +1,37 @@
+{
+  "note": "PlantDoc test split is held out (train images near-duplicating test images were removed before fine-tuning). plantvillage_sample_accuracy uses 1,140 public PlantVillage images that may overlap the original training data, so it is a retention check only. All numbers use the deterministic inference graph (augmentation/dropout removed), see model.inference_model().",
+  "models": [
+    {
+      "version": "v1 - PlantVillage only",
+      "file": "plant_disease_mobilenetv2_plantvillage.keras",
+      "plantdoc_test_images": 236,
+      "plantdoc_test_accuracy": 0.2754,
+      "plantdoc_test_top3": 0.4449,
+      "plantdoc_test_macro_f1": 0.2692,
+      "share_above_60pct_confidence": 0.8347,
+      "accuracy_when_above_60pct": 0.2944
+    },
+    {
+      "version": "v2 - grape field adaptation",
+      "file": "plant_disease_mobilenetv2.keras",
+      "plantdoc_test_images": 236,
+      "plantdoc_test_accuracy": 0.2839,
+      "plantdoc_test_top3": 0.5,
+      "plantdoc_test_macro_f1": 0.2441,
+      "share_above_60pct_confidence": 0.7924,
+      "accuracy_when_above_60pct": 0.3155,
+      "plantvillage_sample_accuracy": 0.9842
+    },
+    {
+      "version": "v3 - PlantDoc field fine-tuning (active)",
+      "file": "plant_disease_mobilenetv2_v3_field.keras",
+      "plantdoc_test_images": 236,
+      "plantdoc_test_accuracy": 0.5381,
+      "plantdoc_test_top3": 0.7839,
+      "plantdoc_test_macro_f1": 0.5218,
+      "share_above_60pct_confidence": 0.7161,
+      "accuracy_when_above_60pct": 0.6272,
+      "plantvillage_sample_accuracy": 0.9404
+    }
+  ]
+}

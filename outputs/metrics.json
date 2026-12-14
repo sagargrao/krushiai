@@ -5,14 +5,27 @@
     "accuracy": 0.9706604468450774,
     "macro_precision": 0.9629678812262604,
     "macro_recall": 0.9688942892977398,
-    "macro_f1": 0.9652388038044256
+    "macro_f1": 0.9652388038044256,
+    "model": "plant_disease_mobilenetv2.keras (v2)",
+    "note": "Original internal PlantVillage test split; the raw images are not in this repository, so it could not be re-run for v3. Measured with the original evaluate.py, before the deterministic-inference fix."
   },
-  "plantdoc_external": {
+  "plantdoc_external_previous_20_grape_images": {
     "dataset": "PlantDoc/external",
     "images_evaluated": 20,
     "accuracy": 0.75,
     "macro_precision": 0.7928571428571429,
     "macro_recall": 0.7083333333333333,
     "macro_f1": 0.7307692307692308
-  }
+  },
+  "plantdoc_external": {
+    "dataset": "PlantDoc test split (field photos, 27 classes)",
+    "model": "plant_disease_mobilenetv2_v3_field.keras (v3)",
+    "images_evaluated": 236,
+    "accuracy": 0.538135593220339,
+    "top3_accuracy": 0.7838983050847458,
+    "macro_precision": 0.5511645247756358,
+    "macro_recall": 0.5310539254983699,
+    "macro_f1": 0.5218138580048114
+  },
+  "active_model": "plant_disease_mobilenetv2_v3_field.keras"
 }

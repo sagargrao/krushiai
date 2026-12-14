@@ -1,0 +1,680 @@
+{
+  "version": "2026-12-11",
+  "description": "Structured, source-linked crop disease knowledge for Karnataka / Indian crops used by the KrishiAI assistant. Entries marked detectable_by_model=false are NOT recognised by the image classifier; they exist so the assistant can answer questions with sourced information. Chemical recommendations are copied from the named public extension source and must be checked against the current product label, CIB&RC crop registration and local Agriculture/Horticulture Department or KVK advice before use. Kannada text is a project translation of the English source summary.",
+  "verification_levels": {
+    "source_verified": "Symptoms and management summarised from the cited official/extension source.",
+    "partially_verified": "Symptoms/cause sourced; no sourced treatment schedule in this knowledge base.",
+    "not_verified": "Listed for completeness only; no reliable source captured yet. The assistant must say it has no verified information and refer the farmer to an expert."
+  },
+  "sources": {
+    "cpcri_ext17": {"title": "Koleroga (Mahali) of Arecanut, Extension Folder No. 17", "publisher": "ICAR-CPCRI, Kasaragod", "url": "https://cpcri.gov.in/filemgr/webfs/publication/ext17.pdf"},
+    "cpcri_lsd_2023": {"title": "CPCRI Help Desk on Arecanut Leaf Spot Disease (2 Nov 2023)", "publisher": "ICAR-CPCRI, Kasaragod", "url": "https://cpcri.icar.gov.in/page/news_item/1439"},
+    "cpcri_crop_protection": {"title": "Research achievements - crop protection (coconut bud rot protocols)", "publisher": "ICAR-CPCRI", "url": "https://cpcri.icar.gov.in/page/article/researchachievements_crop_protection"},
+    "tnau_areca_fruitrot": {"title": "Arecanut: Mahali / Koleroga / fruit rot", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/arecanut_diseases_3.html"},
+    "tnau_areca_budrot": {"title": "Arecanut: Bud rot", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/arecanut_diseases_4.html"},
+    "tnau_areca_yld": {"title": "Arecanut: Yellow leaf disease", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/arecanut_diseases_2.html"},
+    "tnau_areca_footrot": {"title": "Arecanut: Foot rot or Anabe roga", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/arecanut_diseases_1.html"},
+    "loksabha_yld": {"title": "Calling attention: Yellow Leaf Disease of arecanut, Chikkamagaluru (Lok Sabha)", "publisher": "Parliament of India", "url": "https://eparlib.sansad.in/bitstream/123456789/737511/1/4135.pdf"},
+    "tnau_coconut_budrot": {"title": "Coconut: Bud rot", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/coconut_diseases_2.html"},
+    "tnau_coconut_dm": {"title": "Coconut - Disease management", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/horticulture/horti_pcrops_coconut_dis_mgnt.html"},
+    "tnau_rice_main": {"title": "Rice diseases (blast, bacterial leaf blight)", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop diseases_cereals_paddy.html"},
+    "tnau_rice_blast": {"title": "Rice: Blast", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_1.html"},
+    "tnau_rice_brownspot": {"title": "Rice: Brown spot", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/rice_diseases/rice_2.html"},
+    "uas_ragi_blast": {"title": "Finger millet blast (Pyricularia grisea) research, Mysore Journal of Agricultural Sciences", "publisher": "University of Agricultural Sciences, Bangalore", "url": "https://mail.uasbangalore.edu.in/images/2024-3rd-Issue/12.pdf"},
+    "icar_indfarm_ragi": {"title": "Blast disease of finger millet (Indian Farming)", "publisher": "ICAR", "url": "https://epubs.icar.org.in/index.php/IndFarm/article/download/132291/50019/360140"},
+    "iisr_pepper_footrot": {"title": "Biological control of foot rot (Phytophthora capsici) in black pepper", "publisher": "ICAR-IISR (KRISHI repository)", "url": "https://krishi.icar.gov.in/jspui/handle/123456789/82789"},
+    "coffeeboard_planter": {"title": "Coffee Board - Planter information: pests and diseases", "publisher": "Coffee Board of India", "url": "https://coffeeboard.gov.in/Planter.aspx"},
+    "tnau_banana_sigatoka": {"title": "Banana: Yellow sigatoka", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/banana_diseases/crop_prot_crop diseases_fruits_banana_8.html"},
+    "nhb_banana": {"title": "Banana - Diseases", "publisher": "National Horticulture Board", "url": "https://nhb.gov.in/pdf/fruits/banana/ban002.pdf"},
+    "tnau_banana_horti": {"title": "Horticulture: Banana", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/horticulture/horti_fruits_banana.html"},
+    "tnau_mango_pm": {"title": "Mango: Powdery mildew", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/mango_2.html"},
+    "tnau_mango_anthracnose": {"title": "Mango: Anthracnose", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/mango_1.html"},
+    "nhb_mango": {"title": "Mango - Diseases", "publisher": "National Horticulture Board", "url": "https://www.nhb.gov.in/pdf/fruits/mango/man002.pdf"},
+    "tnau_cpps_aug2023": {"title": "Crop pest & disease situation report, August 2023", "publisher": "TNAU CPPS", "url": "https://agritech.tnau.ac.in/crop_protection/pdf/2023/CPPS-PSR-August 2023.pdf"},
+    "tnau_chilli_thrips": {"title": "Chilli thrips (Scirtothrips dorsalis)", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop_insect-veg_chillies_pest&disease.html"},
+    "tnau_gnut_organic": {"title": "Organic farming - groundnut disease management (tikka, rust)", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/org_farm/orgfarm_prac_agri_groundnut_diseases.html"},
+    "tnau_sugarcane_redrot": {"title": "Sugarcane: Red rot", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/crop_protection/sugarcane_diseases/sugarcane_d4.html"},
+    "tnau_sugarcane_aas": {"title": "Sugarcane advisory (red rot)", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/govt_schemes_services/aas/sugarcane_ex.html"},
+    "iisr_turmeric": {"title": "Turmeric (extension pamphlet)", "publisher": "ICAR-Indian Institute of Spices Research, Kozhikode", "url": "https://www.scribd.com/document/435301604/turmeric-pdf"},
+    "ccari_turmeric": {"title": "Turmeric - rhizome rot (decision support)", "publisher": "ICAR-CCARI", "url": "https://ccari.icar.gov.in/dss/turmaric.html"},
+    "tnau_turmeric_aas": {"title": "Turmeric advisory (rhizome rot, leaf blotch)", "publisher": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/govt_schemes_services/aas/turmeric_ex.html"}
+  },
+  "crops": {
+    "arecanut": {"en": "Arecanut", "kn": "ಅಡಿಕೆ", "aliases": ["areca", "adike", "supari", "betel nut", "ಅಡಕೆ", "ಅಡಿಕೆ"], "model_support": "not_trained"},
+    "coconut": {"en": "Coconut", "kn": "ತೆಂಗು", "aliases": ["coconut", "tengu", "ತೆಂಗಿನ", "ತೆಂಗು"], "model_support": "not_trained"},
+    "rice": {"en": "Paddy / Rice", "kn": "ಭತ್ತ", "aliases": ["rice", "paddy", "bhatta", "ಭತ್ತ", "ಅಕ್ಕಿ"], "model_support": "not_trained"},
+    "ragi": {"en": "Ragi / Finger millet", "kn": "ರಾಗಿ", "aliases": ["ragi", "finger millet", "ರಾಗಿ"], "model_support": "not_trained"},
+    "black_pepper": {"en": "Black pepper", "kn": "ಕಾಳು ಮೆಣಸು", "aliases": ["black pepper", "pepper vine", "kalu menasu", "ಕಾಳುಮೆಣಸು", "ಕಾಳು ಮೆಣಸು"], "model_support": "not_trained"},
+    "coffee": {"en": "Coffee", "kn": "ಕಾಫಿ", "aliases": ["coffee", "arabica", "robusta", "ಕಾಫಿ"], "model_support": "not_trained"},
+    "banana": {"en": "Banana", "kn": "ಬಾಳೆ", "aliases": ["banana", "plantain", "bale", "ಬಾಳೆ"], "model_support": "not_trained"},
+    "mango": {"en": "Mango", "kn": "ಮಾವು", "aliases": ["mango", "maavu", "ಮಾವು", "ಮಾವಿನ"], "model_support": "not_trained"},
+    "chilli": {"en": "Chilli", "kn": "ಮೆಣಸಿನಕಾಯಿ", "aliases": ["chilli", "chili", "hot pepper", "menasinakayi", "ಮೆಣಸಿನಕಾಯಿ", "ಮೆಣಸು"], "model_support": "not_trained"},
+    "groundnut": {"en": "Groundnut", "kn": "ಶೇಂಗಾ", "aliases": ["groundnut", "peanut", "shenga", "ಶೇಂಗಾ", "ನೆಲಗಡಲೆ", "ಕಡಲೆಕಾಯಿ"], "model_support": "not_trained"},
+    "sugarcane": {"en": "Sugarcane", "kn": "ಕಬ್ಬು", "aliases": ["sugarcane", "cane", "kabbu", "ಕಬ್ಬು"], "model_support": "not_trained"},
+    "turmeric": {"en": "Turmeric", "kn": "ಅರಿಶಿನ", "aliases": ["turmeric", "haldi", "arishina", "ಅರಿಶಿನ", "ಅರಿಶಿಣ"], "model_support": "not_trained"},
+    "tomato": {"en": "Tomato", "kn": "ಟೊಮೇಟೊ", "aliases": ["tomato", "ಟೊಮೇಟೊ", "ಟೊಮ್ಯಾಟೊ"], "model_support": "trained"},
+    "maize": {"en": "Maize / Corn", "kn": "ಮೆಕ್ಕೆಜೋಳ", "aliases": ["maize", "corn", "ಮೆಕ್ಕೆಜೋಳ", "ಜೋಳ"], "model_support": "trained"}
+  },
+  "diseases": [
+    {
+      "id": "arecanut_fruit_rot",
+      "crop": "arecanut",
+      "name": {"en": "Fruit rot / Koleroga / Mahali", "kn": "ಕೊಳೆ ರೋಗ (ಮಹಾಳಿ)"},
+      "aliases": ["koleroga", "mahali", "fruit rot", "nut rot", "ಕೊಳೆ", "ಮಹಾಳಿ", "ಕಾಯಿ ಕೊಳೆ"],
+      "pathogen": "Phytophthora (P. meadii / P. arecae)",
+      "category": "oomycete",
+      "affected_part": "nuts, bunches",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Diagnosed from the nuts and bunches, not from a leaf photo.", "kn": "ಇದನ್ನು ಎಲೆಯ ಫೋಟೋದಿಂದಲ್ಲ, ಕಾಯಿ ಮತ್ತು ಗೊನೆಗಳನ್ನು ನೋಡಿ ಗುರುತಿಸಬೇಕು."},
+      "symptoms": {
+        "en": "Water-soaked lesions on nuts near the calyx; nuts lose their lustre, rot and shed heavily; fallen nuts show white fungal growth; fruit stalks and bunch axis can rot and dry.",
+        "kn": "ಕಾಯಿಯ ತೊಟ್ಟಿನ ಬಳಿ ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಕಲೆಗಳು; ಕಾಯಿಗಳು ಹೊಳಪು ಕಳೆದುಕೊಂಡು ಕೊಳೆತು ಹೆಚ್ಚಾಗಿ ಉದುರುತ್ತವೆ; ಉದುರಿದ ಕಾಯಿಗಳ ಮೇಲೆ ಬಿಳಿ ಶಿಲೀಂಧ್ರದ ಬೆಳವಣಿಗೆ; ಗೊನೆಯ ದಂಟುಗಳೂ ಕೊಳೆತು ಒಣಗಬಹುದು."
+      },
+      "causes": {
+        "en": "Phytophthora fungus-like pathogen favoured by heavy, continuous monsoon rain, low temperature and high humidity; spreads by rain splash and wind.",
+        "kn": "ಭಾರೀ ಮತ್ತು ನಿರಂತರ ಮುಂಗಾರು ಮಳೆ, ಕಡಿಮೆ ತಾಪಮಾನ ಮತ್ತು ಹೆಚ್ಚಿನ ತೇವಾಂಶದಲ್ಲಿ ಹೆಚ್ಚುವ ಫೈಟೋಫ್ಥೊರಾ ರೋಗಕಾರಕ; ಮಳೆ ಹನಿ ಮತ್ತು ಗಾಳಿಯಿಂದ ಹರಡುತ್ತದೆ."
+      },
+      "prevention": {
+        "en": "Prophylactic spray before the monsoon and crown cleaning; clean cultivation; collect and destroy fallen and infected nuts.",
+        "kn": "ಮುಂಗಾರು ಆರಂಭಕ್ಕೂ ಮುನ್ನ ಮುನ್ನೆಚ್ಚರಿಕೆಯ ಸಿಂಪಡಣೆ ಮತ್ತು ಸುಳಿ ಸ್ವಚ್ಛತೆ; ತೋಟದ ಸ್ವಚ್ಛತೆ; ಉದುರಿದ ಮತ್ತು ಸೋಂಕಿತ ಕಾಯಿಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ನಾಶಪಡಿಸಿ."
+      },
+      "cultural": {
+        "en": "Remove and destroy affected bunches and dead palms; keep the garden clean.",
+        "kn": "ಬಾಧಿತ ಗೊನೆಗಳು ಮತ್ತು ಸತ್ತ ಮರಗಳನ್ನು ತೆಗೆದು ನಾಶಪಡಿಸಿ; ತೋಟವನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ."
+      },
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {
+          "en": "Prophylactic spraying with 1% Bordeaux mixture before the onset of the monsoon; a second spray about 40-45 days later (CPCRI/TNAU). Further sprays may be needed if rains continue - follow local advice.",
+          "kn": "ಮುಂಗಾರು ಆರಂಭಕ್ಕೂ ಮುನ್ನ 1% ಬೋರ್ಡೋ ದ್ರಾವಣದ ಮುನ್ನೆಚ್ಚರಿಕೆ ಸಿಂಪಡಣೆ; ಸುಮಾರು 40-45 ದಿನಗಳ ನಂತರ ಎರಡನೇ ಸಿಂಪಡಣೆ (CPCRI/TNAU). ಮಳೆ ಮುಂದುವರಿದರೆ ಹೆಚ್ಚುವರಿ ಸಿಂಪಡಣೆಗೆ ಸ್ಥಳೀಯ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+          "sources": ["cpcri_ext17", "tnau_areca_fruitrot"]
+        }
+      ],
+      "expert_when": {
+        "en": "If many palms show nut shedding during the monsoon, or the crown/top starts drying (risk of bud rot), contact ICAR-CPCRI Regional Station Vittal, the nearest KVK or the Horticulture Department.",
+        "kn": "ಮುಂಗಾರಿನಲ್ಲಿ ಹಲವು ಮರಗಳಲ್ಲಿ ಕಾಯಿ ಉದುರುತ್ತಿದ್ದರೆ ಅಥವಾ ಸುಳಿ/ತುದಿ ಒಣಗಲು ಆರಂಭಿಸಿದರೆ (ಸುಳಿ ಕೊಳೆಯ ಅಪಾಯ), ICAR-CPCRI ವಿಟ್ಲ ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ, ಹತ್ತಿರದ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+      },
+      "verification": "source_verified",
+      "sources": ["cpcri_ext17", "tnau_areca_fruitrot"]
+    },
+    {
+      "id": "arecanut_bud_rot",
+      "crop": "arecanut",
+      "name": {"en": "Bud rot", "kn": "ಸುಳಿ ಕೊಳೆ ರೋಗ"},
+      "aliases": ["bud rot", "crown rot", "spindle rot", "ಸುಳಿ ಕೊಳೆ", "ಸುಳಿ"],
+      "pathogen": "Phytophthora arecae",
+      "category": "oomycete",
+      "affected_part": "spindle leaf, growing bud",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Needs inspection of the spindle (youngest leaf) and crown; a single leaf photo is not enough.", "kn": "ಸುಳಿ ಎಲೆ ಮತ್ತು ಮರದ ತುದಿಯನ್ನು ಪರಿಶೀಲಿಸಬೇಕು; ಒಂದು ಎಲೆಯ ಫೋಟೋ ಸಾಕಾಗುವುದಿಲ್ಲ."},
+      "symptoms": {
+        "en": "Spindle leaf turns from green to yellow and then brown; the young leaf whorl can be pulled out easily; the bud rots and the palm dies; outer leaves yellow and droop one by one.",
+        "kn": "ಸುಳಿ ಎಲೆ ಹಸಿರಿನಿಂದ ಹಳದಿ ನಂತರ ಕಂದು ಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತದೆ; ಎಳೆಯ ಸುಳಿಯನ್ನು ಸುಲಭವಾಗಿ ಎಳೆದು ತೆಗೆಯಬಹುದು; ಬೆಳೆಯುವ ಮೊಗ್ಗು ಕೊಳೆತು ಮರ ಸಾಯುತ್ತದೆ; ಹೊರಗಿನ ಎಲೆಗಳು ಒಂದೊಂದಾಗಿ ಹಳದಿಯಾಗಿ ಜೋತುಬೀಳುತ್ತವೆ."
+      },
+      "causes": {
+        "en": "Phytophthora infection, often following fruit rot (mahali) in wet monsoon conditions.",
+        "kn": "ತೇವಭರಿತ ಮುಂಗಾರಿನಲ್ಲಿ, ಹೆಚ್ಚಾಗಿ ಕೊಳೆ ರೋಗದ (ಮಹಾಳಿ) ನಂತರ ಬರುವ ಫೈಟೋಫ್ಥೊರಾ ಸೋಂಕು."
+      },
+      "prevention": {
+        "en": "Remove and destroy dead palms and bunches affected by mahali; protect surrounding healthy palms.",
+        "kn": "ಮಹಾಳಿ ಬಾಧಿತ ಗೊನೆಗಳು ಮತ್ತು ಸತ್ತ ಮರಗಳನ್ನು ತೆಗೆದು ನಾಶಪಡಿಸಿ; ಸುತ್ತಲಿನ ಆರೋಗ್ಯಕರ ಮರಗಳನ್ನು ರಕ್ಷಿಸಿ."
+      },
+      "cultural": {"en": "Destruction and removal of dead palms and mahali-affected bunches.", "kn": "ಸತ್ತ ಮರಗಳು ಮತ್ತು ಮಹಾಳಿ ಬಾಧಿತ ಗೊನೆಗಳನ್ನು ತೆಗೆದು ನಾಶಪಡಿಸುವುದು."},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {
+          "en": "Drench the crowns with 1% Bordeaux mixture, including the surrounding healthy palms (TNAU).",
+          "kn": "ಸುತ್ತಲಿನ ಆರೋಗ್ಯಕರ ಮರಗಳನ್ನೂ ಸೇರಿಸಿ, ಸುಳಿಗಳಿಗೆ 1% ಬೋರ್ಡೋ ದ್ರಾವಣ ಸುರಿಯಿರಿ (TNAU).",
+          "sources": ["tnau_areca_budrot"]
+        }
+      ],
+      "expert_when": {
+        "en": "Bud rot kills palms - contact CPCRI Vittal, the KVK or the Horticulture Department as soon as the spindle yellows.",
+        "kn": "ಸುಳಿ ಕೊಳೆ ಮರವನ್ನೇ ಸಾಯಿಸುತ್ತದೆ - ಸುಳಿ ಹಳದಿಯಾದ ತಕ್ಷಣ CPCRI ವಿಟ್ಲ, ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+      },
+      "verification": "source_verified",
+      "sources": ["tnau_areca_budrot"]
+    },
+    {
+      "id": "arecanut_yellow_leaf_disease",
+      "crop": "arecanut",
+      "name": {"en": "Yellow leaf disease (YLD)", "kn": "ಹಳದಿ ಎಲೆ ರೋಗ"},
+      "aliases": ["yellow leaf", "yld", "chandiroga", "ಹಳದಿ ಎಲೆ", "ಹಳದಿ ರೋಗ"],
+      "pathogen": "Phytoplasma (vector: plant hopper Proutista moesta)",
+      "category": "phytoplasma",
+      "affected_part": "leaves, roots, whole palm",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Yellowing can also come from nutrient deficiency or water stress; confirmation needs an expert and often a laboratory test.", "kn": "ಪೋಷಕಾಂಶ ಕೊರತೆ ಅಥವಾ ನೀರಿನ ಒತ್ತಡದಿಂದಲೂ ಎಲೆ ಹಳದಿಯಾಗಬಹುದು; ದೃಢೀಕರಣಕ್ಕೆ ತಜ್ಞರು ಮತ್ತು ಹಲವೊಮ್ಮೆ ಪ್ರಯೋಗಾಲಯ ಪರೀಕ್ಷೆ ಬೇಕು."},
+      "symptoms": {
+        "en": "Yellowing starts at the leaflet tips of the 2-3 outermost leaves; brown necrotic streaks along the veins; yellowing spreads to the middle of the leaf and tips dry; in advanced stages all leaves turn yellow, crown leaves fall leaving a bare trunk; root tips turn black and rot.",
+        "kn": "ಹೊರಗಿನ 2-3 ಎಲೆಗಳ ಎಲೆಚೂರುಗಳ ತುದಿಯಿಂದ ಹಳದಿ ಆರಂಭ; ನರಗಳ ಉದ್ದಕ್ಕೂ ಕಂದು ಗೆರೆಗಳು; ಹಳದಿ ಎಲೆಯ ಮಧ್ಯದವರೆಗೆ ಹರಡಿ ತುದಿಗಳು ಒಣಗುತ್ತವೆ; ತೀವ್ರ ಹಂತದಲ್ಲಿ ಎಲ್ಲಾ ಎಲೆಗಳು ಹಳದಿಯಾಗಿ ಸುಳಿ ಎಲೆಗಳು ಉದುರಿ ಬೋಳು ಕಾಂಡ ಉಳಿಯುತ್ತದೆ; ಬೇರಿನ ತುದಿಗಳು ಕಪ್ಪಾಗಿ ಕೊಳೆಯುತ್ತವೆ."
+      },
+      "causes": {
+        "en": "Associated with a phytoplasma spread by infected plant hoppers (Proutista moesta). It is a long-standing problem in Chikkamagaluru, Shivamogga and Dakshina Kannada.",
+        "kn": "ಸೋಂಕಿತ ಜಿಗಿಹುಳು (Proutista moesta) ಮೂಲಕ ಹರಡುವ ಫೈಟೋಪ್ಲಾಸ್ಮಾ ಜೊತೆ ಸಂಬಂಧಿಸಿದೆ. ಚಿಕ್ಕಮಗಳೂರು, ಶಿವಮೊಗ್ಗ ಮತ್ತು ದಕ್ಷಿಣ ಕನ್ನಡದಲ್ಲಿ ದೀರ್ಘಕಾಲದ ಸಮಸ್ಯೆ."
+      },
+      "prevention": {
+        "en": "Keep palms vigorous; grow tolerant varieties recommended locally; there is no cure for affected palms.",
+        "kn": "ಮರಗಳನ್ನು ಸದೃಢವಾಗಿಡಿ; ಸ್ಥಳೀಯವಾಗಿ ಶಿಫಾರಸು ಮಾಡಿದ ಸಹಿಷ್ಣು ತಳಿಗಳನ್ನು ಬೆಳೆಸಿ; ಬಾಧಿತ ಮರಗಳಿಗೆ ಚಿಕಿತ್ಸೆ ಇಲ್ಲ."
+      },
+      "cultural": {
+        "en": "TNAU lists: maintain trees in good vigour; varieties like true Mangala and South Kanara; apply potassium and magnesium above the recommended level (get a soil test and local dose advice first).",
+        "kn": "TNAU ಸೂಚನೆ: ಮರಗಳನ್ನು ಉತ್ತಮ ಬಲದಲ್ಲಿ ಇಡಿ; ನಿಜವಾದ ಮಂಗಳ ಮತ್ತು ದಕ್ಷಿಣ ಕನ್ನಡ ತಳಿಗಳು; ಶಿಫಾರಸಿಗಿಂತ ಹೆಚ್ಚು ಪೊಟ್ಯಾಸಿಯಮ್ ಮತ್ತು ಮೆಗ್ನೀಸಿಯಮ್ (ಮೊದಲು ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ ಸ್ಥಳೀಯ ಪ್ರಮಾಣದ ಸಲಹೆ ಪಡೆಯಿರಿ)."
+      },
+      "biological": {"en": "", "kn": ""},
+      "chemical": [],
+      "expert_when": {
+        "en": "Always confirm suspected YLD with CPCRI Vittal, UAHS Shivamogga or the Horticulture Department before removing palms.",
+        "kn": "ಮರಗಳನ್ನು ತೆಗೆಯುವ ಮೊದಲು ಹಳದಿ ಎಲೆ ರೋಗವನ್ನು CPCRI ವಿಟ್ಲ, ಶಿವಮೊಗ್ಗ ಕೃಷಿ ಮತ್ತು ತೋಟಗಾರಿಕೆ ವಿಶ್ವವಿದ್ಯಾಲಯ ಅಥವಾ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯಿಂದ ದೃಢೀಕರಿಸಿ."
+      },
+      "verification": "partially_verified",
+      "sources": ["tnau_areca_yld", "loksabha_yld"]
+    },
+    {
+      "id": "arecanut_leaf_spot",
+      "crop": "arecanut",
+      "name": {"en": "Leaf spot disease (Colletotrichum)", "kn": "ಎಲೆ ಚುಕ್ಕೆ ರೋಗ"},
+      "aliases": ["leaf spot", "lsd", "colletotrichum", "ಎಲೆ ಚುಕ್ಕೆ", "ಎಲೆಚುಕ್ಕಿ", "ಚುಕ್ಕೆ ರೋಗ"],
+      "pathogen": "Colletotrichum sp. (confirmed by ICAR-CPCRI, 2023)",
+      "category": "fungal",
+      "affected_part": "leaves",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Visible on leaves, but KrishiAI has no trained arecanut classifier yet; please confirm with an expert.", "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕಾಣುತ್ತದೆ, ಆದರೆ KrishiAI ಗೆ ಇನ್ನೂ ಅಡಿಕೆ ಮಾದರಿ ತರಬೇತಿ ಆಗಿಲ್ಲ; ತಜ್ಞರಿಂದ ದೃಢೀಕರಿಸಿ."},
+      "symptoms": {
+        "en": "Spots on leaves that can become severe and reduce productivity; outbreaks were reported in Dakshina Kannada, Shivamogga and Chikkamagaluru in 2023.",
+        "kn": "ಎಲೆಗಳ ಮೇಲೆ ಚುಕ್ಕೆಗಳು ತೀವ್ರವಾಗಿ ಹರಡಿ ಇಳುವರಿ ಕಡಿಮೆಯಾಗಬಹುದು; 2023ರಲ್ಲಿ ದಕ್ಷಿಣ ಕನ್ನಡ, ಶಿವಮೊಗ್ಗ ಮತ್ತು ಚಿಕ್ಕಮಗಳೂರಿನಲ್ಲಿ ಉಲ್ಬಣ ವರದಿಯಾಗಿದೆ."
+      },
+      "causes": {"en": "Fungus Colletotrichum.", "kn": "ಕೊಲೆಟೋಟ್ರೈಕಮ್ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {
+        "en": "Do not move planting material from diseased areas; follow soil-test-based balanced nutrition so palms stay healthy and recover.",
+        "kn": "ರೋಗಪೀಡಿತ ಪ್ರದೇಶಗಳಿಂದ ಸಸಿಗಳನ್ನು ತರಬೇಡಿ; ಮಣ್ಣು ಪರೀಕ್ಷೆ ಆಧಾರಿತ ಸಮತೋಲಿತ ಪೋಷಣೆ ನೀಡಿ."
+      },
+      "cultural": {
+        "en": "Remove and burn severely infected leaves where possible; spray at community level for effective control.",
+        "kn": "ಸಾಧ್ಯವಾದಲ್ಲಿ ತೀವ್ರವಾಗಿ ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದು ಸುಡಿ; ಪರಿಣಾಮಕಾರಿ ನಿಯಂತ್ರಣಕ್ಕೆ ಸಮುದಾಯ ಮಟ್ಟದಲ್ಲಿ ಸಿಂಪಡಿಸಿ."
+      },
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {
+          "en": "CPCRI ad hoc recommendation (2023): first spray Propiconazole 25% EC 1 ml/litre, or Tebuconazole 1 ml/litre, or Hexaconazole 1 ml/litre; second spray 25-30 days later with Propineb 70% WP 2 g/litre. A sticker may be added after preparing the spray.",
+          "kn": "CPCRI ತಾತ್ಕಾಲಿಕ ಶಿಫಾರಸು (2023): ಮೊದಲ ಸಿಂಪಡಣೆ ಪ್ರೊಪಿಕೊನಜೋಲ್ 25% EC 1 ಮಿ.ಲೀ/ಲೀಟರ್ ಅಥವಾ ಟೆಬುಕೊನಜೋಲ್ 1 ಮಿ.ಲೀ/ಲೀಟರ್ ಅಥವಾ ಹೆಕ್ಸಾಕೊನಜೋಲ್ 1 ಮಿ.ಲೀ/ಲೀಟರ್; 25-30 ದಿನಗಳ ನಂತರ ಪ್ರೊಪಿನೆಬ್ 70% WP 2 ಗ್ರಾಂ/ಲೀಟರ್. ದ್ರಾವಣ ತಯಾರಿಸಿದ ನಂತರ ಅಂಟು ಸೇರಿಸಬಹುದು.",
+          "sources": ["cpcri_lsd_2023"]
+        }
+      ],
+      "expert_when": {
+        "en": "Confirm the diagnosis with CPCRI or the KVK before spraying, and check that the product is label-approved for arecanut.",
+        "kn": "ಸಿಂಪಡಿಸುವ ಮೊದಲು CPCRI ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರದಿಂದ ರೋಗ ದೃಢೀಕರಿಸಿ ಮತ್ತು ಔಷಧವು ಅಡಿಕೆಗೆ ಲೇಬಲ್ ಅನುಮೋದಿತವಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
+      },
+      "verification": "source_verified",
+      "sources": ["cpcri_lsd_2023"]
+    },
+    {
+      "id": "arecanut_foot_rot",
+      "crop": "arecanut",
+      "name": {"en": "Foot rot / Anabe roga", "kn": "ಅಣಬೆ ರೋಗ (ಬುಡ ಕೊಳೆ)"},
+      "aliases": ["anabe", "anabe roga", "foot rot", "ganoderma", "ಅಣಬೆ", "ಬುಡ ಕೊಳೆ"],
+      "pathogen": "Ganoderma lucidum",
+      "category": "fungal",
+      "affected_part": "stem base, roots",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Diagnosed at the trunk base and roots, not from leaves.", "kn": "ಕಾಂಡದ ಬುಡ ಮತ್ತು ಬೇರುಗಳಿಂದ ಗುರುತಿಸಬೇಕು, ಎಲೆಗಳಿಂದಲ್ಲ."},
+      "symptoms": {
+        "en": "Brown discolouration and dark oozing at the stem base; bracket-shaped fungal bodies ('anabe') at the trunk base; roots discoloured, brittle and dry; leaves yellow and droop.",
+        "kn": "ಕಾಂಡದ ಬುಡದಲ್ಲಿ ಕಂದು ಬಣ್ಣ ಮತ್ತು ಕಪ್ಪು ದ್ರವ ಸೋರಿಕೆ; ಬುಡದಲ್ಲಿ ಅಣಬೆಯಂತಹ ಶಿಲೀಂಧ್ರ ರಚನೆಗಳು; ಬೇರುಗಳು ಬಣ್ಣಗೆಟ್ಟು ಒಣಗಿ ಸುಲಭವಾಗಿ ಮುರಿಯುತ್ತವೆ; ಎಲೆಗಳು ಹಳದಿಯಾಗಿ ಜೋತುಬೀಳುತ್ತವೆ."
+      },
+      "causes": {"en": "Soil-borne Ganoderma fungus; worse with poor drainage and overcrowding.", "kn": "ಮಣ್ಣಿನಲ್ಲಿರುವ ಗ್ಯಾನೊಡರ್ಮಾ ಶಿಲೀಂಧ್ರ; ನೀರು ನಿಲ್ಲುವಿಕೆ ಮತ್ತು ದಟ್ಟ ನೆಡುವಿಕೆಯಿಂದ ಹೆಚ್ಚುತ್ತದೆ."},
+      "prevention": {
+        "en": "Clean cultivation; optimal spacing without overcrowding; good drainage, fertilisers and manures; trenches to stop root contact between diseased and healthy palms.",
+        "kn": "ತೋಟದ ಸ್ವಚ್ಛತೆ; ದಟ್ಟವಿಲ್ಲದ ಸರಿಯಾದ ಅಂತರ; ಉತ್ತಮ ಬಸಿಗಾಲುವೆ, ಗೊಬ್ಬರ; ರೋಗಪೀಡಿತ ಮತ್ತು ಆರೋಗ್ಯಕರ ಮರಗಳ ಬೇರು ಸಂಪರ್ಕ ತಡೆಯಲು ಕಂದಕ."
+      },
+      "cultural": {"en": "Destroy infected trees and stumps.", "kn": "ಸೋಂಕಿತ ಮರಗಳು ಮತ್ತು ಬುಡಗಳನ್ನು ನಾಶಪಡಿಸಿ."},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "Drench 1% Bordeaux mixture at frequent intervals (TNAU).", "kn": "1% ಬೋರ್ಡೋ ದ್ರಾವಣವನ್ನು ಆಗಾಗ ಬುಡಕ್ಕೆ ಸುರಿಯಿರಿ (TNAU).", "sources": ["tnau_areca_footrot"]}
+      ],
+      "expert_when": {"en": "Contact the KVK or Horticulture Department when bracket fungi appear at the trunk base.", "kn": "ಕಾಂಡದ ಬುಡದಲ್ಲಿ ಅಣಬೆ ಕಂಡುಬಂದಾಗ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["tnau_areca_footrot"]
+    },
+    {
+      "id": "arecanut_stem_bleeding",
+      "crop": "arecanut",
+      "name": {"en": "Stem bleeding", "kn": "ಕಾಂಡ ಸೋರುವ ರೋಗ"},
+      "aliases": ["stem bleeding", "bleeding", "ಕಾಂಡ ಸೋರು", "ಸೋರುವ"],
+      "pathogen": "",
+      "category": "unknown",
+      "affected_part": "trunk",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Seen on the trunk, not on leaves.", "kn": "ಕಾಂಡದ ಮೇಲೆ ಕಾಣುತ್ತದೆ, ಎಲೆಗಳ ಮೇಲಲ್ಲ."},
+      "symptoms": {"en": "", "kn": ""},
+      "causes": {"en": "", "kn": ""},
+      "prevention": {"en": "", "kn": ""},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [],
+      "expert_when": {
+        "en": "No verified arecanut stem-bleeding guidance is stored yet. Please consult ICAR-CPCRI Vittal, the nearest KVK or the Horticulture Department.",
+        "kn": "ಅಡಿಕೆ ಕಾಂಡ ಸೋರುವ ರೋಗದ ಬಗ್ಗೆ ದೃಢೀಕೃತ ಮಾಹಿತಿ ಇನ್ನೂ ಸಂಗ್ರಹವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ICAR-CPCRI ವಿಟ್ಲ, ಹತ್ತಿರದ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+      },
+      "verification": "not_verified",
+      "sources": []
+    },
+    {
+      "id": "coconut_bud_rot",
+      "crop": "coconut",
+      "name": {"en": "Bud rot", "kn": "ಸುಳಿ ಕೊಳೆ ರೋಗ"},
+      "aliases": ["bud rot", "ಸುಳಿ ಕೊಳೆ"],
+      "pathogen": "Phytophthora palmivora",
+      "category": "oomycete",
+      "affected_part": "crown, spindle",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Diagnosed from the crown and spindle, not a leaf photo.", "kn": "ಸುಳಿ ಮತ್ತು ಮರದ ತುದಿಯಿಂದ ಗುರುತಿಸಬೇಕು."},
+      "symptoms": {
+        "en": "Tender leaf base and soft crown tissue rot into a foul-smelling slimy mass; the spindle withers; finally the crown falls and the palm dies. Young palms in the monsoon are most at risk.",
+        "kn": "ಎಳೆಯ ಎಲೆಯ ಬುಡ ಮತ್ತು ಸುಳಿಯ ಮೃದು ಭಾಗ ದುರ್ವಾಸನೆಯ ಲೋಳೆಯಾಗಿ ಕೊಳೆಯುತ್ತದೆ; ಸುಳಿ ಬಾಡುತ್ತದೆ; ಕೊನೆಗೆ ತುದಿ ಬಿದ್ದು ಮರ ಸಾಯುತ್ತದೆ. ಮುಂಗಾರಿನಲ್ಲಿ ಎಳೆಯ ಮರಗಳಿಗೆ ಹೆಚ್ಚು ಅಪಾಯ."
+      },
+      "causes": {"en": "Phytophthora palmivora; low temperature and high humidity in the monsoon.", "kn": "ಫೈಟೋಫ್ಥೊರಾ ಪಾಲ್ಮಿವೊರಾ; ಮುಂಗಾರಿನ ಕಡಿಮೆ ತಾಪಮಾನ ಮತ್ತು ಹೆಚ್ಚಿನ ತೇವಾಂಶ."},
+      "prevention": {
+        "en": "Proper spacing; field and plant hygiene; remove dead and advanced-disease palms; pre-monsoon prophylactic treatment of neighbouring palms.",
+        "kn": "ಸರಿಯಾದ ಅಂತರ; ತೋಟ ಮತ್ತು ಮರದ ಸ್ವಚ್ಛತೆ; ಸತ್ತ ಮತ್ತು ತೀವ್ರ ರೋಗದ ಮರಗಳನ್ನು ತೆಗೆಯಿರಿ; ಮುಂಗಾರಿಗೂ ಮುನ್ನ ಸುತ್ತಲಿನ ಮರಗಳಿಗೆ ಮುನ್ನೆಚ್ಚರಿಕೆ ಚಿಕಿತ್ಸೆ."
+      },
+      "cultural": {"en": "Cut away and burn all rotten crown tissue in early stages.", "kn": "ಆರಂಭಿಕ ಹಂತದಲ್ಲಿ ಕೊಳೆತ ಸುಳಿ ಭಾಗವನ್ನು ಸಂಪೂರ್ಣ ಕತ್ತರಿಸಿ ಸುಡಿ."},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {
+          "en": "Curative (CPCRI/TNAU): after removing infected spindle tissue, apply 10% Bordeaux paste (or Chlorothalonil 75WP, 3 g in 300 ml water - CPCRI) and protect from rain until a normal shoot emerges. Prophylactic: 1% Bordeaux mixture (about 300 ml per palm - CPCRI) or 0.25% copper oxychloride on the crown of neighbouring palms before the monsoon.",
+          "kn": "ಚಿಕಿತ್ಸೆ (CPCRI/TNAU): ಸೋಂಕಿತ ಸುಳಿ ಭಾಗ ತೆಗೆದ ನಂತರ 10% ಬೋರ್ಡೋ ಪೇಸ್ಟ್ (ಅಥವಾ ಕ್ಲೋರೋಥಲೋನಿಲ್ 75WP, 300 ಮಿ.ಲೀ ನೀರಿಗೆ 3 ಗ್ರಾಂ - CPCRI) ಹಚ್ಚಿ, ಹೊಸ ಸುಳಿ ಬರುವವರೆಗೆ ಮಳೆಯಿಂದ ರಕ್ಷಿಸಿ. ಮುನ್ನೆಚ್ಚರಿಕೆ: ಮುಂಗಾರಿಗೂ ಮುನ್ನ ಸುತ್ತಲಿನ ಮರಗಳ ಸುಳಿಗೆ 1% ಬೋರ್ಡೋ ದ್ರಾವಣ (ಮರಕ್ಕೆ ಸುಮಾರು 300 ಮಿ.ಲೀ - CPCRI) ಅಥವಾ 0.25% ತಾಮ್ರದ ಆಕ್ಸಿಕ್ಲೋರೈಡ್.",
+          "sources": ["cpcri_crop_protection", "tnau_coconut_budrot"]
+        }
+      ],
+      "expert_when": {"en": "Bud rot is lethal - contact CPCRI, the KVK or the Horticulture Department as soon as the spindle withers.", "kn": "ಸುಳಿ ಕೊಳೆ ಮಾರಕ - ಸುಳಿ ಬಾಡಿದ ತಕ್ಷಣ CPCRI, ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["cpcri_crop_protection", "tnau_coconut_budrot"]
+    },
+    {
+      "id": "coconut_stem_bleeding",
+      "crop": "coconut",
+      "name": {"en": "Stem bleeding", "kn": "ಕಾಂಡ ಸೋರುವ ರೋಗ"},
+      "aliases": ["stem bleeding", "ಕಾಂಡ ಸೋರು"],
+      "pathogen": "",
+      "category": "fungal",
+      "affected_part": "trunk",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Seen on the trunk, not on leaves.", "kn": "ಕಾಂಡದ ಮೇಲೆ ಕಾಣುತ್ತದೆ."},
+      "symptoms": {"en": "Dark fluid oozing from the trunk.", "kn": "ಕಾಂಡದಿಂದ ಕಪ್ಪು ದ್ರವ ಸೋರುವುದು."},
+      "causes": {"en": "", "kn": ""},
+      "prevention": {"en": "", "kn": ""},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "Remove the bark in the bleeding area and apply Bordeaux paste to it (TNAU).", "kn": "ಸೋರುವ ಭಾಗದ ತೊಗಟೆಯನ್ನು ತೆಗೆದು ಆ ಭಾಗಕ್ಕೆ ಬೋರ್ಡೋ ಪೇಸ್ಟ್ ಹಚ್ಚಿ (TNAU).", "sources": ["tnau_coconut_dm"]}
+      ],
+      "expert_when": {"en": "Consult the KVK or Horticulture Department to confirm the cause.", "kn": "ಕಾರಣ ದೃಢೀಕರಿಸಲು ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "partially_verified",
+      "sources": ["tnau_coconut_dm"]
+    },
+    {
+      "id": "rice_blast",
+      "crop": "rice",
+      "name": {"en": "Blast", "kn": "ಬೆಂಕಿ ರೋಗ"},
+      "aliases": ["blast", "leaf blast", "neck blast", "ಬೆಂಕಿ ರೋಗ", "ಬೆಂಕಿ"],
+      "pathogen": "Magnaporthe oryzae (Pyricularia grisea)",
+      "category": "fungal",
+      "affected_part": "leaf, node, neck of panicle",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Visible on leaves, but KrishiAI has no trained rice classifier yet.", "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕಾಣುತ್ತದೆ, ಆದರೆ KrishiAI ಗೆ ಇನ್ನೂ ಭತ್ತದ ಮಾದರಿ ತರಬೇತಿ ಆಗಿಲ್ಲ."},
+      "symptoms": {
+        "en": "Spindle (eye) shaped spots with grey centre and dark brown margin on leaves; spots join and leaves dry; brown to black lesions on nodes and the panicle neck.",
+        "kn": "ಎಲೆಗಳ ಮೇಲೆ ಬೂದು ಮಧ್ಯ ಮತ್ತು ಕಡು ಕಂದು ಅಂಚಿನ ಕಣ್ಣಿನಾಕಾರದ ಚುಕ್ಕೆಗಳು; ಚುಕ್ಕೆಗಳು ಸೇರಿ ಎಲೆ ಒಣಗುತ್ತದೆ; ಗಂಟುಗಳು ಮತ್ತು ತೆನೆಯ ಕುತ್ತಿಗೆಯಲ್ಲಿ ಕಂದು-ಕಪ್ಪು ಕಲೆಗಳು."
+      },
+      "causes": {"en": "Fungus favoured by moist weather, low night temperature and excess nitrogen.", "kn": "ತೇವದ ಹವಾಮಾನ, ಕಡಿಮೆ ರಾತ್ರಿ ತಾಪಮಾನ ಮತ್ತು ಅತಿಯಾದ ಸಾರಜನಕದಿಂದ ಹೆಚ್ಚುವ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {"en": "Avoid excess nitrogen; use locally recommended resistant varieties.", "kn": "ಅತಿಯಾದ ಸಾರಜನಕ ತಪ್ಪಿಸಿ; ಸ್ಥಳೀಯವಾಗಿ ಶಿಫಾರಸು ಮಾಡಿದ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "TNAU: at 5% leaf area damage or 1-2% neck infection, spray Carbendazim or Tricyclazole at 1 g per litre of water.", "kn": "TNAU: 5% ಎಲೆ ಹಾನಿ ಅಥವಾ 1-2% ಕುತ್ತಿಗೆ ಸೋಂಕು ಕಂಡಾಗ ಕಾರ್ಬೆಂಡಜಿಮ್ ಅಥವಾ ಟ್ರೈಸೈಕ್ಲಾಜೋಲ್ ಅನ್ನು ಲೀಟರ್ ನೀರಿಗೆ 1 ಗ್ರಾಂ ದರದಲ್ಲಿ ಸಿಂಪಡಿಸಿ.", "sources": ["tnau_rice_main"]}
+      ],
+      "expert_when": {"en": "If neck blast appears near flowering, contact the Raitha Samparka Kendra or KVK immediately.", "kn": "ಹೂಬಿಡುವ ಸಮಯದಲ್ಲಿ ಕುತ್ತಿಗೆ ಬೆಂಕಿ ರೋಗ ಕಂಡರೆ ತಕ್ಷಣ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["tnau_rice_blast", "tnau_rice_main"]
+    },
+    {
+      "id": "rice_brown_spot",
+      "crop": "rice",
+      "name": {"en": "Brown spot", "kn": "ಕಂದು ಚುಕ್ಕೆ ರೋಗ"},
+      "aliases": ["brown spot", "sesame leaf spot", "helminthosporium", "ಕಂದು ಚುಕ್ಕೆ"],
+      "pathogen": "Helminthosporium oryzae (Drechslera oryzae)",
+      "category": "fungal",
+      "affected_part": "leaf blade, sheath, glumes",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Visible on leaves, but no trained rice classifier yet.", "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕಾಣುತ್ತದೆ, ಆದರೆ ಭತ್ತದ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Minute spots on leaf blade, sheath and glumes that become oval, dark brown spots with a yellow halo.", "kn": "ಎಲೆ, ಕವಚ ಮತ್ತು ಹೊಟ್ಟಿನ ಮೇಲೆ ಸಣ್ಣ ಚುಕ್ಕೆಗಳು ಹಳದಿ ಅಂಚಿನ ಅಂಡಾಕಾರದ ಕಡು ಕಂದು ಚುಕ್ಕೆಗಳಾಗುತ್ತವೆ."},
+      "causes": {"en": "Fungus favoured by high humidity and 25-30 C; often worse in nutrient-poor soils.", "kn": "ಹೆಚ್ಚಿನ ತೇವಾಂಶ ಮತ್ತು 25-30 ಡಿಗ್ರಿ ತಾಪಮಾನದಲ್ಲಿ ಹೆಚ್ಚುವ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {"en": "", "kn": ""},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [],
+      "expert_when": {"en": "Ask the KVK or Raitha Samparka Kendra for current local spray advice.", "kn": "ಸ್ಥಳೀಯ ಸಿಂಪಡಣೆ ಸಲಹೆಗೆ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "partially_verified",
+      "sources": ["tnau_rice_brownspot"]
+    },
+    {
+      "id": "rice_bacterial_leaf_blight",
+      "crop": "rice",
+      "name": {"en": "Bacterial leaf blight", "kn": "ದುಂಡಾಣು ಎಲೆ ಅಂಗಮಾರಿ ರೋಗ"},
+      "aliases": ["bacterial leaf blight", "blb", "bacterial blight", "kresek", "ಅಂಗಮಾರಿ", "ದುಂಡಾಣು"],
+      "pathogen": "Xanthomonas oryzae pv. oryzae",
+      "category": "bacterial",
+      "affected_part": "leaves, seedlings",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Visible on leaves, but no trained rice classifier yet.", "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕಾಣುತ್ತದೆ, ಆದರೆ ಭತ್ತದ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Lesions running along the length of the leaf from tillering to heading; seedling wilt ('kresek').", "kn": "ತೆಂಡೆ ಒಡೆಯುವ ಹಂತದಿಂದ ತೆನೆ ಬರುವವರೆಗೆ ಎಲೆಯ ಉದ್ದಕ್ಕೂ ಹರಡುವ ಕಲೆಗಳು; ಸಸಿ ಬಾಡುವಿಕೆ (ಕ್ರೆಸೆಕ್)."},
+      "causes": {"en": "Bacterium favoured by high temperature and humidity.", "kn": "ಹೆಚ್ಚಿನ ತಾಪಮಾನ ಮತ್ತು ತೇವಾಂಶದಲ್ಲಿ ಹೆಚ್ಚುವ ಬ್ಯಾಕ್ಟೀರಿಯಾ."},
+      "prevention": {"en": "Use disease-free seed.", "kn": "ರೋಗಮುಕ್ತ ಬೀಜ ಬಳಸಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "TNAU: Neem oil 60 EC 3% or NSKE 5% is recommended for bacterial blight.", "kn": "TNAU: ದುಂಡಾಣು ಅಂಗಮಾರಿಗೆ ಬೇವಿನ ಎಣ್ಣೆ 60 EC 3% ಅಥವಾ ಬೇವಿನ ಬೀಜದ ಕಷಾಯ (NSKE) 5% ಶಿಫಾರಸು."},
+      "chemical": [],
+      "expert_when": {"en": "If the field shows wide-spread wilting, contact the KVK.", "kn": "ಹೊಲದಲ್ಲಿ ವ್ಯಾಪಕ ಬಾಡುವಿಕೆ ಕಂಡರೆ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["tnau_rice_main"]
+    },
+    {
+      "id": "ragi_blast",
+      "crop": "ragi",
+      "name": {"en": "Blast (leaf, neck and finger blast)", "kn": "ರಾಗಿ ಬೆಂಕಿ ರೋಗ"},
+      "aliases": ["blast", "neck blast", "finger blast", "ಬೆಂಕಿ ರೋಗ", "ಬೆಂಕಿ"],
+      "pathogen": "Pyricularia grisea (Magnaporthe grisea)",
+      "category": "fungal",
+      "affected_part": "leaves, neck, fingers",
+      "detectable_by_model": false,
+      "photo_note": {"en": "No trained ragi classifier yet.", "kn": "ರಾಗಿಗೆ ಇನ್ನೂ ತರಬೇತಿ ಪಡೆದ ಮಾದರಿ ಇಲ್ಲ."},
+      "symptoms": {"en": "Spots on leaves (leaf blast); infection of the neck and fingers causes chaffy, empty fingers and shrivelled grain.", "kn": "ಎಲೆಗಳ ಮೇಲೆ ಚುಕ್ಕೆಗಳು (ಎಲೆ ಬೆಂಕಿ); ಕುತ್ತಿಗೆ ಮತ್ತು ತೆನೆ ಬೆರಳುಗಳ ಸೋಂಕಿನಿಂದ ಜೊಳ್ಳು ತೆನೆ ಮತ್ತು ಸುಕ್ಕು ಕಾಳು."},
+      "causes": {"en": "Fungus; the most important biotic constraint of finger millet in Karnataka.", "kn": "ಶಿಲೀಂಧ್ರ; ಕರ್ನಾಟಕದಲ್ಲಿ ರಾಗಿಯ ಅತಿ ಮುಖ್ಯ ರೋಗ."},
+      "prevention": {"en": "Host-plant resistance is the main strategy - grow blast-resistant varieties recommended by UAS Bangalore.", "kn": "ನಿರೋಧಕ ತಳಿಗಳೇ ಮುಖ್ಯ ತಂತ್ರ - ಬೆಂಗಳೂರು ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯ ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಂಕಿ ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬೆಳೆಸಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [],
+      "expert_when": {"en": "Ask UAS Bangalore, the KVK or Raitha Samparka Kendra for the current spray schedule and resistant varieties for your district.", "kn": "ನಿಮ್ಮ ಜಿಲ್ಲೆಗೆ ಸೂಕ್ತ ತಳಿ ಮತ್ತು ಸಿಂಪಡಣೆ ವೇಳಾಪಟ್ಟಿಗಾಗಿ ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "partially_verified",
+      "sources": ["uas_ragi_blast", "icar_indfarm_ragi"]
+    },
+    {
+      "id": "black_pepper_foot_rot",
+      "crop": "black_pepper",
+      "name": {"en": "Foot rot / Quick wilt", "kn": "ಶೀಘ್ರ ಸೊರಗು ರೋಗ (ಬುಡ ಕೊಳೆ)"},
+      "aliases": ["quick wilt", "foot rot", "phytophthora", "ಸೊರಗು", "ಶೀಘ್ರ ಸೊರಗು", "ಬುಡ ಕೊಳೆ"],
+      "pathogen": "Phytophthora capsici",
+      "category": "oomycete",
+      "affected_part": "collar, roots, whole vine",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Diagnosed from the vine base and roots; no trained pepper classifier yet.", "kn": "ಬಳ್ಳಿಯ ಬುಡ ಮತ್ತು ಬೇರಿನಿಂದ ಗುರುತಿಸಬೇಕು; ಕಾಳುಮೆಣಸಿನ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Vines wilt and can die quickly; plants of all growth stages are susceptible.", "kn": "ಬಳ್ಳಿಗಳು ಬಾಡಿ ಬೇಗನೆ ಸಾಯಬಹುದು; ಎಲ್ಲಾ ಹಂತದ ಬಳ್ಳಿಗಳಿಗೂ ಅಪಾಯ."},
+      "causes": {"en": "Soil-borne Phytophthora capsici; no cultivated variety is completely resistant.", "kn": "ಮಣ್ಣಿನಲ್ಲಿರುವ ಫೈಟೋಫ್ಥೊರಾ ಕ್ಯಾಪ್ಸಿಸಿ; ಯಾವುದೇ ತಳಿ ಸಂಪೂರ್ಣ ನಿರೋಧಕವಲ್ಲ."},
+      "prevention": {"en": "", "kn": ""},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "ICAR-IISR research shows Trichoderma isolates and rhizosphere antagonists reduce foot rot incidence; ask IISR/KVK for an approved bio-agent product and dose.", "kn": "ಟ್ರೈಕೋಡರ್ಮಾ ಮತ್ತು ಇತರ ಉಪಕಾರಿ ಸೂಕ್ಷ್ಮಜೀವಿಗಳು ರೋಗ ಕಡಿಮೆ ಮಾಡುತ್ತವೆ ಎಂದು ICAR-IISR ಸಂಶೋಧನೆ ತೋರಿಸಿದೆ; ಅನುಮೋದಿತ ಜೈವಿಕ ಉತ್ಪನ್ನ ಮತ್ತು ಪ್ರಮಾಣಕ್ಕಾಗಿ IISR/ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಕೇಳಿ."},
+      "chemical": [],
+      "expert_when": {"en": "Sudden vine wilting during the monsoon needs urgent advice from ICAR-IISR, the Spices Board or the KVK.", "kn": "ಮುಂಗಾರಿನಲ್ಲಿ ಬಳ್ಳಿ ಏಕಾಏಕಿ ಬಾಡಿದರೆ ICAR-IISR, ಸಾಂಬಾರು ಮಂಡಳಿ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರದ ತುರ್ತು ಸಲಹೆ ಪಡೆಯಿರಿ."},
+      "verification": "partially_verified",
+      "sources": ["iisr_pepper_footrot"]
+    },
+    {
+      "id": "coffee_leaf_rust",
+      "crop": "coffee",
+      "name": {"en": "Coffee leaf rust", "kn": "ಕಾಫಿ ಎಲೆ ತುಕ್ಕು ರೋಗ"},
+      "aliases": ["leaf rust", "rust", "hemileia", "ತುಕ್ಕು"],
+      "pathogen": "Hemileia vastatrix",
+      "category": "fungal",
+      "affected_part": "leaves",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Visible on the leaf underside, but no trained coffee classifier yet.", "kn": "ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ಕಾಣುತ್ತದೆ, ಆದರೆ ಕಾಫಿ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Yellow to orange spots with a powdery spore mass on the lower leaf surface; severe attack causes leaf fall, die-back and weak plants; crop loss up to 70% if control is delayed.", "kn": "ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ಪುಡಿಯಂತಹ ಬೀಜಕಗಳಿರುವ ಹಳದಿ-ಕಿತ್ತಳೆ ಚುಕ್ಕೆಗಳು; ತೀವ್ರ ಬಾಧೆಯಲ್ಲಿ ಎಲೆ ಉದುರುವಿಕೆ, ಕೊಂಬೆ ಒಣಗುವಿಕೆ; ತಡವಾದರೆ 70% ವರೆಗೆ ಬೆಳೆ ನಷ್ಟ."},
+      "causes": {"en": "Rust fungus specific to coffee; mainly a disease of Arabica.", "kn": "ಕಾಫಿಗೆ ಮಾತ್ರ ಸೀಮಿತವಾದ ತುಕ್ಕು ಶಿಲೀಂಧ್ರ; ಮುಖ್ಯವಾಗಿ ಅರೇಬಿಕಾ ಕಾಫಿಗೆ."},
+      "prevention": {"en": "Maintain optimum shade.", "kn": "ಸೂಕ್ತ ಪ್ರಮಾಣದ ನೆರಳು ಕಾಪಾಡಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "Coffee Board: spray 0.5% Bordeaux mixture pre-monsoon (May-June) and post-monsoon (September-October); or 0.5% Bordeaux pre-monsoon followed by Bayleton 25WP at 0.02% a.i. (160 g per barrel) post-monsoon.", "kn": "ಕಾಫಿ ಮಂಡಳಿ: ಮುಂಗಾರು ಪೂರ್ವ (ಮೇ-ಜೂನ್) ಮತ್ತು ಮುಂಗಾರು ನಂತರ (ಸೆಪ್ಟೆಂಬರ್-ಅಕ್ಟೋಬರ್) 0.5% ಬೋರ್ಡೋ ದ್ರಾವಣ; ಅಥವಾ ಮುಂಗಾರು ಪೂರ್ವ 0.5% ಬೋರ್ಡೋ ನಂತರ ಮುಂಗಾರು ನಂತರ ಬೇಲೆಟಾನ್ 25WP 0.02% a.i. (ಬ್ಯಾರೆಲ್‌ಗೆ 160 ಗ್ರಾಂ).", "sources": ["coffeeboard_planter"]}
+      ],
+      "expert_when": {"en": "Contact the Coffee Board extension office or CCRI, Balehonnur, for local advice.", "kn": "ಸ್ಥಳೀಯ ಸಲಹೆಗೆ ಕಾಫಿ ಮಂಡಳಿ ವಿಸ್ತರಣಾ ಕಚೇರಿ ಅಥವಾ ಬಾಳೆಹೊನ್ನೂರಿನ ಕೇಂದ್ರ ಕಾಫಿ ಸಂಶೋಧನಾ ಸಂಸ್ಥೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["coffeeboard_planter"]
+    },
+    {
+      "id": "coffee_black_rot",
+      "crop": "coffee",
+      "name": {"en": "Black rot (Koleroga)", "kn": "ಕಪ್ಪು ಕೊಳೆ ರೋಗ"},
+      "aliases": ["black rot", "koleroga", "ಕಪ್ಪು ಕೊಳೆ", "ಕೊಳೆ"],
+      "pathogen": "Koleroga noxia",
+      "category": "fungal",
+      "affected_part": "leaves, berries, shoots",
+      "detectable_by_model": false,
+      "photo_note": {"en": "No trained coffee classifier yet.", "kn": "ಕಾಫಿ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "During the monsoon in humid, misty areas, young leaves, berries and shoots blacken and rot; diseased leaves detach and hang by slimy fungal strands.", "kn": "ಮುಂಗಾರಿನಲ್ಲಿ ತೇವ ಮತ್ತು ಮಂಜಿನ ಪ್ರದೇಶಗಳಲ್ಲಿ ಎಳೆಯ ಎಲೆ, ಹಣ್ಣು ಮತ್ತು ಚಿಗುರುಗಳು ಕಪ್ಪಾಗಿ ಕೊಳೆಯುತ್ತವೆ; ರೋಗಗ್ರಸ್ತ ಎಲೆಗಳು ಲೋಳೆಯಂತಹ ಎಳೆಗಳಿಂದ ಜೋತಾಡುತ್ತವೆ."},
+      "causes": {"en": "Fungus favoured by high humidity and hanging mist.", "kn": "ಹೆಚ್ಚಿನ ತೇವಾಂಶ ಮತ್ತು ಮಂಜಿನಿಂದ ಹೆಚ್ಚುವ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {"en": "In endemic areas keep overhead shade thin, remove shade-tree leaf litter from bushes, handle and centre bushes properly and ensure good drainage.", "kn": "ರೋಗ ಹೆಚ್ಚಿರುವ ಪ್ರದೇಶಗಳಲ್ಲಿ ಮೇಲಿನ ನೆರಳು ತೆಳುವಾಗಿಡಿ, ಗಿಡಗಳ ಮೇಲಿನ ಎಲೆ ಕಸ ತೆಗೆಯಿರಿ, ಗಿಡಗಳನ್ನು ಸರಿಯಾಗಿ ಚಾಟಣಿ ಮಾಡಿ ಮತ್ತು ಉತ್ತಮ ಬಸಿಗಾಲುವೆ ಕಾಪಾಡಿ."},
+      "cultural": {"en": "Remove and bury diseased leaves and berries.", "kn": "ರೋಗಗ್ರಸ್ತ ಎಲೆ ಮತ್ತು ಹಣ್ಣುಗಳನ್ನು ತೆಗೆದು ಹೂತುಹಾಕಿ."},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "Coffee Board: spray 1.0% Bordeaux mixture before the south-west monsoon; if disease appears, after removing diseased parts spray Bavistin 0.03% a.i. (120 g per 200 L water) during a break in the monsoon.", "kn": "ಕಾಫಿ ಮಂಡಳಿ: ನೈಋತ್ಯ ಮುಂಗಾರಿಗೂ ಮುನ್ನ 1.0% ಬೋರ್ಡೋ ದ್ರಾವಣ; ರೋಗ ಕಂಡರೆ ರೋಗಗ್ರಸ್ತ ಭಾಗ ತೆಗೆದ ನಂತರ ಮಳೆ ಬಿಡುವಿನಲ್ಲಿ ಬಾವಿಸ್ಟಿನ್ 0.03% a.i. (200 ಲೀ ನೀರಿಗೆ 120 ಗ್ರಾಂ).", "sources": ["coffeeboard_planter"]}
+      ],
+      "expert_when": {"en": "Contact the Coffee Board extension office.", "kn": "ಕಾಫಿ ಮಂಡಳಿ ವಿಸ್ತರಣಾ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["coffeeboard_planter"]
+    },
+    {
+      "id": "banana_sigatoka",
+      "crop": "banana",
+      "name": {"en": "Sigatoka leaf spot", "kn": "ಬಾಳೆ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ (ಸಿಗಟೋಕಾ)"},
+      "aliases": ["sigatoka", "leaf spot", "leaf streak", "ಸಿಗಟೋಕಾ", "ಎಲೆ ಚುಕ್ಕೆ"],
+      "pathogen": "Mycosphaerella musicola (yellow sigatoka)",
+      "category": "fungal",
+      "affected_part": "leaves",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Visible on leaves, but no trained banana classifier yet.", "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕಾಣುತ್ತದೆ, ಆದರೆ ಬಾಳೆ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Light yellow or greenish streaks that enlarge into elliptical brown spots with grey centres; rapid drying and defoliation.", "kn": "ತಿಳಿ ಹಳದಿ/ಹಸಿರು ಗೆರೆಗಳು ದೊಡ್ಡದಾಗಿ ಬೂದು ಮಧ್ಯದ ಅಂಡಾಕಾರದ ಕಂದು ಚುಕ್ಕೆಗಳಾಗುತ್ತವೆ; ಎಲೆಗಳು ಬೇಗನೆ ಒಣಗಿ ಉದುರುತ್ತವೆ."},
+      "causes": {"en": "Fungus spreading in humid conditions.", "kn": "ತೇವದ ವಾತಾವರಣದಲ್ಲಿ ಹರಡುವ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {"en": "Remove and burn dry and diseased leaves.", "kn": "ಒಣ ಮತ್ತು ರೋಗಗ್ರಸ್ತ ಎಲೆಗಳನ್ನು ತೆಗೆದು ಸುಡಿ."},
+      "cultural": {"en": "Removal and destruction of affected leaves.", "kn": "ಬಾಧಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದು ನಾಶಪಡಿಸಿ."},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "TNAU: spray 3 times at 10-15 day intervals from the first leaf specks with Carbendazim 0.1% or Propiconazole 0.1% or Mancozeb 0.25%, with a sticking agent.", "kn": "TNAU: ಮೊದಲ ಚುಕ್ಕೆಗಳು ಕಂಡ ಕೂಡಲೇ 10-15 ದಿನಗಳ ಅಂತರದಲ್ಲಿ 3 ಬಾರಿ ಕಾರ್ಬೆಂಡಜಿಮ್ 0.1% ಅಥವಾ ಪ್ರೊಪಿಕೊನಜೋಲ್ 0.1% ಅಥವಾ ಮ್ಯಾಂಕೋಜೆಬ್ 0.25% ಅನ್ನು ಅಂಟಿನೊಂದಿಗೆ ಸಿಂಪಡಿಸಿ.", "sources": ["tnau_banana_sigatoka"]}
+      ],
+      "expert_when": {"en": "Contact the Horticulture Department or KVK if many leaves are drying.", "kn": "ಹಲವು ಎಲೆಗಳು ಒಣಗುತ್ತಿದ್ದರೆ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["tnau_banana_sigatoka", "nhb_banana"]
+    },
+    {
+      "id": "banana_panama_wilt",
+      "crop": "banana",
+      "name": {"en": "Panama wilt (Fusarium wilt)", "kn": "ಪನಾಮಾ ಸೊರಗು ರೋಗ"},
+      "aliases": ["panama", "fusarium wilt", "wilt", "ಪನಾಮಾ", "ಸೊರಗು"],
+      "pathogen": "Fusarium oxysporum f. sp. cubense",
+      "category": "fungal",
+      "affected_part": "roots, rhizome, pseudostem",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Confirmed by cutting the pseudostem/rhizome; a leaf photo is not enough.", "kn": "ದಿಂಡು/ಗಡ್ಡೆ ಕತ್ತರಿಸಿ ದೃಢೀಕರಿಸಬೇಕು; ಎಲೆಯ ಫೋಟೋ ಸಾಕಾಗದು."},
+      "symptoms": {"en": "Yellowing of lower leaves starting at the margins; leaves hang around the pseudostem and wither; yellow to reddish streaks inside the pseudostem.", "kn": "ಕೆಳಗಿನ ಎಲೆಗಳು ಅಂಚಿನಿಂದ ಹಳದಿಯಾಗುತ್ತವೆ; ಎಲೆಗಳು ದಿಂಡಿನ ಸುತ್ತ ಜೋತುಬಿದ್ದು ಒಣಗುತ್ತವೆ; ದಿಂಡಿನ ಒಳಗೆ ಹಳದಿ-ಕೆಂಪು ಗೆರೆಗಳು."},
+      "causes": {"en": "Soil-borne fungus entering through roots; worse in poorly drained soil and continuous banana cropping; spread by infected suckers, tools and irrigation water.", "kn": "ಬೇರಿನ ಮೂಲಕ ಪ್ರವೇಶಿಸುವ ಮಣ್ಣಿನ ಶಿಲೀಂಧ್ರ; ನೀರು ನಿಲ್ಲುವ ಮಣ್ಣು ಮತ್ತು ನಿರಂತರ ಬಾಳೆ ಬೆಳೆಯಿಂದ ಹೆಚ್ಚು; ಸೋಂಕಿತ ಕಂದುಗಳು, ಉಪಕರಣ ಮತ್ತು ನೀರಾವರಿಯಿಂದ ಹರಡುತ್ತದೆ."},
+      "prevention": {"en": "Use healthy suckers; improve drainage; avoid continuous banana cropping.", "kn": "ಆರೋಗ್ಯಕರ ಕಂದುಗಳನ್ನು ಬಳಸಿ; ಬಸಿಗಾಲುವೆ ಸುಧಾರಿಸಿ; ನಿರಂತರ ಬಾಳೆ ಬೆಳೆ ತಪ್ಪಿಸಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "TNAU: for wilt-susceptible varieties, pare the corm and dip it for 5 minutes in 0.1% Emisan solution (1 g per litre) before planting.", "kn": "TNAU: ಸೊರಗು ರೋಗಕ್ಕೆ ತುತ್ತಾಗುವ ತಳಿಗಳಲ್ಲಿ, ನೆಡುವ ಮೊದಲು ಗಡ್ಡೆಯನ್ನು ಸವರಿ 0.1% ಎಮಿಸಾನ್ ದ್ರಾವಣದಲ್ಲಿ (ಲೀಟರ್‌ಗೆ 1 ಗ್ರಾಂ) 5 ನಿಮಿಷ ಅದ್ದಿ.", "sources": ["tnau_banana_horti"]}
+      ],
+      "expert_when": {"en": "Wilt spreads through soil - get advice from the Horticulture Department or KVK before replanting.", "kn": "ಸೊರಗು ಮಣ್ಣಿನ ಮೂಲಕ ಹರಡುತ್ತದೆ - ಮರುನಾಟಿಗೆ ಮುನ್ನ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರದ ಸಲಹೆ ಪಡೆಯಿರಿ."},
+      "verification": "source_verified",
+      "sources": ["nhb_banana", "tnau_banana_horti"]
+    },
+    {
+      "id": "mango_powdery_mildew",
+      "crop": "mango",
+      "name": {"en": "Powdery mildew", "kn": "ಮಾವಿನ ಬೂದಿ ರೋಗ"},
+      "aliases": ["powdery mildew", "oidium", "ಬೂದಿ ರೋಗ", "ಬೂದಿ"],
+      "pathogen": "Oidium mangiferae",
+      "category": "fungal",
+      "affected_part": "leaves, flower panicles, young fruits",
+      "detectable_by_model": false,
+      "photo_note": {"en": "No trained mango classifier yet.", "kn": "ಮಾವಿನ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "White superficial powdery growth on leaves, panicle stalks, flowers and young fruits; affected flowers and fruits drop early.", "kn": "ಎಲೆ, ಹೂಗೊಂಚಲು, ಹೂ ಮತ್ತು ಎಳೆಯ ಕಾಯಿಗಳ ಮೇಲೆ ಬಿಳಿ ಪುಡಿಯಂತಹ ಬೆಳವಣಿಗೆ; ಬಾಧಿತ ಹೂ ಮತ್ತು ಕಾಯಿಗಳು ಬೇಗನೆ ಉದುರುತ್ತವೆ."},
+      "causes": {"en": "Fungus surviving in affected leaves; spreads by airborne spores.", "kn": "ಬಾಧಿತ ಎಲೆಗಳಲ್ಲಿ ಉಳಿಯುವ ಶಿಲೀಂಧ್ರ; ಗಾಳಿಯ ಮೂಲಕ ಹರಡುತ್ತದೆ."},
+      "prevention": {"en": "First protection is needed at panicle emergence.", "kn": "ಹೂಗೊಂಚಲು ಹೊರಬರುವ ಹಂತದಲ್ಲಿ ಮೊದಲ ರಕ್ಷಣೆ ಅಗತ್ಯ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "TNAU: dust the trees with fine sulphur (250-300 mesh) at 0.5 kg per tree.", "kn": "TNAU: ಮರಕ್ಕೆ 0.5 ಕೆ.ಜಿ ನಯವಾದ ಗಂಧಕದ ಪುಡಿ (250-300 ಮೆಶ್) ಧೂಳೀಕರಿಸಿ.", "sources": ["tnau_mango_pm"]}
+      ],
+      "expert_when": {"en": "Ask the Horticulture Department for the current flowering-season schedule.", "kn": "ಹೂಬಿಡುವ ಋತುವಿನ ವೇಳಾಪಟ್ಟಿಗಾಗಿ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಕೇಳಿ."},
+      "verification": "source_verified",
+      "sources": ["tnau_mango_pm", "nhb_mango"]
+    },
+    {
+      "id": "mango_anthracnose",
+      "crop": "mango",
+      "name": {"en": "Anthracnose", "kn": "ಮಾವಿನ ಚಿಬ್ಬು ರೋಗ (ಆಂಥ್ರಾಕ್ನೋಸ್)"},
+      "aliases": ["anthracnose", "colletotrichum", "ಚಿಬ್ಬು", "ಆಂಥ್ರಾಕ್ನೋಸ್"],
+      "pathogen": "Colletotrichum gloeosporioides",
+      "category": "fungal",
+      "affected_part": "leaves, twigs, flowers, fruits",
+      "detectable_by_model": false,
+      "photo_note": {"en": "No trained mango classifier yet.", "kn": "ಮಾವಿನ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Leaf spots, blossom blight, twig die-back; black spots on fruits; fruit pulp hardens, cracks and decays at ripening.", "kn": "ಎಲೆ ಚುಕ್ಕೆಗಳು, ಹೂ ಒಣಗುವಿಕೆ, ಕೊಂಬೆ ತುದಿ ಒಣಗುವಿಕೆ; ಹಣ್ಣಿನ ಮೇಲೆ ಕಪ್ಪು ಚುಕ್ಕೆಗಳು; ಹಣ್ಣಾಗುವಾಗ ತಿರುಳು ಗಟ್ಟಿಯಾಗಿ ಬಿರುಕು ಬಿಟ್ಟು ಕೊಳೆಯುತ್ತದೆ."},
+      "causes": {"en": "Fungus favoured by about 25 C and very high humidity.", "kn": "ಸುಮಾರು 25 ಡಿಗ್ರಿ ತಾಪಮಾನ ಮತ್ತು ಅತಿ ಹೆಚ್ಚಿನ ತೇವಾಂಶದಲ್ಲಿ ಹೆಚ್ಚುವ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {"en": "", "kn": ""},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "TNAU: spray Pseudomonas fluorescens (FP 7) at 5 g/litre at 3-week intervals from October on flowering branches.", "kn": "TNAU: ಅಕ್ಟೋಬರ್‌ನಿಂದ ಹೂಬಿಡುವ ಕೊಂಬೆಗಳ ಮೇಲೆ 3 ವಾರಗಳ ಅಂತರದಲ್ಲಿ ಸ್ಯೂಡೋಮೊನಾಸ್ ಫ್ಲೋರೆಸೆನ್ಸ್ (FP 7) ಲೀಟರ್‌ಗೆ 5 ಗ್ರಾಂ ಸಿಂಪಡಿಸಿ."},
+      "chemical": [
+        {"en": "NHB (post-harvest): dip fruits in Carbendazim 0.1% in hot water at 52 C for 15 minutes.", "kn": "NHB (ಕೊಯ್ಲಿನ ನಂತರ): ಹಣ್ಣುಗಳನ್ನು 52 ಡಿಗ್ರಿ ಬಿಸಿನೀರಿನಲ್ಲಿ ಕಾರ್ಬೆಂಡಜಿಮ್ 0.1% ದ್ರಾವಣದಲ್ಲಿ 15 ನಿಮಿಷ ಅದ್ದಿ.", "sources": ["nhb_mango"]}
+      ],
+      "expert_when": {"en": "Contact the Horticulture Department if flowers are blackening.", "kn": "ಹೂಗಳು ಕಪ್ಪಾಗುತ್ತಿದ್ದರೆ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["tnau_mango_anthracnose", "nhb_mango"]
+    },
+    {
+      "id": "chilli_dieback_fruit_rot",
+      "crop": "chilli",
+      "name": {"en": "Die-back and fruit rot", "kn": "ತುದಿ ಒಣಗುವ ಮತ್ತು ಕಾಯಿ ಕೊಳೆ ರೋಗ"},
+      "aliases": ["die back", "dieback", "fruit rot", "anthracnose", "ತುದಿ ಒಣಗು", "ಕಾಯಿ ಕೊಳೆ"],
+      "pathogen": "",
+      "category": "fungal",
+      "affected_part": "twigs, fruits",
+      "detectable_by_model": false,
+      "photo_note": {"en": "No trained chilli classifier yet (bell pepper is a different crop in the model).", "kn": "ಮೆಣಸಿನಕಾಯಿ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ (ದೊಡ್ಡ ಮೆಣಸು ಬೇರೆ ಬೆಳೆ)."},
+      "symptoms": {"en": "Drying of twig tips and rotting of fruits.", "kn": "ಕೊಂಬೆ ತುದಿಗಳು ಒಣಗುವುದು ಮತ್ತು ಕಾಯಿ ಕೊಳೆಯುವುದು."},
+      "causes": {"en": "", "kn": ""},
+      "prevention": {"en": "", "kn": ""},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "TNAU situation report (Aug 2023): spray Dithane M-45 (mancozeb) 2 g per litre, 2-3 times at 15-day intervals.", "kn": "TNAU ವರದಿ (ಆಗಸ್ಟ್ 2023): ಡೈಥೇನ್ M-45 (ಮ್ಯಾಂಕೋಜೆಬ್) ಲೀಟರ್‌ಗೆ 2 ಗ್ರಾಂ, 15 ದಿನಗಳ ಅಂತರದಲ್ಲಿ 2-3 ಬಾರಿ ಸಿಂಪಡಿಸಿ.", "sources": ["tnau_cpps_aug2023"]}
+      ],
+      "expert_when": {"en": "Confirm the cause with the KVK; fruit rot and die-back can have more than one cause.", "kn": "ಕಾರಣವನ್ನು ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರದಿಂದ ದೃಢೀಕರಿಸಿ; ಇದಕ್ಕೆ ಹಲವು ಕಾರಣಗಳಿರಬಹುದು."},
+      "verification": "source_verified",
+      "sources": ["tnau_cpps_aug2023"]
+    },
+    {
+      "id": "chilli_leaf_curl_thrips",
+      "crop": "chilli",
+      "name": {"en": "Leaf curl (thrips damage)", "kn": "ಎಲೆ ಮುದುಡು (ಥ್ರಿಪ್ಸ್ ಹಾನಿ)"},
+      "aliases": ["leaf curl", "murda", "thrips", "ಎಲೆ ಮುದುಡು", "ಮುಟುರು", "ಥ್ರಿಪ್ಸ್"],
+      "pathogen": "Thrips (Scirtothrips dorsalis); leaf curl can also be caused by mites or viruses",
+      "category": "pest",
+      "affected_part": "leaves, buds",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Thrips, mites and viruses look similar; inspect the leaf underside with a lens or ask an expert.", "kn": "ಥ್ರಿಪ್ಸ್, ನುಸಿ ಮತ್ತು ವೈರಸ್ ಲಕ್ಷಣಗಳು ಹೋಲುತ್ತವೆ; ಲೆನ್ಸ್‌ನಿಂದ ಎಲೆಯ ಕೆಳಭಾಗ ನೋಡಿ ಅಥವಾ ತಜ್ಞರನ್ನು ಕೇಳಿ."},
+      "symptoms": {"en": "Leaves crinkle and curl upwards; elongated petioles; buds become brittle and drop; early infestation stunts growth and flowering.", "kn": "ಎಲೆಗಳು ಸುಕ್ಕಾಗಿ ಮೇಲ್ಮುಖವಾಗಿ ಮುದುಡುತ್ತವೆ; ತೊಟ್ಟು ಉದ್ದವಾಗುತ್ತದೆ; ಮೊಗ್ಗುಗಳು ಉದುರುತ್ತವೆ; ಆರಂಭಿಕ ಬಾಧೆಯಲ್ಲಿ ಬೆಳವಣಿಗೆ ಕುಂಠಿತ."},
+      "causes": {"en": "Sap-sucking thrips.", "kn": "ರಸ ಹೀರುವ ಥ್ರಿಪ್ಸ್ ಕೀಟಗಳು."},
+      "prevention": {"en": "", "kn": ""},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [],
+      "expert_when": {"en": "Ask the KVK to identify whether thrips, mites or a virus is responsible before buying any pesticide.", "kn": "ಯಾವುದೇ ಕೀಟನಾಶಕ ಖರೀದಿಸುವ ಮೊದಲು ಥ್ರಿಪ್ಸ್, ನುಸಿ ಅಥವಾ ವೈರಸ್ ಎಂದು ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರದಿಂದ ಗುರುತಿಸಿಕೊಳ್ಳಿ."},
+      "verification": "partially_verified",
+      "sources": ["tnau_chilli_thrips"]
+    },
+    {
+      "id": "groundnut_tikka",
+      "crop": "groundnut",
+      "name": {"en": "Tikka leaf spot (early and late leaf spot)", "kn": "ಶೇಂಗಾ ಟಿಕ್ಕಾ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ"},
+      "aliases": ["tikka", "leaf spot", "early leaf spot", "late leaf spot", "ಟಿಕ್ಕಾ", "ಎಲೆ ಚುಕ್ಕೆ"],
+      "pathogen": "Cercospora arachidicola (early), Cercosporidium personatum (late)",
+      "category": "fungal",
+      "affected_part": "leaves",
+      "detectable_by_model": false,
+      "photo_note": {"en": "No trained groundnut classifier yet.", "kn": "ಶೇಂಗಾ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Early leaf spot: sub-circular spots 1-10 mm, light brown on the lower surface with a bright yellow halo. Late leaf spot is caused by a second species.", "kn": "ಆರಂಭಿಕ ಎಲೆ ಚುಕ್ಕೆ: 1-10 ಮಿ.ಮೀ ವೃತ್ತಾಕಾರದ ಚುಕ್ಕೆಗಳು, ಕೆಳಭಾಗದಲ್ಲಿ ತಿಳಿ ಕಂದು, ಸುತ್ತ ಹಳದಿ ಉಂಗುರ. ತಡವಾದ ಎಲೆ ಚುಕ್ಕೆ ಇನ್ನೊಂದು ಪ್ರಭೇದದಿಂದ ಬರುತ್ತದೆ."},
+      "causes": {"en": "Two Cercospora fungi; a major groundnut disease in India.", "kn": "ಎರಡು ಸೆರ್ಕೊಸ್ಪೊರಾ ಶಿಲೀಂಧ್ರಗಳು; ಭಾರತದಲ್ಲಿ ಶೇಂಗಾದ ಪ್ರಮುಖ ರೋಗ."},
+      "prevention": {"en": "Grow tolerant varieties recommended for your area.", "kn": "ನಿಮ್ಮ ಪ್ರದೇಶಕ್ಕೆ ಶಿಫಾರಸು ಮಾಡಿದ ಸಹಿಷ್ಣು ತಳಿಗಳನ್ನು ಬೆಳೆಸಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [],
+      "expert_when": {"en": "Ask UAS Dharwad / UAS Raichur or the KVK for the current spray schedule.", "kn": "ಪ್ರಸ್ತುತ ಸಿಂಪಡಣೆ ವೇಳಾಪಟ್ಟಿಗಾಗಿ ಧಾರವಾಡ/ರಾಯಚೂರು ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಕೇಳಿ."},
+      "verification": "partially_verified",
+      "sources": ["tnau_gnut_organic"]
+    },
+    {
+      "id": "sugarcane_red_rot",
+      "crop": "sugarcane",
+      "name": {"en": "Red rot", "kn": "ಕಬ್ಬಿನ ಕೆಂಪು ಕೊಳೆ ರೋಗ"},
+      "aliases": ["red rot", "colletotrichum falcatum", "ಕೆಂಪು ಕೊಳೆ"],
+      "pathogen": "Colletotrichum falcatum (Glomerella tucumanensis)",
+      "category": "fungal",
+      "affected_part": "stalk, leaves",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Confirmed by splitting the cane (red internal tissue); a leaf photo is not enough.", "kn": "ಕಬ್ಬನ್ನು ಸೀಳಿ (ಒಳಗೆ ಕೆಂಪು ಭಾಗ) ದೃಢೀಕರಿಸಬೇಕು."},
+      "symptoms": {"en": "The 3rd or 4th leaf changes from green to orange then yellow; leaves dry from bottom to top; the cane loses colour; symptoms appear 16-21 days after infection.", "kn": "3ನೇ ಅಥವಾ 4ನೇ ಎಲೆ ಹಸಿರಿನಿಂದ ಕಿತ್ತಳೆ ನಂತರ ಹಳದಿಯಾಗುತ್ತದೆ; ಎಲೆಗಳು ಕೆಳಗಿನಿಂದ ಮೇಲಕ್ಕೆ ಒಣಗುತ್ತವೆ; ಕಬ್ಬು ಬಣ್ಣ ಕಳೆದುಕೊಳ್ಳುತ್ತದೆ; ಸೋಂಕಿನ 16-21 ದಿನಗಳ ನಂತರ ಲಕ್ಷಣ."},
+      "causes": {"en": "Fungus carried in infected setts.", "kn": "ಸೋಂಕಿತ ಬೀಜದ ತುಂಡುಗಳ ಮೂಲಕ ಬರುವ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {"en": "Select setts from healthy plants in a disease-free area; grow resistant/moderately resistant varieties recommended locally.", "kn": "ರೋಗಮುಕ್ತ ಪ್ರದೇಶದ ಆರೋಗ್ಯಕರ ಗಿಡಗಳಿಂದ ಬೀಜದ ತುಂಡು ಆಯ್ಕೆ ಮಾಡಿ; ಸ್ಥಳೀಯವಾಗಿ ಶಿಫಾರಸು ಮಾಡಿದ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬೆಳೆಸಿ."},
+      "cultural": {"en": "Rotate an affected field with rice for one season and other crops for two seasons (TNAU).", "kn": "ಬಾಧಿತ ಹೊಲದಲ್ಲಿ ಒಂದು ಋತು ಭತ್ತ ಮತ್ತು ಎರಡು ಋತು ಇತರ ಬೆಳೆಗಳ ಸರದಿ ಬೆಳೆ (TNAU)."},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [],
+      "expert_when": {"en": "Contact the sugar factory cane-development staff or the KVK.", "kn": "ಸಕ್ಕರೆ ಕಾರ್ಖಾನೆಯ ಕಬ್ಬು ಅಭಿವೃದ್ಧಿ ಸಿಬ್ಬಂದಿ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "partially_verified",
+      "sources": ["tnau_sugarcane_redrot", "tnau_sugarcane_aas"]
+    },
+    {
+      "id": "turmeric_leaf_blotch",
+      "crop": "turmeric",
+      "name": {"en": "Leaf blotch", "kn": "ಅರಿಶಿನ ಎಲೆ ಮಚ್ಚೆ ರೋಗ"},
+      "aliases": ["leaf blotch", "taphrina", "ಎಲೆ ಮಚ್ಚೆ"],
+      "pathogen": "Taphrina maculans",
+      "category": "fungal",
+      "affected_part": "leaves",
+      "detectable_by_model": false,
+      "photo_note": {"en": "No trained turmeric classifier yet.", "kn": "ಅರಿಶಿನ ಮಾದರಿ ಇನ್ನೂ ಇಲ್ಲ."},
+      "symptoms": {"en": "Small oval, rectangular or irregular brown spots on both sides of leaves that become dirty yellow or dark brown; leaves yellow; severe cases look scorched and rhizome yield falls.", "kn": "ಎಲೆಯ ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಸಣ್ಣ ಅಂಡಾಕಾರ/ಆಯತಾಕಾರದ ಕಂದು ಚುಕ್ಕೆಗಳು ಮಸುಕು ಹಳದಿ ಅಥವಾ ಕಡು ಕಂದು ಆಗುತ್ತವೆ; ಎಲೆಗಳು ಹಳದಿ; ತೀವ್ರವಾದಾಗ ಸುಟ್ಟಂತೆ ಕಾಣುತ್ತದೆ, ಇಳುವರಿ ಕುಸಿಯುತ್ತದೆ."},
+      "causes": {"en": "Fungus surviving in infected plant debris.", "kn": "ಸೋಂಕಿತ ಸಸ್ಯ ಅವಶೇಷಗಳಲ್ಲಿ ಉಳಿಯುವ ಶಿಲೀಂಧ್ರ."},
+      "prevention": {"en": "Remove infected debris.", "kn": "ಸೋಂಕಿತ ಅವಶೇಷಗಳನ್ನು ತೆಗೆಯಿರಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "ICAR-IISR: the disease can be controlled by spraying Bavistin (carbendazim) 0.2% or Bordeaux mixture 1%.", "kn": "ICAR-IISR: ಬಾವಿಸ್ಟಿನ್ (ಕಾರ್ಬೆಂಡಜಿಮ್) 0.2% ಅಥವಾ 1% ಬೋರ್ಡೋ ದ್ರಾವಣ ಸಿಂಪಡಣೆಯಿಂದ ನಿಯಂತ್ರಿಸಬಹುದು.", "sources": ["iisr_turmeric"]}
+      ],
+      "expert_when": {"en": "Ask the Horticulture Department or KVK for spray timing.", "kn": "ಸಿಂಪಡಣೆಯ ಸಮಯಕ್ಕಾಗಿ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಕೇಳಿ."},
+      "verification": "source_verified",
+      "sources": ["iisr_turmeric", "tnau_turmeric_aas"]
+    },
+    {
+      "id": "turmeric_rhizome_rot",
+      "crop": "turmeric",
+      "name": {"en": "Rhizome rot / soft rot", "kn": "ಅರಿಶಿನ ಗಡ್ಡೆ ಕೊಳೆ ರೋಗ"},
+      "aliases": ["rhizome rot", "soft rot", "pythium", "ಗಡ್ಡೆ ಕೊಳೆ", "ಕೊಳೆ"],
+      "pathogen": "Pythium aphanidermatum, P. myriotylum, P. graminicolum",
+      "category": "oomycete",
+      "affected_part": "pseudostem base, rhizome",
+      "detectable_by_model": false,
+      "photo_note": {"en": "Diagnosed from the pseudostem base and rhizome.", "kn": "ದಿಂಡಿನ ಬುಡ ಮತ್ತು ಗಡ್ಡೆಯಿಂದ ಗುರುತಿಸಬೇಕು."},
+      "symptoms": {"en": "Yellowing plants; pseudostems come off with a gentle pull; affected rhizomes turn brown instead of orange; clumps remain stunted. Common in Karnataka.", "kn": "ಗಿಡಗಳು ಹಳದಿ; ದಿಂಡು ಸ್ವಲ್ಪ ಎಳೆದರೆ ಕಿತ್ತು ಬರುತ್ತದೆ; ಗಡ್ಡೆ ಕಿತ್ತಳೆ ಬದಲು ಕಂದು ಬಣ್ಣ; ಗಿಡಗಳು ಕುಂಠಿತ. ಕರ್ನಾಟಕದಲ್ಲಿ ಸಾಮಾನ್ಯ."},
+      "causes": {"en": "Soil-borne Pythium species.", "kn": "ಮಣ್ಣಿನಲ್ಲಿರುವ ಪಿಥಿಯಂ ಪ್ರಭೇದಗಳು."},
+      "prevention": {"en": "Select healthy seed rhizomes.", "kn": "ಆರೋಗ್ಯಕರ ಬೀಜದ ಗಡ್ಡೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ."},
+      "cultural": {"en": "", "kn": ""},
+      "biological": {"en": "", "kn": ""},
+      "chemical": [
+        {"en": "ICAR-IISR: treat selected seed rhizomes with mancozeb 0.3% (with an insecticide against rhizome scale) before storage/planting.", "kn": "ICAR-IISR: ಸಂಗ್ರಹ/ನಾಟಿಗೂ ಮುನ್ನ ಆಯ್ದ ಬೀಜದ ಗಡ್ಡೆಗಳನ್ನು ಮ್ಯಾಂಕೋಜೆಬ್ 0.3% ನಿಂದ (ಗಡ್ಡೆ ಹೇನಿಗೆ ಕೀಟನಾಶಕದೊಂದಿಗೆ) ಉಪಚರಿಸಿ.", "sources": ["iisr_turmeric"]}
+      ],
+      "expert_when": {"en": "Contact the KVK when plants yellow in patches.", "kn": "ತುಂಡು ತುಂಡಾಗಿ ಗಿಡಗಳು ಹಳದಿಯಾದರೆ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ."},
+      "verification": "source_verified",
+      "sources": ["ccari_turmeric", "iisr_turmeric", "tnau_turmeric_aas"]
+    }
+  ]
+}

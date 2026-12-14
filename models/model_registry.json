@@ -1,0 +1,20 @@
+{
+  "active": "plant_disease_mobilenetv2_v3_field.keras",
+  "versions": [
+    {
+      "file": "plant_disease_mobilenetv2_plantvillage.keras",
+      "description": "v1 - PlantVillage only",
+      "plantdoc_test_accuracy": 0.2754
+    },
+    {
+      "file": "plant_disease_mobilenetv2.keras",
+      "description": "v2 - grape field adaptation",
+      "plantdoc_test_accuracy": 0.2839
+    },
+    {
+      "file": "plant_disease_mobilenetv2_v3_field.keras",
+      "description": "v3 - PlantDoc field fine-tuning (active)",
+      "plantdoc_test_accuracy": 0.5381
+    }
+  ]
+}

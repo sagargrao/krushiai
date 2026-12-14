@@ -39,3 +39,26 @@ def unfreeze_top_layers(base_model, trainable_layers=30):
     for layer in base_model.layers:
         if isinstance(layer, tf.keras.layers.BatchNormalization):
             layer.trainable = False
+
+
+TRAINING_ONLY_LAYERS = (
+    layers.RandomFlip, layers.RandomRotation, layers.RandomZoom, layers.RandomContrast,
+    layers.RandomTranslation, layers.RandomBrightness, layers.Dropout,
+)
+
+
+def inference_model(model):
+    """Deterministic prediction graph that shares the trained weights.
+
+    Some Keras 3 / TensorFlow combinations leave the Random* augmentation layers
+    active inside ``model.predict()``, so the same photo gave different results on
+    every call. This rebuilds the (linear) top-level graph without augmentation and
+    dropout and calls nested sub-models (MobileNetV2) with ``training=False``.
+    """
+    inputs = tf.keras.Input(shape=model.input_shape[1:], name="leaf_image")
+    x = inputs
+    for layer in model.layers:
+        if isinstance(layer, tf.keras.layers.InputLayer) or isinstance(layer, TRAINING_ONLY_LAYERS):
+            continue
+        x = layer(x, training=False) if isinstance(layer, tf.keras.Model) else layer(x)
+    return tf.keras.Model(inputs, x, name=f"{model.name}_inference")

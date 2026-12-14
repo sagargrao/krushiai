@@ -1,0 +1,76 @@
+{
+  "description": "Provenance register for every image source used (or proposed) for KrishiAI training/evaluation. A class may be trained only when its source, licence and label provenance are verified here. Status values: used | candidate_unverified | not_available.",
+  "sources": [
+    {
+      "id": "plantvillage",
+      "name": "PlantVillage (color images)",
+      "url": "https://github.com/spMohanty/PlantVillage-Dataset",
+      "citation": "Hughes D.P., Salathe M. (2015) An open access repository of images on plant health. arXiv:1511.08060; Mohanty et al. (2016) Front. Plant Sci. 7:1419",
+      "licence": "Not stated in the GitHub repository; check the original publication terms before redistributing images. Images are NOT committed to this repo.",
+      "image_type": "lab images, single leaf on plain background",
+      "status": "used",
+      "used_for": ["original training (v1/v2)", "replay set for v3 field fine-tuning", "retention check"],
+      "classes": [{"class_name": "all 38 classes in models/class_names.json"}]
+    },
+    {
+      "id": "plantdoc",
+      "name": "PlantDoc",
+      "url": "https://github.com/pratikkayal/PlantDoc-Dataset",
+      "citation": "Singh D. et al. (2020) PlantDoc: A Dataset for Visual Plant Disease Detection. CoDS-COMAD 2020",
+      "licence": "CC BY 4.0 (LICENSE.txt in the repository)",
+      "image_type": "field / internet photos with cluttered backgrounds",
+      "status": "used",
+      "used_for": ["train split: v3 field fine-tuning (after removing near-duplicates of test images)",
+                   "test split: independent external evaluation (236 images, 27 mapped classes)",
+                   "tests/fixtures: 4 test images (resized) with attribution"],
+      "class_mapping_file": "plantdoc_class_map.json",
+      "classes": [{"class_name": "28 PlantDoc folders mapped onto 28 of the 38 model classes; see plantdoc_class_map.json"}]
+    },
+    {
+      "id": "arecanut_roboflow_leaf",
+      "name": "Arecanut leaf disease detection (Roboflow Universe, v1)",
+      "url": "https://universe.roboflow.com/plant-disease-detection-qgvim/arecanut-leaf-disease-detection-1jvrb/dataset/1",
+      "licence": "UNVERIFIED - check the licence shown on the dataset page",
+      "image_type": "object-detection annotations (~102 images, 640x640, augmented), classes like 'spots' / 'healthy'",
+      "status": "candidate_unverified",
+      "notes": "Very small, augmented and labelled as bounding boxes by an unknown annotator; label provenance must be checked by an arecanut expert before use. Could not be downloaded in the build environment (host not reachable).",
+      "classes": []
+    },
+    {
+      "id": "rice_leaf_candidates",
+      "name": "Rice leaf disease image collections (e.g. Mendeley Data 'Rice Leaf Disease Image Samples'; UCI 'Rice Leaf Diseases')",
+      "url": "",
+      "licence": "UNVERIFIED",
+      "status": "candidate_unverified",
+      "notes": "Search Mendeley Data / UCI; verify licence, collection location (prefer India), and that labels were assigned by plant pathologists. Not downloaded: dataset hosts were not reachable from the build environment.",
+      "classes": []
+    },
+    {
+      "id": "coffee_rocole",
+      "name": "RoCoLe - Robusta coffee leaf images",
+      "url": "",
+      "licence": "UNVERIFIED (reported as CC BY 4.0 on Mendeley Data - confirm)",
+      "status": "candidate_unverified",
+      "notes": "Collected in Colombia (Robusta). Useful for leaf rust; Indian Arabica field images would still be needed.",
+      "classes": []
+    },
+    {
+      "id": "mango_mangoleafbd",
+      "name": "MangoLeafBD",
+      "url": "",
+      "licence": "UNVERIFIED (reported as CC BY 4.0 on Mendeley Data - confirm)",
+      "status": "candidate_unverified",
+      "notes": "Collected in Bangladesh; includes anthracnose and powdery mildew classes.",
+      "classes": []
+    },
+    {
+      "id": "karnataka_field_collection",
+      "name": "Planned: KrishiAI Karnataka field collection (arecanut, paddy, ragi, coconut, black pepper, coffee, banana, chilli, groundnut, sugarcane, turmeric)",
+      "url": "",
+      "licence": "To be agreed with contributors (farmers / KVK / UAS / CPCRI)",
+      "status": "not_available",
+      "notes": "Recommended route for reliable Karnataka coverage: photos labelled or confirmed by CPCRI Vittal, UAHS Shivamogga, UAS Bengaluru/Dharwad or KVK scientists, with GPS/district, date and plant part recorded.",
+      "classes": []
+    }
+  ]
+}

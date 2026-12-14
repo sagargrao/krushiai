@@ -1,27 +1,33 @@
 """KrishiAI — Smart Plant Health Assistant (Streamlit Application)."""
 import json
+import logging
 import re
-from io import BytesIO
 
-import numpy as np
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
-import tensorflow as tf
 
+from chat_ui import render_chat_widget
 from config import (
+    ACCEPTED_IMAGE_FORMATS,
     CLASS_NAMES_PATH,
     CLASSIFICATION_REPORT_PATH,
+    CONFIDENCE_THRESHOLD,
     CONFUSION_MATRIX_PATH,
+    MAX_UPLOAD_BYTES,
     METRICS_PATH,
     MODEL_PATH,
     TRAINING_CURVES_PATH,
 )
 from i18n import CROPS_LIST, TRANSLATIONS, disease_label, treatment_for
+from predictor import ModelUnavailableError, load_model_and_classes, predict_image
 from styles import LEAF_LOGO_SVG, UPLOAD_LEAF_SVG, build_css, get_theme_colors
-from utils import load_class_names, load_rgb_image
+from utils import ImageValidationError, decode_image
 
-MAX_FILE_BYTES = 10 * 1024 * 1024
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger("krishiai.app")
+
+MAX_FILE_BYTES = MAX_UPLOAD_BYTES
 
 st.set_page_config(
     page_title="KrishiAI — Smart Plant Health Assistant",
@@ -52,6 +58,8 @@ if "prediction" not in st.session_state:
     st.session_state.prediction = None
 if "is_predicting" not in st.session_state:
     st.session_state.is_predicting = False
+if "predict_error" not in st.session_state:
+    st.session_state.predict_error = None
 
 
 def set_language(next_lang: str):
@@ -73,6 +81,7 @@ def reset_upload():
     st.session_state.uploaded_bytes = None
     st.session_state.uploaded_name = None
     st.session_state.prediction = None
+    st.session_state.predict_error = None
     st.session_state.is_predicting = False
     st.session_state.uploader_key += 1
 
@@ -88,12 +97,13 @@ st.markdown(build_css(dark), unsafe_allow_html=True)
 # Model & artifact loading (cached)
 # ---------------------------------------------------------------------------
 @st.cache_resource
-def load_artifacts(model_mtime, class_mtime):
-    if not MODEL_PATH.exists() or not CLASS_NAMES_PATH.exists():
+def load_artifacts(model_path, model_mtime, class_mtime):
+    """Load the model once per process; mtimes in the cache key reload it after an update."""
+    try:
+        return load_model_and_classes(MODEL_PATH, CLASS_NAMES_PATH)
+    except ModelUnavailableError:
+        logger.exception("Model could not be loaded")
         return None, None
-    loaded_model = tf.keras.models.load_model(MODEL_PATH)
-    names = load_class_names(CLASS_NAMES_PATH)
-    return loaded_model, names
 
 
 @st.cache_data
@@ -131,7 +141,7 @@ def load_per_class_report():
 
 model_mtime = MODEL_PATH.stat().st_mtime_ns if MODEL_PATH.exists() else None
 class_mtime = CLASS_NAMES_PATH.stat().st_mtime_ns if CLASS_NAMES_PATH.exists() else None
-model, class_names = load_artifacts(model_mtime, class_mtime)
+model, class_names = load_artifacts(str(MODEL_PATH), model_mtime, class_mtime)
 
 # ---------------------------------------------------------------------------
 # Top Navigation Bar (2-tier clean layout so nothing truncates in EN or KN)
@@ -321,10 +331,11 @@ elif page == "detect":
                         st.session_state.uploaded_bytes = raw_bytes
                         st.session_state.uploaded_name = uploaded_file.name
                         st.session_state.prediction = None
+                        st.session_state.predict_error = None
 
             if st.session_state.uploaded_bytes is not None:
                 try:
-                    preview_array = load_rgb_image(BytesIO(st.session_state.uploaded_bytes))
+                    decode_image(st.session_state.uploaded_bytes, allowed_formats=ACCEPTED_IMAGE_FORMATS)
                     st.image(
                         st.session_state.uploaded_bytes,
                         caption=f"{st.session_state.uploaded_name or ''} • {T['image_ready']}",
@@ -349,26 +360,29 @@ elif page == "detect":
                         disabled=(model is None or st.session_state.is_predicting),
                     ):
                         st.session_state.is_predicting = True
+                        st.session_state.predict_error = None
                         progress_bar = st.progress(15, text=T["analyzing"])
                         with st.spinner(T["analyzing"]):
-                            batch = np.expand_dims(preview_array, axis=0)
-                            progress_bar.progress(55, text=T["analyzing"])
-                            probabilities = model.predict(batch, verbose=0)[0]
-                            progress_bar.progress(90, text=T["analyzing"])
-                            ranked = np.argsort(probabilities)[::-1]
-                            best = int(ranked[0])
-                            st.session_state.prediction = {
-                                "name": class_names[best],
-                                "confidence": float(probabilities[best]),
-                                "ranked": [int(i) for i in ranked[:3]],
-                                "probs": [float(probabilities[i]) for i in ranked[:3]],
-                            }
-                            progress_bar.progress(100, text=T["analysis_done"])
+                            try:
+                                progress_bar.progress(55, text=T["analyzing"])
+                                result = predict_image(st.session_state.uploaded_bytes, model, class_names)
+                                st.session_state.prediction = result.as_dict()
+                                progress_bar.progress(100, text=T["analysis_done"])
+                            except ImageValidationError as exc:
+                                st.session_state.prediction = None
+                                st.session_state.predict_error = exc.code
+                            except Exception:  # keep tracebacks in the server log only
+                                logger.exception("Prediction failed")
+                                st.session_state.prediction = None
+                                st.session_state.predict_error = "prediction"
                         st.session_state.is_predicting = False
                         st.rerun()
 
-                except ValueError:
-                    st.error(T["invalid"])
+                    if st.session_state.predict_error:
+                        st.error(T.get(f"err_{st.session_state.predict_error}", T["err_prediction"]))
+
+                except ImageValidationError as exc:
+                    st.error(T.get(f"err_{exc.code}", T["invalid"]))
                     st.session_state.uploaded_bytes = None
             else:
                 st.markdown(
@@ -416,13 +430,14 @@ elif page == "detect":
         conf = prediction["confidence"]
         conf_pct = conf * 100.0
         is_healthy = "healthy" in raw_name.lower()
-        is_low_conf = conf < 0.60
+        is_low_conf = conf < CONFIDENCE_THRESHOLD
+        pred_status = prediction.get("status", "uncertain" if is_low_conf else ("healthy" if is_healthy else "disease"))
 
-        if is_healthy and not is_low_conf:
+        if pred_status == "healthy":
             status_cls = "status-healthy"
             status_txt = f"✅ {T['healthy']}"
             bar_color = "#22C55E"
-        elif is_low_conf:
+        elif pred_status == "uncertain":
             status_cls = "status-uncertain"
             status_txt = f"⚠️ {T['uncertain']}"
             bar_color = "#F59E0B"
@@ -434,6 +449,20 @@ elif page == "detect":
         guide = treatment_for(raw_name, lang=lang, no_specific_msg=T["no_specific"])
         category_txt = T[guide["category_key"]]
         display_disease = disease_label(raw_name, lang=lang)
+        crop_txt = display_disease.split(" — ")[0]
+        top_list = prediction.get("top") or []
+        warning_lines = []
+        for code in prediction.get("warnings", []):
+            if code == "low_confidence":
+                continue  # shown by the existing low-confidence banner below
+            if code == "ambiguous" and len(top_list) >= 2:
+                warning_lines.append(T["warn_ambiguous"].format(
+                    first=disease_label(top_list[0][0], lang=lang), second=disease_label(top_list[1][0], lang=lang)))
+            elif code == "small_image":
+                q = prediction.get("quality", {})
+                warning_lines.append(T["warn_small_image"].format(w=q.get("width", "?"), h=q.get("height", "?")))
+            elif f"warn_{code}" in T:
+                warning_lines.append(T[f"warn_{code}"])
 
         st.markdown("<div style='height:1.4rem'></div>", unsafe_allow_html=True)
         st.markdown(f"## 📋 {T['result']}")
@@ -448,6 +477,7 @@ elif page == "detect":
                 <div class="k-card">
                     <span class="status-pill {status_cls}">{status_txt}</span>
                     <h2 style="margin:0.85rem 0 0.25rem 0 !important; font-size:1.55rem !important;">{display_disease}</h2>
+                    <p class="muted" style="margin-bottom:0.2rem; font-weight:600;">{T["crop_label"]}: {crop_txt}</p>
                     <p class="muted" style="margin-bottom:0.9rem; font-weight:600;">{T["disease_category"]}: {category_txt}</p>
                     <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.95rem;">
                         <span>{T["confidence"]}</span>
@@ -463,6 +493,9 @@ elif page == "detect":
             )
             if is_low_conf:
                 st.warning(T["low_conf"])
+            if warning_lines:
+                st.warning(f"**{T['warnings_title']}:**\n\n" + "\n\n".join(f"• {w}" for w in warning_lines))
+            st.caption(T["closed_set_note"])
 
         st.markdown("<div style='height:0.9rem'></div>", unsafe_allow_html=True)
         g1, g2 = st.columns(2, gap="medium")
@@ -504,8 +537,8 @@ elif page == "detect":
 
         st.markdown(f"### 📊 {T['top_predictions']}")
         top_df = pd.DataFrame({
-            T["col_disease"]: [disease_label(class_names[i], lang=lang) for i in prediction["ranked"]],
-            T["col_probability"]: [f"{p * 100:.2f}%" for p in prediction["probs"]],
+            T["col_disease"]: [disease_label(name, lang=lang) for name, _ in top_list],
+            T["col_probability"]: [f"{p * 100:.2f}%" for _, p in top_list],
         })
         st.dataframe(top_df, hide_index=True, use_container_width=True)
 
@@ -595,6 +628,22 @@ elif page == "performance":
             """,
             unsafe_allow_html=True,
         )
+
+    comparison_path = METRICS_PATH.parent / "model_comparison.json"
+    if comparison_path.exists():
+        try:
+            versions = json.loads(comparison_path.read_text(encoding="utf-8")).get("models", [])
+        except (OSError, ValueError):
+            versions = []
+        if versions:
+            st.markdown(f"<h3 style='margin-top:1.2rem'>📈 {T['versions_title']}</h3>", unsafe_allow_html=True)
+            st.dataframe(pd.DataFrame({
+                T["col_version"]: [v["version"] for v in versions],
+                T["col_field_acc"]: [f"{v['plantdoc_test_accuracy'] * 100:.1f}%" for v in versions],
+                T["col_top3"]: [f"{v['plantdoc_test_top3'] * 100:.1f}%" for v in versions],
+                T["col_conf_acc"]: [f"{v['accuracy_when_above_60pct'] * 100:.1f}%" for v in versions],
+            }), hide_index=True, use_container_width=True)
+            st.caption(T["versions_note"])
 
     st.markdown(
         f"""
@@ -711,6 +760,11 @@ else:
             """,
             unsafe_allow_html=True,
         )
+
+# ---------------------------------------------------------------------------
+# Global floating AI assistant (mounted once for every page)
+# ---------------------------------------------------------------------------
+render_chat_widget(T, lang, colors, dark)
 
 # ---------------------------------------------------------------------------
 # Footer
