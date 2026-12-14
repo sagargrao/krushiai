@@ -1,0 +1,30 @@
+{
+  "git_commit": "8ddcdb9ca479798dd1111fc068d6b12c65f51c72",
+  "branch": "feature/v4-audit-and-expansion",
+  "pytest_passed": 77,
+  "pytest_failed": 0,
+  "active_model": "models/plant_disease_mobilenetv2_v3_field.keras",
+  "hardware": {
+    "tensorflow": "2.18.1",
+    "gpus": []
+  },
+  "baseline_metrics": {
+    "v1_plantvillage_only": {
+      "plantdoc_test_top1": 0.2754,
+      "plantdoc_test_top3": 0.4449,
+      "plantdoc_test_macro_f1": 0.2692
+    },
+    "v2_grape_adapted": {
+      "plantdoc_test_top1": 0.2839,
+      "plantdoc_test_top3": 0.5,
+      "plantdoc_test_macro_f1": 0.2441,
+      "plantvillage_retention": 0.9842
+    },
+    "v3_field_active": {
+      "plantdoc_test_top1": 0.5381,
+      "plantdoc_test_top3": 0.7839,
+      "plantdoc_test_macro_f1": 0.5218,
+      "plantvillage_retention": 0.9404
+    }
+  }
+}
