@@ -82,7 +82,7 @@ PLANT_COLOUR_MIN_FRACTION = float(os.getenv("PLANT_COLOUR_MIN_FRACTION", "0.10")
 # AI chatbot provider (keys come ONLY from environment variables)
 # ---------------------------------------------------------------------------
 AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini").strip().lower()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.7-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "")  # must be set explicitly when AI_PROVIDER=openai
 AI_TIMEOUT_SECONDS = float(os.getenv("AI_TIMEOUT_SECONDS", "30"))
 KEY_PLACEHOLDERS = {"", "YOUR_GEMINI_API_KEY_HERE", "YOUR_OPENAI_API_KEY_HERE"}

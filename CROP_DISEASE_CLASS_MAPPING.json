@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "base_model": "models/plant_disease_mobilenetv2_v3_field.keras",
+  "crops": {
+    "maize": {
+      "display_name_en": "Maize (Corn)",
+      "display_name_kn": "ಮೆಕ್ಕೆಜೋಳ",
+      "status": "trained_in_v3",
+      "classes": {
+        "Corn_(maize)___healthy": {"label": "Healthy", "v3_index_supported": true},
+        "Corn_(maize)___Common_rust_": {"label": "Common Rust", "v3_index_supported": true},
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {"label": "Gray Leaf Spot", "v3_index_supported": true},
+        "Corn_(maize)___Northern_Leaf_Blight": {"label": "Northern Leaf Blight", "v3_index_supported": true}
+      }
+    },
+    "rice": {
+      "display_name_en": "Rice (Paddy)",
+      "display_name_kn": "ಭತ್ತ",
+      "status": "planned_pending_dataset",
+      "classes": {
+        "Rice___Healthy": {"label": "Healthy", "v3_index_supported": false},
+        "Rice___Rice_Blast": {"label": "Rice Blast", "v3_index_supported": false},
+        "Rice___Brown_Spot": {"label": "Brown Spot", "v3_index_supported": false},
+        "Rice___Bacterial_Leaf_Blight": {"label": "Bacterial Leaf Blight", "v3_index_supported": false},
+        "Rice___Leaf_Scald": {"label": "Leaf Scald", "v3_index_supported": false},
+        "Rice___Narrow_Brown_Leaf_Spot": {"label": "Narrow Brown Leaf Spot", "v3_index_supported": false},
+        "Rice___Sheath_Blight": {"label": "Sheath Blight", "v3_index_supported": false},
+        "Rice___Rice_Tungro": {"label": "Rice Tungro", "v3_index_supported": false},
+        "Rice___Leaf_Smut": {"label": "Leaf Smut", "v3_index_supported": false}
+      }
+    },
+    "wheat": {
+      "display_name_en": "Wheat",
+      "display_name_kn": "ಗೋಧಿ",
+      "status": "planned_pending_dataset",
+      "classes": {
+        "Wheat___Healthy": {"label": "Healthy", "v3_index_supported": false},
+        "Wheat___Yellow_Rust": {"label": "Yellow Rust / Stripe Rust", "v3_index_supported": false},
+        "Wheat___Leaf_Rust": {"label": "Leaf Rust / Brown Rust", "v3_index_supported": false},
+        "Wheat___Stem_Rust": {"label": "Stem Rust", "v3_index_supported": false},
+        "Wheat___Powdery_Mildew": {"label": "Powdery Mildew", "v3_index_supported": false},
+        "Wheat___Septoria_Leaf_Blotch": {"label": "Septoria Leaf Blotch", "v3_index_supported": false}
+      }
+    }
+  }
+}

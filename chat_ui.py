@@ -43,22 +43,35 @@ def _css(colors: dict, dark: bool) -> str:
 .st-key-krishi_chat_fab button p {{ font-size: 1.55rem !important; color: #fff !important; }}
 .st-key-krishi_chat_panel {{
     position: fixed !important; right: 1.4rem; bottom: 5.9rem; z-index: 999990;
-    width: min(400px, calc(100vw - 1.6rem)) !important; max-height: calc(100vh - 8rem);
+    width: min(400px, calc(100vw - 1.6rem)) !important;
+    height: min(520px, calc(100vh - 8rem)); max-height: calc(100vh - 8rem);
     background: {colors["card"]}; border: 1px solid {colors["border"]}; border-radius: 20px;
     box-shadow: 0 18px 48px rgba(0,0,0,{0.45 if dark else 0.18}); padding: 0.8rem 0.85rem 0.6rem 0.85rem;
-    overflow: hidden; gap: 0.45rem !important;
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden; gap: 0.45rem !important;
 }}
 .st-key-krishi_chat_panel.kchat-min, .st-key-krishi_chat_min {{ max-height: none; }}
-.st-key-krishi_chat_header {{ gap: 0.25rem !important; }}
+.st-key-krishi_chat_header {{ gap: 0.25rem !important; flex: 0 0 auto; }}
+.st-key-krishi_chat_panel > div:has(.st-key-krishi_chat_messages) {{ flex: 1 1 auto; min-height: 0; }}
 .st-key-krishi_chat_header button {{
     min-height: 2rem; height: 2rem; padding: 0 0.45rem !important; border-radius: 10px !important;
 }}
 .kchat-title {{ font-weight: 800; color: {colors["heading"]}; font-size: 1.02rem; line-height: 1.2; }}
 .kchat-sub {{ font-size: 0.74rem; color: {colors["muted"]}; line-height: 1.25; }}
 .st-key-krishi_chat_messages {{
-    display: flex !important; flex-direction: column-reverse !important;
-    overflow-y: auto; max-height: min(52vh, 430px); min-height: 160px; padding-right: 0.2rem;
+    display: flex !important; flex-direction: column !important;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-gutter: stable; scrollbar-width: thin;
+    scrollbar-color: {colors["secondary"]} {colors["bg_soft"]}; padding-right: 0.2rem;
 }}
+.st-key-krishi_chat_messages::-webkit-scrollbar {{ width: 8px; }}
+.st-key-krishi_chat_messages::-webkit-scrollbar-track {{
+    background: {colors["bg_soft"]}; border-radius: 999px;
+}}
+.st-key-krishi_chat_messages::-webkit-scrollbar-thumb {{
+    background: {colors["secondary"]}; border: 2px solid {colors["bg_soft"]}; border-radius: 999px;
+}}
+.st-key-krishi_chat_messages::-webkit-scrollbar-thumb:hover {{ background: {colors["primary_hover"]}; }}
+.st-key-krishi_chat_form {{ flex: 0 0 auto; }}
 .st-key-krishi_chat_messages [data-testid="stChatMessage"] {{
     padding: 0.55rem 0.7rem; border-radius: 14px; margin-bottom: 0.35rem; background: {bot_bg};
 }}
@@ -87,7 +100,9 @@ def _css(colors: dict, dark: bool) -> str:
 .k-footer {{ padding-bottom: 4.8rem !important; }}
 @media (max-width: 640px) {{
     .st-key-krishi_chat_fab {{ right: 0.9rem; bottom: 0.9rem; }}
-    .st-key-krishi_chat_panel {{ right: 0.8rem; bottom: 5.1rem; max-height: calc(100vh - 6.5rem); }}
+    .st-key-krishi_chat_panel {{
+        right: 0.8rem; bottom: 5.1rem; height: calc(100vh - 6.5rem); max-height: calc(100vh - 6.5rem);
+    }}
 }}
 @media print {{ .st-key-krishi_chat_fab, .st-key-krishi_chat_panel {{ display: none !important; }} }}
 </style>
@@ -157,8 +172,6 @@ def render_chat_widget(T: dict, lang: str, colors: dict, dark: bool) -> None:
             )
 
         with st.container(key="krishi_chat_messages"):
-            # Rendered newest-first; CSS column-reverse shows oldest at the top and keeps
-            # the view anchored on the newest message.
             if ss.chat_pending is not None:
                 with st.chat_message("assistant", avatar="🌿"):
                     st.markdown(TYPING_HTML, unsafe_allow_html=True)
@@ -170,7 +183,7 @@ def render_chat_widget(T: dict, lang: str, colors: dict, dark: bool) -> None:
                         ss.chat_history.append({"role": "assistant", "content": T["chat_error"], "mode": "error"})
                     ss.chat_pending = None
                 st.rerun()
-            for msg in reversed(ss.chat_history):
+            for msg in ss.chat_history:
                 with st.chat_message(msg["role"], avatar="🧑‍🌾" if msg["role"] == "user" else "🌿"):
                     st.markdown(msg["content"])
             with st.chat_message("assistant", avatar="🌿"):

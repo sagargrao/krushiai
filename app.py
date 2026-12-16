@@ -447,6 +447,8 @@ elif page == "detect":
             bar_color = "#EA580C"
 
         guide = treatment_for(raw_name, lang=lang, no_specific_msg=T["no_specific"])
+        from treatment_module import render_treatment_and_dosage_section
+        render_treatment_and_dosage_section(raw_name, lang=lang)
         category_txt = T[guide["category_key"]]
         display_disease = disease_label(raw_name, lang=lang)
         crop_txt = display_disease.split(" — ")[0]

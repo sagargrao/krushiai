@@ -116,7 +116,9 @@ def test_gemini_call_is_server_side_and_grounded(monkeypatch, caplog):
     with caplog.at_level(logging.DEBUG):
         reply = chatbot.answer("arecanut fruit rot control", scan_prediction=SCAN_DISEASE)
     assert reply.mode == "ai" and "Bordeaux" in reply.text
-    assert captured["url"].startswith("https://generativelanguage.googleapis.com/")
+    assert captured["url"] == (
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+    )
     assert secret not in captured["url"]  # key travels in a header, not the URL
     assert captured["headers"].get("X-goog-api-key") == secret
     prompt = captured["body"]["contents"][-1]["parts"][0]["text"]

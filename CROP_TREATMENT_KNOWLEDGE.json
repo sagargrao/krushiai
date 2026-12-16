@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "last_verified": "2026-12-16",
+  "entries": [
+    {
+      "id": "rice_blast",
+      "crop": "Rice (Paddy)",
+      "disease_en": "Rice Blast",
+      "disease_kn": "ಭತ್ತದ ಬೆಂಕಿ ರೋಗ (ರೈಸ್ ಬ್ಲಾಸ್ಟ್)",
+      "causal_organism": "Magnaporthe oryzae",
+      "symptoms_en": "Diamond- or spindle-shaped lesions with gray/white centers and dark brown margins on leaves, collars, or panicles.",
+      "symptoms_kn": "ಎಲೆಗಳ ಮೇಲೆ ಬೂದು/ಬಿಳಿ ಮಧ್ಯಭಾಗ ಮತ್ತು ಕಂದು ಅಂಚಿನ ವಜ್ರಾಕಾರದ ಮಚ್ಚೆಗಳು ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ.",
+      "favorable_conditions": "High humidity, prolonged leaf wetness, and excessive nitrogen fertilization.",
+      "management_en": "Use resistant varieties, avoid excess nitrogen, maintain proper water management, and consult local KVK/SAU for approved fungicide guidance.",
+      "management_kn": "ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ, ಹೆಚ್ಚುವರಿ ಸಾರಜನಕ ಗೊಬ್ಬರವನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ಸ್ಥಳೀಯ ಕೆವಿಕೆ/ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯದ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+      "source_name": "IRRI Rice Knowledge Bank",
+      "source_url": "https://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/blast-leaf-collar"
+    },
+    {
+      "id": "rice_bacterial_leaf_blight",
+      "crop": "Rice (Paddy)",
+      "disease_en": "Bacterial Leaf Blight",
+      "disease_kn": "ಭತ್ತದ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಕರಗು ರೋಗ",
+      "causal_organism": "Xanthomonas oryzae pv. oryzae",
+      "symptoms_en": "Water-soaked stripes along leaf margins turning yellow-white and drying from tips downward.",
+      "symptoms_kn": "ಎಲೆಯ ಅಂಚುಗಳಲ್ಲಿ ನೀರಿನಲ್ಲಿ ನೆನೆದಂತಹ ಗೆರೆಗಳು ಕಾಣಿಸಿ ಹಳದಿ-ಬಿಳಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿ ತುದಿಯಿಂದ ಒಣಗುತ್ತವೆ.",
+      "favorable_conditions": "Warm temperatures, heavy rain/wind, and high nitrogen.",
+      "management_en": "Plant resistant varieties, drain standing water if severe, avoid clipping seedlings during transplanting, and follow ICAR Kharif agro-advisories.",
+      "management_kn": "ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬೆಳೆಯಿರಿ, ನಿಂತ ನೀರನ್ನು ಬಸಿದುಹಾಕಿ ಮತ್ತು ಐಸಿಎಆರ್ ಸಲಹೆಗಳನ್ನು ಅನುಸರಿಸಿ.",
+      "source_name": "ICAR Kharif Agro-Advisories 2025",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf"
+    },
+    {
+      "id": "maize_common_rust",
+      "crop": "Maize (Corn)",
+      "disease_en": "Common Rust",
+      "disease_kn": "ಮೆಕ್ಕೆಜೋಳದ ತುಕ್ಕು ರೋಗ",
+      "causal_organism": "Puccinia sorghi",
+      "symptoms_en": "Cinnamon-brown, powdery pustules scattered on both upper and lower leaf surfaces.",
+      "symptoms_kn": "ಎಲೆಯ ಮೇಲ್ಭಾಗ ಮತ್ತು ಕೆಳಭಾಗದಲ್ಲಿ ಕಂದು ಬಣ್ಣದ ಪುಡಿಯಂತಹ ಗುಳ್ಳೆಗಳು ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ.",
+      "favorable_conditions": "Cool to moderate temperatures with high relative humidity.",
+      "management_en": "Grow resistant maize hybrids, remove crop residue, and consult ICAR-IIMR or local KVK if severity threatens yield.",
+      "management_kn": "ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬೆಳೆಯಿರಿ, ಬೆಳೆ ಅವಶೇಷಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ ಮತ್ತು ಸ್ಥಳೀಯ ಕೆವಿಕೆ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+      "source_name": "ICAR-IIMR Crop Protection",
+      "source_url": "https://iimr.res.in/public/divisions/crop-protection"
+    },
+    {
+      "id": "maize_northern_leaf_blight",
+      "crop": "Maize (Corn)",
+      "disease_en": "Northern Leaf Blight",
+      "disease_kn": "ಮೆಕ್ಕೆಜೋಳದ ಉತ್ತರ ಎಲೆ ಕರಗು ರೋಗ",
+      "causal_organism": "Exserohilum turcicum",
+      "symptoms_en": "Long, elliptical, grayish-green to tan cigar-shaped lesions on leaves.",
+      "symptoms_kn": "ಎಲೆಗಳ ಮೇಲೆ ಉದ್ದನೆಯ, ಬೂದು-ಹಸಿರು ಅಥವಾ ಕಂದು ಬಣ್ಣದ ಸಿಗಾರ್ ಆಕಾರದ ಮಚ್ಚೆಗಳು ಕಾಣಿಸುತ್ತವೆ.",
+      "favorable_conditions": "Moderate temperatures and heavy dew or rainfall.",
+      "management_en": "Use resistant hybrids, practice crop rotation with non-host crops, and follow ICAR-IIMR/KVK recommendations.",
+      "management_kn": "ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ, ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ ಮತ್ತು ಐಸಿಎಆರ್-ಐಐಎಂಆರ್ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+      "source_name": "ICAR-IIMR Crop Protection",
+      "source_url": "https://iimr.res.in/public/divisions/crop-protection"
+    },
+    {
+      "id": "wheat_yellow_rust",
+      "crop": "Wheat",
+      "disease_en": "Yellow Rust / Stripe Rust",
+      "disease_kn": "ಗೋಧಿಯ ಹಳದಿ ತುಕ್ಕು ರೋಗ",
+      "causal_organism": "Puccinia striiformis f. sp. tritici",
+      "symptoms_en": "Yellow-orange pustules arranged in narrow, linear stripes between leaf veins.",
+      "symptoms_kn": "ಎಲೆಯ ನರಗಳ ನಡುವೆ ಹಳದಿ-ಕಿತ್ತಳೆ ಬಣ್ಣದ ಪುಡಿಯಂತಹ ಗೆರೆಗಳು ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ.",
+      "favorable_conditions": "Cool, moist weather with morning dew.",
+      "management_en": "Grow resistant wheat varieties, monitor fields early, and follow PPQS yellow rust management guidelines with local agriculture officer advice.",
+      "management_kn": "ರೋಗ ನಿರೋಧಕ ಗೋಧಿ ತಳಿಗಳನ್ನು ಬೆಳೆಯಿರಿ ಮತ್ತು ಪಿಪಿಕ್ಯೂಎಸ್ ಮಾರ್ಗಸೂಚಿಗಳಂತೆ ಕೃಷಿ ಅಧಿಕಾರಿಗಳ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+      "source_name": "PPQS Management of Yellow Rust of Wheat",
+      "source_url": "https://ppqs.gov.in/sites/default/files/pop_for_management_of_yellow_rust_of_wheat.pdf"
+    },
+    {
+      "id": "wheat_leaf_rust",
+      "crop": "Wheat",
+      "disease_en": "Leaf Rust / Brown Rust",
+      "disease_kn": "ಗೋಧಿಯ ಕಂದು ಎಲೆ ತುಕ್ಕು ರೋಗ",
+      "causal_organism": "Puccinia triticina",
+      "symptoms_en": "Small, round-to-oval orange-brown pustules scattered irregularly on upper leaf surfaces.",
+      "symptoms_kn": "ಎಲೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಸಣ್ಣ, ದುಂಡಾದ ಕಿತ್ತಳೆ-ಕಂದು ಬಣ್ಣದ ಗುಳ್ಳೆಗಳು ಹರಡಿರುತ್ತವೆ.",
+      "favorable_conditions": "Moderate temperatures and prolonged dew periods.",
+      "management_en": "Use resistant cultivars, avoid late sowing, and consult ICAR-IIWBR / local KVK for approved management.",
+      "management_kn": "ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ, ತಡವಾಗಿ ಬಿತ್ತನೆ ಮಾಡುವುದನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ಸ್ಥಳೀಯ ಕೆವಿಕೆ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+      "source_name": "PPQS / ICAR-IIWBR",
+      "source_url": "https://ppqs.gov.in/sites/default/files/pop_for_management_of_yellow_rust_of_wheat.pdf"
+    }
+  ]
+}
