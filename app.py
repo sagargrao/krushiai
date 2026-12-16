@@ -23,6 +23,10 @@ from i18n import CROPS_LIST, TRANSLATIONS, disease_label, treatment_for
 from predictor import ModelUnavailableError, load_model_and_classes, predict_image
 from styles import LEAF_LOGO_SVG, UPLOAD_LEAF_SVG, build_css, get_theme_colors
 from utils import ImageValidationError, decode_image
+from plant_selection import supported_crops, crop_matches
+from symptom_analysis import SYMPTOM_OPTIONS, analyze_symptoms
+from verified_product_service import find_verified_products
+from dosage_calculator import TANK_CAPACITIES_LITRES, calculate_tank_quantity
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("krishiai.app")
@@ -60,6 +64,14 @@ if "is_predicting" not in st.session_state:
     st.session_state.is_predicting = False
 if "predict_error" not in st.session_state:
     st.session_state.predict_error = None
+if "selected_crop" not in st.session_state:
+    st.session_state.selected_crop = None
+if "selected_symptoms" not in st.session_state:
+    st.session_state.selected_symptoms = []
+if "symptom_description" not in st.session_state:
+    st.session_state.symptom_description = ""
+if "symptom_duration" not in st.session_state:
+    st.session_state.symptom_duration = None
 
 
 def set_language(next_lang: str):
@@ -83,6 +95,14 @@ def reset_upload():
     st.session_state.prediction = None
     st.session_state.predict_error = None
     st.session_state.is_predicting = False
+    st.session_state.selected_crop = None
+    st.session_state.selected_symptoms = []
+    st.session_state.symptom_description = ""
+    st.session_state.symptom_duration = None
+    st.session_state.selected_crop_label = None
+    st.session_state.selected_symptom_labels = []
+    st.session_state.symptom_description_input = ""
+    st.session_state.symptom_duration_select = ""
     st.session_state.uploader_key += 1
 
 
@@ -342,6 +362,49 @@ elif page == "detect":
                         use_container_width=True,
                     )
 
+                    st.markdown(f"#### 🌱 {T['step2_crop_title']}")
+                    model_crops = supported_crops(class_names)
+                    kn_crop_names = dict(zip(CROPS_LIST["en"], CROPS_LIST["kn"]))
+                    if lang == "kn":
+                        crop_options = [kn_crop_names.get(crop, crop) for crop in model_crops]
+                        crop_reverse = {kn_crop_names.get(crop, crop): crop for crop in model_crops}
+                        not_sure_label = T["crop_not_sure"]
+                        options = crop_options + [not_sure_label]
+                        selected_label = st.selectbox(
+                            T["crop_search"], options, key="selected_crop_label", index=None,
+                            placeholder=T["crop_search"])
+                        if selected_label == not_sure_label:
+                            st.session_state.selected_crop = "not_sure"
+                        elif selected_label:
+                            st.session_state.selected_crop = crop_reverse[selected_label]
+                        if st.session_state.selected_crop == "not_sure":
+                            st.info(T["crop_not_sure_help"])
+                    else:
+                        options = model_crops + [T["crop_not_sure"]]
+                        selected_label = st.selectbox(
+                            T["crop_search"], options, key="selected_crop_label", index=None,
+                            placeholder=T["crop_search"])
+                        st.session_state.selected_crop = "not_sure" if selected_label == T["crop_not_sure"] else selected_label
+                        if st.session_state.selected_crop == "not_sure":
+                            st.info(T["crop_not_sure_help"])
+
+                    st.markdown(f"#### 🩺 {T['step3_symptoms_title']}")
+                    symptom_labels = [(key, kn if lang == "kn" else en) for key, en, kn in SYMPTOM_OPTIONS]
+                    symptom_selection = st.multiselect(
+                        T["symptom_options"],
+                        [label for _, label in symptom_labels],
+                        key="selected_symptom_labels",
+                        placeholder=T["symptom_options"],
+                    )
+                    label_to_key = {label: key for key, label in symptom_labels}
+                    st.session_state.selected_symptoms = [label_to_key[label] for label in symptom_selection]
+                    st.session_state.symptom_description = st.text_input(
+                        T["symptom_other"], key="symptom_description_input")
+                    duration_options = T["symptom_duration_options"]
+                    st.session_state.symptom_duration = st.selectbox(
+                        T["symptom_duration"], [""] + duration_options,
+                        key="symptom_duration_select", index=0)
+
                     act1, act2 = st.columns(2)
                     if act1.button(
                         f"🗑️ {T['remove']}",
@@ -353,12 +416,14 @@ elif page == "detect":
                         st.rerun()
 
                     if act2.button(
-                        f"🔬 {T['detect_btn']}",
+                        f"🔬 {T.get('analyze_leaf', T['detect_btn'])}",
                         key="btn_detect",
                         type="primary",
                         use_container_width=True,
                         disabled=(model is None or st.session_state.is_predicting),
                     ):
+                        if st.session_state.selected_crop is None:
+                            st.session_state.selected_crop = "not_sure"
                         st.session_state.is_predicting = True
                         st.session_state.predict_error = None
                         progress_bar = st.progress(15, text=T["analyzing"])
@@ -500,6 +565,32 @@ elif page == "detect":
             st.caption(T["closed_set_note"])
 
         st.markdown("<div style='height:0.9rem'></div>", unsafe_allow_html=True)
+        selected_crop = st.session_state.get("selected_crop")
+        mismatch = bool(selected_crop and selected_crop != "not_sure" and not crop_matches(selected_crop, prediction.get("crop", crop_txt)))
+        if mismatch:
+            st.error(f"**{T['crop_mismatch_title']}**\n\n{T['crop_mismatch']}")
+
+        symptom_analysis = analyze_symptoms(
+            raw_name,
+            st.session_state.get("selected_symptoms", []),
+            st.session_state.get("symptom_description", ""),
+            lang=lang,
+        )
+        symptom_labels_by_key = {key: (kn if lang == "kn" else en) for key, en, kn in SYMPTOM_OPTIONS}
+        reported = ", ".join(symptom_labels_by_key.get(key, key) for key in symptom_analysis["selected"]) or (
+            "No symptoms selected" if lang == "en" else "ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ"
+        )
+        st.markdown(
+            f"""
+            <div class="k-card" style="margin-bottom:0.85rem">
+                <h3>🩺 {T["symptom_analysis"]}</h3>
+                <p><strong>{T["farmer_symptoms"]}:</strong> {reported}</p>
+                <p><strong>{T["combined_advisory"]}:</strong> {symptom_analysis["message"]}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
         g1, g2 = st.columns(2, gap="medium")
         with g1:
             st.markdown(
@@ -523,11 +614,12 @@ elif page == "detect":
             )
 
         with g2:
+            treatment_text = T["crop_mismatch"] if mismatch else guide["treatment"]
             st.markdown(
                 f"""
                 <div class="k-card" style="margin-bottom:0.85rem">
                     <h3>💊 {T["treatment"]}</h3>
-                    <p>{guide["treatment"]}</p>
+                    <p>{treatment_text}</p>
                 </div>
                 <div class="k-card">
                     <h3>🛡️ {T["prevention"]}</h3>
@@ -536,6 +628,59 @@ elif page == "detect":
                 """,
                 unsafe_allow_html=True,
             )
+
+        st.markdown(f"### 🧪 {T['verified_products']}")
+        if mismatch:
+            st.warning(T["crop_mismatch"])
+        else:
+            predicted_crop = prediction.get("crop", crop_txt)
+            predicted_disease = prediction.get("disease", raw_name)
+            verified_products = find_verified_products(predicted_crop, predicted_disease, category_txt)
+            if not verified_products:
+                st.info(T["no_verified_product"])
+            else:
+                for product in verified_products:
+                    pcols = st.columns([0.8, 1.4])
+                    with pcols[0]:
+                        image_url = product.get("genuine_product_image_url")
+                        if isinstance(image_url, str) and image_url.startswith(("http://", "https://")):
+                            st.image(image_url, use_container_width=True)
+                        else:
+                            st.markdown(
+                                f'<div class="k-card" style="min-height:120px;display:flex;align-items:center;justify-content:center;">📦<br>{T["verified_placeholder"]}</div>',
+                                unsafe_allow_html=True,
+                            )
+                    with pcols[1]:
+                        st.markdown(
+                            f"""
+                            <div class="k-card">
+                                <h4>{product.get("product_name", "Information unavailable")}</h4>
+                                <p><strong>Manufacturer:</strong> {product.get("manufacturer", "Information unavailable")}</p>
+                                <p><strong>Formulation:</strong> {product.get("formulation", "Information unavailable")} •
+                                <strong>Pack size:</strong> {product.get("pack_size", "Information unavailable")}</p>
+                                <p><strong>{T["confidence"]}:</strong> Official label source required</p>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+
+                    st.markdown(f"#### 🪣 {T['tank_calculator']}")
+                    tank = st.selectbox(
+                        T["tank_capacity"],
+                        TANK_CAPACITIES_LITRES,
+                        key=f"tank_capacity_{product.get('product_id', 'unknown')}",
+                        format_func=lambda value: f"{value:g} L",
+                    )
+                    calculation = calculate_tank_quantity(product, float(tank))
+                    if calculation["verified"]:
+                        st.success(
+                            f"{T['product_quantity']}: **{calculation['quantity']:g} {calculation['unit']}**\n\n"
+                            f"Calculation: {calculation['explanation']}"
+                        )
+                    else:
+                        st.warning(T["dosage_unverified"])
+                    source_url = product.get("official_label_source", "Information unavailable")
+                    st.caption(f"Source: {source_url}")
 
         st.markdown(f"### 📊 {T['top_predictions']}")
         top_df = pd.DataFrame({

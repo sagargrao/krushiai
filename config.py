@@ -54,6 +54,7 @@ CONFUSION_MATRIX_PATH = OUTPUT_DIR / "confusion_matrix.png"
 TRAINING_CURVES_PATH = OUTPUT_DIR / "training_curves.png"
 PLANTDOC_CLASS_MAP_PATH = ROOT_DIR / "plantdoc_class_map.json"
 KNOWLEDGE_BASE_PATH = KNOWLEDGE_DIR / "karnataka_knowledge_base.json"
+VERIFIED_PRODUCT_CATALOGUE_PATH = DATA_DIR / "VERIFIED_PRODUCT_CATALOGUE.json"
 
 IMAGE_SIZE = (224, 224)
 BATCH_SIZE = int(os.getenv("BATCH_SIZE", "32"))
