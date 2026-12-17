@@ -60,3 +60,12 @@ def crop_matches(selected_crop: str, predicted_crop: str) -> bool:
     if not selected_crop or selected_crop == "not_sure":
         return True
     return normalize_crop(selected_crop).casefold() == normalize_crop(predicted_crop).casefold()
+
+
+def best_class_for_crop(scored, selected_crop: str):
+    """Highest-probability (class, prob) among classes of the farmer's crop, or None.
+
+    scored: [(raw_class, prob), ...] over all model classes.
+    """
+    matches = [(name, prob) for name, prob in scored if crop_matches(selected_crop, crop_from_class(name))]
+    return max(matches, key=lambda item: item[1]) if matches else None

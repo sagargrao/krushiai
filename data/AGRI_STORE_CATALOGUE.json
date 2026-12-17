@@ -1,0 +1,464 @@
+{
+  "catalogue": "genuine",
+  "catalogue_version": "2026-12-17",
+  "note": "Only products whose name, pack size and price were checked against a named public source. Prices change: always confirm on the source before buying.",
+  "products": [
+    {
+      "product_id": "GEN-FERT-UREA-45",
+      "product_name": "Neem Coated Urea (46% N)",
+      "brand": "Various manufacturers (Government-notified MRP)",
+      "manufacturer": "Various (IFFCO, KRIBHCO, NFL, Chambal and others)",
+      "category": "fertilizers",
+      "subcategory": "Urea",
+      "description": "Straight nitrogen fertilizer. Its retail price is fixed by the Government of India under the Urea Subsidy Scheme.",
+      "crops": [
+        "Tomato",
+        "Potato",
+        "Corn / Maize",
+        "Soybean",
+        "Bell Pepper",
+        "Squash"
+      ],
+      "intended_use": "Nitrogen supply as a basal or top dressing, at the rate advised by soil test or the local Agriculture Department.",
+      "nutrients": "Nitrogen (N) 46%",
+      "active_ingredient": "",
+      "formulation": "Granules / prills",
+      "packs": [
+        {
+          "size": "45 kg",
+          "price_inr": 242
+        }
+      ],
+      "price_note": "Statutory MRP per 45 kg bag; excludes neem-coating charge and taxes.",
+      "image_url": "",
+      "seller": "Authorised fertilizer retailers / cooperative societies",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
+      "official_info_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
+      "retailer_url": "",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Buy only from authorised dealers with an Aadhaar-linked PoS bill. Do not exceed the recommended nitrogen dose."
+    },
+    {
+      "product_id": "GEN-FERT-DAP-50",
+      "product_name": "DAP – Di-Ammonium Phosphate (18:46:0)",
+      "brand": "Various manufacturers (NBS scheme)",
+      "manufacturer": "Various (IFFCO, Coromandel, Chambal, Zuari and others)",
+      "category": "fertilizers",
+      "subcategory": "DAP",
+      "description": "Phosphatic fertilizer with nitrogen. Kept at a controlled price through the Nutrient Based Subsidy scheme plus a special government provision.",
+      "crops": [
+        "Tomato",
+        "Potato",
+        "Corn / Maize",
+        "Soybean",
+        "Bell Pepper"
+      ],
+      "intended_use": "Basal application of phosphorus at sowing/planting, as per soil-test recommendation.",
+      "nutrients": "Nitrogen (N) 18%, Phosphorus (P2O5) 46%",
+      "active_ingredient": "",
+      "formulation": "Granules",
+      "packs": [
+        {
+          "size": "50 kg",
+          "price_inr": 1350
+        }
+      ],
+      "price_note": "Government-supported price per 50 kg bag (Kharif 2026).",
+      "image_url": "",
+      "seller": "Authorised fertilizer retailers / cooperative societies",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
+      "official_info_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
+      "retailer_url": "",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Apply as basal dose only; do not top-dress. Store in a dry place."
+    },
+    {
+      "product_id": "GEN-FERT-IFFCO-NANOUREA-500",
+      "product_name": "IFFCO Nano Urea Plus (Liquid)",
+      "brand": "IFFCO",
+      "manufacturer": "Indian Farmers Fertiliser Cooperative Ltd (IFFCO)",
+      "category": "fertilizers",
+      "subcategory": "Nano fertilizer",
+      "description": "Liquid nano-nitrogen fertilizer for foliar spray, notified under the Fertilizer Control Order.",
+      "crops": [
+        "Tomato",
+        "Potato",
+        "Corn / Maize",
+        "Soybean",
+        "Bell Pepper"
+      ],
+      "intended_use": "Foliar nitrogen supplement at active growth stages, as per the label on the bottle.",
+      "nutrients": "Nitrogen (N), nano form (see label for % w/v)",
+      "active_ingredient": "",
+      "formulation": "Liquid",
+      "packs": [
+        {
+          "size": "500 ml",
+          "price_inr": 225
+        }
+      ],
+      "price_note": "MRP ₹225 (incl. taxes). The retailer showed a sale price of ₹164 on 2026-12-17; sale prices change.",
+      "image_url": "",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/nano-urea-plus-fertilizers",
+      "official_info_url": "https://www.iffco.in/",
+      "retailer_url": "https://www.bighaat.com/products/nano-urea-plus-fertilizers",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Follow the dose printed on the bottle. Spray in cool hours; do not mix with incompatible chemicals without a jar test."
+    },
+    {
+      "product_id": "GEN-FUNG-BLITOX",
+      "product_name": "Blitox 50 Fungicide",
+      "brand": "Tata Rallis",
+      "manufacturer": "Rallis India Ltd (Tata)",
+      "category": "fungicides",
+      "subcategory": "Copper fungicide",
+      "description": "Contact copper fungicide for leaf spots, blights and downy mildews.",
+      "crops": [
+        "Tomato",
+        "Potato",
+        "Grape",
+        "Chilli",
+        "Citrus",
+        "Banana",
+        "Coffee",
+        "Coconut"
+      ],
+      "intended_use": "Protective spray against fungal and bacterial leaf diseases listed on the label.",
+      "nutrients": "",
+      "active_ingredient": "Copper oxychloride 50% WP",
+      "formulation": "Wettable powder (WP)",
+      "packs": [
+        {
+          "size": "500 g",
+          "price_inr": 975
+        },
+        {
+          "size": "1 kg",
+          "price_inr": 1950
+        },
+        {
+          "size": "2.5 kg",
+          "price_inr": 4875
+        },
+        {
+          "size": "5 kg",
+          "price_inr": 9750
+        }
+      ],
+      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹694 (500 g) to ₹6,645 (5 kg) on 2026-12-17; sale prices change.",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/tata-rallis-blitox-fungicide-file-2556.webp?v=1737467922&width=800",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/tata-rallis-blitox-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/tata-rallis-blitox-fungicide",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
+      "label_targets": [
+        "Tomato___Early_blight",
+        "Tomato___Late_blight",
+        "Potato___Early_blight",
+        "Potato___Late_blight"
+      ],
+      "label_doses": {
+        "Tomato___Early_blight": {
+          "text": "1 kg per acre in 300–400 litres of water (about 2.5–3.3 g per litre)."
+        },
+        "Tomato___Late_blight": {
+          "text": "1 kg per acre in 300–400 litres of water (about 2.5–3.3 g per litre)."
+        },
+        "Potato___Early_blight": {
+          "text": "1 kg per acre in 300–400 litres of water (about 2.5–3.3 g per litre)."
+        },
+        "Potato___Late_blight": {
+          "text": "1 kg per acre in 300–400 litres of water (about 2.5–3.3 g per litre)."
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-RIDOMIL-GOLD",
+      "product_name": "Ridomil Gold Fungicide",
+      "brand": "Syngenta",
+      "manufacturer": "Syngenta India",
+      "category": "fungicides",
+      "subcategory": "Systemic + contact fungicide",
+      "description": "Systemic plus contact fungicide for Phytophthora diseases such as late blight and downy mildew.",
+      "crops": [
+        "Potato",
+        "Grape",
+        "Black pepper",
+        "Mustard",
+        "Chilli",
+        "Pomegranate"
+      ],
+      "intended_use": "Control of late blight, downy mildew and Phytophthora diseases listed on the label.",
+      "nutrients": "",
+      "active_ingredient": "Metalaxyl-M 4% + Mancozeb 64% WP",
+      "formulation": "Wettable powder (WP)",
+      "packs": [
+        {
+          "size": "100 g",
+          "price_inr": 275
+        },
+        {
+          "size": "250 g",
+          "price_inr": 639
+        },
+        {
+          "size": "500 g",
+          "price_inr": 1099
+        },
+        {
+          "size": "1 kg",
+          "price_inr": 2135
+        },
+        {
+          "size": "2 kg",
+          "price_inr": 4270
+        }
+      ],
+      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹254 (100 g) to ₹3,242 (2 kg) on 2026-12-17; sale prices change.",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/ridomill-gold-fungicide-file-2991.jpg?v=1737426994&width=800",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/ridomill-gold-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/ridomill-gold-fungicide",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
+      "label_targets": [
+        "Potato___Late_blight"
+      ],
+      "label_doses": {
+        "Potato___Late_blight": {
+          "text": "1000 g per acre in 200–400 litres of water (2.5–5 g per litre)."
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-NATIVO",
+      "product_name": "Nativo Fungicide",
+      "brand": "Bayer",
+      "manufacturer": "Bayer CropScience",
+      "category": "fungicides",
+      "subcategory": "Systemic fungicide",
+      "description": "Systemic fungicide (triazole + strobilurin) for blights, leaf spots, rusts and powdery mildews.",
+      "crops": [
+        "Tomato",
+        "Corn / Maize",
+        "Grape",
+        "Chilli",
+        "Rice",
+        "Wheat",
+        "Mango",
+        "Apple",
+        "Banana",
+        "Coffee"
+      ],
+      "intended_use": "Control of the diseases listed on the label for each crop.",
+      "nutrients": "",
+      "active_ingredient": "Tebuconazole 50% + Trifloxystrobin 25% WG",
+      "formulation": "Water-dispersible granules (WG)",
+      "packs": [
+        {
+          "size": "10 g",
+          "price_inr": 180
+        },
+        {
+          "size": "50 g",
+          "price_inr": 650
+        },
+        {
+          "size": "100 g",
+          "price_inr": 1200
+        },
+        {
+          "size": "250 g",
+          "price_inr": 2840
+        },
+        {
+          "size": "500 g",
+          "price_inr": 5350
+        },
+        {
+          "size": "1 kg",
+          "price_inr": 10300
+        }
+      ],
+      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹159 (10 g) to ₹7,829 (1 kg) on 2026-12-17; sale prices change.",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/bayer-nativo-fungicide-file-9643.webp?v=1772222408&width=800",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/bayer-nativo-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/bayer-nativo-fungicide",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
+      "label_targets": [
+        "Tomato___Early_blight",
+        "Corn_(maize)___Northern_Leaf_Blight"
+      ],
+      "label_doses": {
+        "Tomato___Early_blight": {
+          "text": "140 g in 200 litres of water per acre (0.7 g per litre).",
+          "label_rate": 0.7,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        },
+        "Corn_(maize)___Northern_Leaf_Blight": {
+          "text": "Maize leaf blight is on the label; see the label table for the dose."
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-SAAF",
+      "product_name": "Saaf Fungicide",
+      "brand": "UPL",
+      "manufacturer": "UPL Ltd",
+      "category": "fungicides",
+      "subcategory": "Systemic + contact fungicide",
+      "description": "Combination fungicide (systemic + contact) for blights, leaf spots, scab and powdery mildew.",
+      "crops": [
+        "Potato",
+        "Corn / Maize",
+        "Apple",
+        "Grape",
+        "Groundnut",
+        "Rice",
+        "Chilli",
+        "Mango",
+        "Soybean",
+        "Cotton"
+      ],
+      "intended_use": "Control of the diseases listed on the label; also used for seed treatment in some crops.",
+      "nutrients": "",
+      "active_ingredient": "Carbendazim 12% + Mancozeb 63% WP",
+      "formulation": "Wettable powder (WP)",
+      "packs": [
+        {
+          "size": "100 g",
+          "price_inr": 111
+        },
+        {
+          "size": "250 g",
+          "price_inr": 250
+        },
+        {
+          "size": "500 g",
+          "price_inr": 480
+        },
+        {
+          "size": "1 kg",
+          "price_inr": 920
+        },
+        {
+          "size": "2 kg",
+          "price_inr": 1840
+        },
+        {
+          "size": "5 kg",
+          "price_inr": 5550
+        }
+      ],
+      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹108 (100 g) to ₹4,353 (5 kg) on 2026-12-17; sale prices change.",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/upl-saaf-fungicide-file-2147.jpg?v=1737483195&width=800",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/upl-saaf-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/upl-saaf-fungicide",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
+      "label_targets": [
+        "Potato___Early_blight",
+        "Potato___Late_blight",
+        "Corn_(maize)___Northern_Leaf_Blight",
+        "Apple___Apple_scab"
+      ],
+      "label_doses": {
+        "Potato___Early_blight": {
+          "text": "700 g in 200 litres of water per acre (3.5 g per litre).",
+          "label_rate": 3.5,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        },
+        "Potato___Late_blight": {
+          "text": "700 g in 200 litres of water per acre (3.5 g per litre).",
+          "label_rate": 3.5,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        },
+        "Corn_(maize)___Northern_Leaf_Blight": {
+          "text": "400 g in 200 litres of water per acre (2 g per litre).",
+          "label_rate": 2.0,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        },
+        "Apple___Apple_scab": {
+          "text": "0.25% spray (2.5 g per litre); label lists apple fruit scab.",
+          "label_rate": 2.5,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        }
+      }
+    },
+    {
+      "product_id": "GEN-INSECT-KUNOICHI",
+      "product_name": "Kunoichi Miticide",
+      "brand": "Kunoichi",
+      "manufacturer": "Insecticides (India) Ltd",
+      "category": "insecticides",
+      "subcategory": "Miticide",
+      "description": "Miticide for mites on the crops listed on its label.",
+      "crops": [
+        "Chilli",
+        "Apple"
+      ],
+      "intended_use": "Control of mites on chilli and apple only (label).",
+      "nutrients": "",
+      "active_ingredient": "Cyenopyrafen 30% SC",
+      "formulation": "Suspension concentrate (SC)",
+      "packs": [
+        {
+          "size": "50 ml",
+          "price_inr": 750
+        },
+        {
+          "size": "100 ml",
+          "price_inr": 1400
+        },
+        {
+          "size": "250 ml",
+          "price_inr": 3350
+        },
+        {
+          "size": "500 ml",
+          "price_inr": 7000
+        }
+      ],
+      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹486 (50 ml) to ₹5,549 (500 ml) on 2026-12-17; sale prices change.",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/kunoichi-miticide-file-9689.png?v=1737442308&width=800",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/kunoichi-miticide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/kunoichi-miticide",
+      "stock_status": "unknown",
+      "verification_status": "verified",
+      "last_verified": "2026-12-17",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 7 days (chilli), 15 days (apple).",
+      "label_targets": [],
+      "label_doses": {}
+    }
+  ]
+}

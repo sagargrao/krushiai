@@ -20,10 +20,11 @@ from config import (
     TRAINING_CURVES_PATH,
 )
 from i18n import CROPS_LIST, TRANSLATIONS, disease_label, treatment_for
-from predictor import ModelUnavailableError, load_model_and_classes, predict_image
+from predictor import ModelUnavailableError, load_model_and_classes, predict_image, split_class_name
 from styles import LEAF_LOGO_SVG, UPLOAD_LEAF_SVG, build_css, get_theme_colors
 from utils import ImageValidationError, decode_image
-from plant_selection import supported_crops, crop_matches
+from plant_selection import best_class_for_crop, crop_from_class, supported_crops, crop_matches
+from store_ui import render_recommendations, render_store, render_treatment_products
 from symptom_analysis import SYMPTOM_OPTIONS, analyze_symptoms
 from verified_product_service import find_verified_products
 from dosage_calculator import TANK_CAPACITIES_LITRES, calculate_tank_quantity
@@ -51,7 +52,7 @@ if "theme" not in st.session_state:
     st.session_state.theme = qp_theme if qp_theme in ("light", "dark") else "light"
 if "page" not in st.session_state:
     qp_page = st.query_params.get("page", "home")
-    st.session_state.page = qp_page if qp_page in ("home", "detect", "performance", "about") else "home"
+    st.session_state.page = qp_page if qp_page in ("home", "detect", "store", "performance", "about") else "home"
 if "uploaded_bytes" not in st.session_state:
     st.session_state.uploaded_bytes = None
 if "uploaded_name" not in st.session_state:
@@ -192,10 +193,11 @@ with top_cols[3]:
         go("detect")
         st.rerun()
 
-pcols = st.columns([1.05, 1.35, 1.75, 0.95])
+pcols = st.columns([1.05, 1.35, 1.2, 1.75, 0.95])
 pages = [
     ("home", f"🏠 {T['home']}"),
     ("detect", f"🔬 {T['detect']}"),
+    ("store", f"🛍️ {T['store_nav']}"),
     ("performance", f"📊 {T['performance']}"),
     ("about", f"ℹ️ {T['about']}"),
 ]
@@ -430,8 +432,11 @@ elif page == "detect":
                         with st.spinner(T["analyzing"]):
                             try:
                                 progress_bar.progress(55, text=T["analyzing"])
-                                result = predict_image(st.session_state.uploaded_bytes, model, class_names)
-                                st.session_state.prediction = result.as_dict()
+                                result = predict_image(st.session_state.uploaded_bytes, model, class_names,
+                                                       top_k=len(class_names))
+                                pred = result.as_dict()
+                                pred["all"], pred["top"] = pred["top"], pred["top"][:3]
+                                st.session_state.prediction = pred
                                 progress_bar.progress(100, text=T["analysis_done"])
                             except ImageValidationError as exc:
                                 st.session_state.prediction = None
@@ -491,6 +496,20 @@ elif page == "detect":
     # Prediction Results Section
     prediction = st.session_state.prediction
     if prediction and st.session_state.uploaded_bytes is not None:
+        # The farmer knows their crop: if the photo's top match is another crop, use the
+        # best match within the selected crop, marked uncertain, instead of blocking advice.
+        crop_note = None
+        chosen_crop = st.session_state.get("selected_crop")
+        if chosen_crop and chosen_crop != "not_sure" and not crop_matches(chosen_crop, prediction.get("crop", "")):
+            best = best_class_for_crop(prediction.get("all", []), chosen_crop)
+            if best:
+                crop_note = T["crop_adjusted"].format(
+                    predicted=disease_label(prediction["name"], lang=lang),
+                    best=disease_label(best[0], lang=lang), conf=best[1] * 100)
+                best_crop, best_disease = split_class_name(best[0])
+                prediction = {**prediction, "name": best[0], "crop": best_crop, "disease": best_disease,
+                              "confidence": best[1], "is_healthy": "healthy" in best[0].lower(),
+                              "status": "uncertain"}
         raw_name = prediction["name"]
         conf = prediction["confidence"]
         conf_pct = conf * 100.0
@@ -567,6 +586,8 @@ elif page == "detect":
         st.markdown("<div style='height:0.9rem'></div>", unsafe_allow_html=True)
         selected_crop = st.session_state.get("selected_crop")
         mismatch = bool(selected_crop and selected_crop != "not_sure" and not crop_matches(selected_crop, prediction.get("crop", crop_txt)))
+        if crop_note:
+            st.warning(f"**{T['crop_adjusted_title']}**\n\n{crop_note}")
         if mismatch:
             st.error(f"**{T['crop_mismatch_title']}**\n\n{T['crop_mismatch']}")
 
@@ -637,7 +658,7 @@ elif page == "detect":
             predicted_disease = prediction.get("disease", raw_name)
             verified_products = find_verified_products(predicted_crop, predicted_disease, category_txt)
             if not verified_products:
-                st.info(T["no_verified_product"])
+                render_treatment_products(T, crop_from_class(raw_name), raw_name)
             else:
                 for product in verified_products:
                     pcols = st.columns([0.8, 1.4])
@@ -682,6 +703,9 @@ elif page == "detect":
                     source_url = product.get("official_label_source", "Information unavailable")
                     st.caption(f"Source: {source_url}")
 
+        if not mismatch:
+            render_recommendations(T, crop_from_class(raw_name), raw_name)
+
         st.markdown(f"### 📊 {T['top_predictions']}")
         top_df = pd.DataFrame({
             T["col_disease"]: [disease_label(name, lang=lang) for name, _ in top_list],
@@ -704,6 +728,12 @@ elif page == "detect":
         )
         if b3.button(f"🖨️ {T['print']}", key="btn_print", use_container_width=True):
             components.html("<script>window.parent.print()</script>", height=0)
+
+# ---------------------------------------------------------------------------
+# PAGE: AGRI STORE
+# ---------------------------------------------------------------------------
+elif page == "store":
+    render_store(T)
 
 # ---------------------------------------------------------------------------
 # PAGE 3: MODEL PERFORMANCE

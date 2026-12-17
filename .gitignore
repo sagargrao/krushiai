@@ -15,7 +15,10 @@ __pycache__/
 # Dataset archives and raw dataset
 BPLD Dataset.zip
 BPLD Dataset/
-data/
+data/*
+!data/VERIFIED_PRODUCT_CATALOGUE.json
+!data/AGRI_STORE_CATALOGUE.json
+!data/DEMO_AGRI_STORE_CATALOGUE.json
 
 # Temporary logs and generated report files
 *.log

@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 from conftest import FIXTURES, image_bytes
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
-PAGES = ["home", "detect", "performance", "about"]
+PAGES = ["home", "detect", "store", "performance", "about"]
 
 
 def run_app(page="home", lang="en", theme="light", **state):
@@ -32,7 +32,7 @@ def test_every_page_renders_with_exactly_one_chat_button(page, lang):
     at = run_app(page, lang)
     fab = [b for b in at.button if b.key == "chat_fab_btn"]
     assert len(fab) == 1  # globally mounted once, never duplicated per page
-    assert {"nav_home", "nav_detect", "nav_performance", "nav_about", "lang_toggle", "theme_toggle"} <= keys(at)
+    assert {"nav_home", "nav_detect", "nav_store", "nav_performance", "nav_about", "lang_toggle", "theme_toggle"} <= keys(at)
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -104,3 +104,24 @@ def test_invalid_upload_shows_error_not_traceback():
 def test_unsupported_format_upload():
     at = run_app("detect", uploaded_bytes=image_bytes(fmt="GIF"), uploaded_name="x.png")
     assert any("not supported" in e.value for e in at.error)
+
+
+def test_selected_crop_differs_from_photo_uses_best_match_for_that_crop():
+    img = (FIXTURES / "plantdoc_tomato_late_blight.jpg").read_bytes()
+    at = run_app("detect", uploaded_bytes=img, uploaded_name="leaf.jpg")
+    at.selectbox(key="selected_crop_label").select("Potato").run()
+    pred = _detect(at)
+    assert len(pred["all"]) == 38 and len(pred["top"]) == 3
+    assert any("adjusted to the crop you selected" in w.value for w in at.warning)
+    assert not any("Crop mismatch" in e.value for e in at.error)
+    texts = " ".join(m.value for m in at.markdown)
+    assert "Potato" in texts
+
+
+def test_treatment_products_with_image_and_dose_for_tomato_late_blight():
+    img = (FIXTURES / "plantdoc_tomato_late_blight.jpg").read_bytes()
+    at = run_app("detect", uploaded_bytes=img, uploaded_name="leaf.jpg")
+    _detect(at)
+    texts = " ".join(m.value for m in at.markdown)
+    assert "Blitox 50 Fungicide" in texts and "2.5–3.3 g per litre" in texts
+    assert not any("No verified treatment product" in i.value for i in at.info)
