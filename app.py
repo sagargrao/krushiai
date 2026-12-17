@@ -25,7 +25,6 @@ from styles import LEAF_LOGO_SVG, UPLOAD_LEAF_SVG, build_css, get_theme_colors
 from utils import ImageValidationError, decode_image
 from plant_selection import best_class_for_crop, crop_from_class, supported_crops, crop_matches
 from store_ui import render_recommendations, render_store, render_treatment_products
-from symptom_analysis import SYMPTOM_OPTIONS, analyze_symptoms
 from verified_product_service import find_verified_products
 from dosage_calculator import TANK_CAPACITIES_LITRES, calculate_tank_quantity
 
@@ -67,12 +66,6 @@ if "predict_error" not in st.session_state:
     st.session_state.predict_error = None
 if "selected_crop" not in st.session_state:
     st.session_state.selected_crop = None
-if "selected_symptoms" not in st.session_state:
-    st.session_state.selected_symptoms = []
-if "symptom_description" not in st.session_state:
-    st.session_state.symptom_description = ""
-if "symptom_duration" not in st.session_state:
-    st.session_state.symptom_duration = None
 
 
 def set_language(next_lang: str):
@@ -97,13 +90,7 @@ def reset_upload():
     st.session_state.predict_error = None
     st.session_state.is_predicting = False
     st.session_state.selected_crop = None
-    st.session_state.selected_symptoms = []
-    st.session_state.symptom_description = ""
-    st.session_state.symptom_duration = None
     st.session_state.selected_crop_label = None
-    st.session_state.selected_symptom_labels = []
-    st.session_state.symptom_description_input = ""
-    st.session_state.symptom_duration_select = ""
     st.session_state.uploader_key += 1
 
 
@@ -390,23 +377,6 @@ elif page == "detect":
                         if st.session_state.selected_crop == "not_sure":
                             st.info(T["crop_not_sure_help"])
 
-                    st.markdown(f"#### 🩺 {T['step3_symptoms_title']}")
-                    symptom_labels = [(key, kn if lang == "kn" else en) for key, en, kn in SYMPTOM_OPTIONS]
-                    symptom_selection = st.multiselect(
-                        T["symptom_options"],
-                        [label for _, label in symptom_labels],
-                        key="selected_symptom_labels",
-                        placeholder=T["symptom_options"],
-                    )
-                    label_to_key = {label: key for key, label in symptom_labels}
-                    st.session_state.selected_symptoms = [label_to_key[label] for label in symptom_selection]
-                    st.session_state.symptom_description = st.text_input(
-                        T["symptom_other"], key="symptom_description_input")
-                    duration_options = T["symptom_duration_options"]
-                    st.session_state.symptom_duration = st.selectbox(
-                        T["symptom_duration"], [""] + duration_options,
-                        key="symptom_duration_select", index=0)
-
                     act1, act2 = st.columns(2)
                     if act1.button(
                         f"🗑️ {T['remove']}",
@@ -590,27 +560,6 @@ elif page == "detect":
             st.warning(f"**{T['crop_adjusted_title']}**\n\n{crop_note}")
         if mismatch:
             st.error(f"**{T['crop_mismatch_title']}**\n\n{T['crop_mismatch']}")
-
-        symptom_analysis = analyze_symptoms(
-            raw_name,
-            st.session_state.get("selected_symptoms", []),
-            st.session_state.get("symptom_description", ""),
-            lang=lang,
-        )
-        symptom_labels_by_key = {key: (kn if lang == "kn" else en) for key, en, kn in SYMPTOM_OPTIONS}
-        reported = ", ".join(symptom_labels_by_key.get(key, key) for key in symptom_analysis["selected"]) or (
-            "No symptoms selected" if lang == "en" else "ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ"
-        )
-        st.markdown(
-            f"""
-            <div class="k-card" style="margin-bottom:0.85rem">
-                <h3>🩺 {T["symptom_analysis"]}</h3>
-                <p><strong>{T["farmer_symptoms"]}:</strong> {reported}</p>
-                <p><strong>{T["combined_advisory"]}:</strong> {symptom_analysis["message"]}</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
 
         g1, g2 = st.columns(2, gap="medium")
         with g1:

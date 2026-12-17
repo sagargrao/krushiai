@@ -87,3 +87,14 @@ def test_area_dosage_and_missing_dosage_are_not_converted():
 
 def test_supported_tank_sizes():
     assert TANK_CAPACITIES_LITRES == [1, 5, 10, 15, 16, 20, 100]
+
+
+def test_symptom_ui_removed_and_plant_selection_retained():
+    from pathlib import Path
+
+    app_src = Path("app.py").read_text(encoding="utf-8")
+    assert "step3_symptoms_title" not in app_src
+    assert "selected_symptom_labels" not in app_src
+    assert "symptom_description_input" not in app_src
+    assert "symptom_duration_select" not in app_src
+    assert "selected_crop_label" in app_src
