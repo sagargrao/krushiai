@@ -1,7 +1,7 @@
 {
   "catalogue": "genuine",
-  "catalogue_version": "2026-12-17",
-  "note": "Only products whose name, pack size and price were checked against a named public source. Prices change: always confirm on the source before buying.",
+  "catalogue_version": "2026-12-18",
+  "note": "Real products only. BigHaat prices, MRP, stock and images are a dated snapshot of the product data published on each listing page (refresh: python agri_store.py). Crop and disease targets and doses are from the listing's label table.",
   "products": [
     {
       "product_id": "GEN-FERT-UREA-45",
@@ -35,7 +35,6 @@
       "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
       "official_info_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
       "retailer_url": "",
-      "stock_status": "unknown",
       "verification_status": "verified",
       "last_verified": "2026-12-17",
       "warnings": "Buy only from authorised dealers with an Aadhaar-linked PoS bill. Do not exceed the recommended nitrogen dose."
@@ -71,7 +70,6 @@
       "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
       "official_info_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2290436",
       "retailer_url": "",
-      "stock_status": "unknown",
       "verification_status": "verified",
       "last_verified": "2026-12-17",
       "warnings": "Apply as basal dose only; do not top-dress. Store in a dry place."
@@ -98,18 +96,19 @@
       "packs": [
         {
           "size": "500 ml",
-          "price_inr": 225
+          "price_inr": 164,
+          "mrp_inr": 225,
+          "in_stock": true
         }
       ],
-      "price_note": "MRP ₹225 (incl. taxes). The retailer showed a sale price of ₹164 on 2026-12-17; sale prices change.",
-      "image_url": "",
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/Untitleddesign_22.png?v=1760703959",
       "seller": "BigHaat (online retailer)",
       "source_url": "https://www.bighaat.com/products/nano-urea-plus-fertilizers",
       "official_info_url": "https://www.iffco.in/",
       "retailer_url": "https://www.bighaat.com/products/nano-urea-plus-fertilizers",
-      "stock_status": "unknown",
       "verification_status": "verified",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-18",
       "warnings": "Follow the dose printed on the bottle. Spray in cool hours; do not mix with incompatible chemicals without a jar test."
     },
     {
@@ -136,31 +135,20 @@
       "formulation": "Wettable powder (WP)",
       "packs": [
         {
-          "size": "500 g",
-          "price_inr": 975
-        },
-        {
-          "size": "1 kg",
-          "price_inr": 1950
-        },
-        {
-          "size": "2.5 kg",
-          "price_inr": 4875
-        },
-        {
-          "size": "5 kg",
-          "price_inr": 9750
+          "size": "500 gms",
+          "price_inr": 694,
+          "mrp_inr": 975,
+          "in_stock": true
         }
       ],
-      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹694 (500 g) to ₹6,645 (5 kg) on 2026-12-17; sale prices change.",
-      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/tata-rallis-blitox-fungicide-file-2556.webp?v=1737467922&width=800",
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/tata-rallis-blitox-fungicide-file-2556.webp?v=1737467922",
       "seller": "BigHaat (online retailer)",
       "source_url": "https://www.bighaat.com/products/tata-rallis-blitox-fungicide",
       "official_info_url": "",
       "retailer_url": "https://www.bighaat.com/products/tata-rallis-blitox-fungicide",
-      "stock_status": "unknown",
       "verification_status": "verified",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-18",
       "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
       "label_targets": [
         "Tomato___Early_blight",
@@ -205,35 +193,38 @@
       "formulation": "Wettable powder (WP)",
       "packs": [
         {
-          "size": "100 g",
-          "price_inr": 275
+          "size": "100 gms",
+          "price_inr": 254,
+          "mrp_inr": 275,
+          "in_stock": true
         },
         {
-          "size": "250 g",
-          "price_inr": 639
+          "size": "250 gms",
+          "price_inr": 496,
+          "mrp_inr": 639,
+          "in_stock": true
         },
         {
-          "size": "500 g",
-          "price_inr": 1099
+          "size": "500 gms",
+          "price_inr": 909,
+          "mrp_inr": 1099,
+          "in_stock": false
         },
         {
           "size": "1 kg",
-          "price_inr": 2135
-        },
-        {
-          "size": "2 kg",
-          "price_inr": 4270
+          "price_inr": 1638,
+          "mrp_inr": 2135,
+          "in_stock": true
         }
       ],
-      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹254 (100 g) to ₹3,242 (2 kg) on 2026-12-17; sale prices change.",
-      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/ridomill-gold-fungicide-file-2991.jpg?v=1737426994&width=800",
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/ridomill-gold-fungicide-file-2991.jpg?v=1737426994",
       "seller": "BigHaat (online retailer)",
       "source_url": "https://www.bighaat.com/products/ridomill-gold-fungicide",
       "official_info_url": "",
       "retailer_url": "https://www.bighaat.com/products/ridomill-gold-fungicide",
-      "stock_status": "unknown",
       "verification_status": "verified",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-18",
       "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
       "label_targets": [
         "Potato___Late_blight"
@@ -270,39 +261,50 @@
       "formulation": "Water-dispersible granules (WG)",
       "packs": [
         {
-          "size": "10 g",
-          "price_inr": 180
+          "size": "10 gms",
+          "price_inr": 155,
+          "mrp_inr": 180,
+          "in_stock": true
         },
         {
-          "size": "50 g",
-          "price_inr": 650
+          "size": "50 gms",
+          "price_inr": 465,
+          "mrp_inr": 650,
+          "in_stock": true
         },
         {
-          "size": "100 g",
-          "price_inr": 1200
+          "size": "100 gms",
+          "price_inr": 805,
+          "mrp_inr": 1200,
+          "in_stock": true
         },
         {
-          "size": "250 g",
-          "price_inr": 2840
+          "size": "250 gms",
+          "price_inr": 1875,
+          "mrp_inr": 2840,
+          "in_stock": true
         },
         {
-          "size": "500 g",
-          "price_inr": 5350
+          "size": "500 gms",
+          "price_inr": 3689,
+          "mrp_inr": 5350,
+          "in_stock": true
         },
         {
           "size": "1 kg",
-          "price_inr": 10300
+          "price_inr": 7595,
+          "mrp_inr": 10300,
+          "in_stock": true
         }
       ],
-      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹159 (10 g) to ₹7,829 (1 kg) on 2026-12-17; sale prices change.",
-      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/bayer-nativo-fungicide-file-9643.webp?v=1772222408&width=800",
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/bayer-nativo-fungicide-file-9643.webp?v=1772222408",
       "seller": "BigHaat (online retailer)",
       "source_url": "https://www.bighaat.com/products/bayer-nativo-fungicide",
       "official_info_url": "",
       "retailer_url": "https://www.bighaat.com/products/bayer-nativo-fungicide",
-      "stock_status": "unknown",
       "verification_status": "verified",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-18",
       "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
       "label_targets": [
         "Tomato___Early_blight",
@@ -346,39 +348,38 @@
       "formulation": "Wettable powder (WP)",
       "packs": [
         {
-          "size": "100 g",
-          "price_inr": 111
+          "size": "100 gms",
+          "price_inr": 105,
+          "mrp_inr": 111,
+          "in_stock": true
         },
         {
-          "size": "250 g",
-          "price_inr": 250
+          "size": "250 gms",
+          "price_inr": 227,
+          "mrp_inr": 250,
+          "in_stock": true
         },
         {
-          "size": "500 g",
-          "price_inr": 480
+          "size": "500 gms",
+          "price_inr": 446,
+          "mrp_inr": 480,
+          "in_stock": true
         },
         {
           "size": "1 kg",
-          "price_inr": 920
-        },
-        {
-          "size": "2 kg",
-          "price_inr": 1840
-        },
-        {
-          "size": "5 kg",
-          "price_inr": 5550
+          "price_inr": 807,
+          "mrp_inr": 920,
+          "in_stock": true
         }
       ],
-      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹108 (100 g) to ₹4,353 (5 kg) on 2026-12-17; sale prices change.",
-      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/upl-saaf-fungicide-file-2147.jpg?v=1737483195&width=800",
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/upl-saaf-fungicide-file-2147.jpg?v=1737483195",
       "seller": "BigHaat (online retailer)",
       "source_url": "https://www.bighaat.com/products/upl-saaf-fungicide",
       "official_info_url": "",
       "retailer_url": "https://www.bighaat.com/products/upl-saaf-fungicide",
-      "stock_status": "unknown",
       "verification_status": "verified",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-18",
       "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources.",
       "label_targets": [
         "Potato___Early_blight",
@@ -431,32 +432,927 @@
       "formulation": "Suspension concentrate (SC)",
       "packs": [
         {
+          "size": "15 ml",
+          "price_inr": 270,
+          "mrp_inr": 270,
+          "in_stock": false
+        },
+        {
           "size": "50 ml",
-          "price_inr": 750
+          "price_inr": 486,
+          "mrp_inr": 750,
+          "in_stock": false
         },
         {
           "size": "100 ml",
-          "price_inr": 1400
+          "price_inr": 1117,
+          "mrp_inr": 1400,
+          "in_stock": false
         },
         {
           "size": "250 ml",
-          "price_inr": 3350
-        },
-        {
-          "size": "500 ml",
-          "price_inr": 7000
+          "price_inr": 3059,
+          "mrp_inr": 3350,
+          "in_stock": false
         }
       ],
-      "price_note": "Price shown is the MRP. BigHaat showed sale prices of ₹486 (50 ml) to ₹5,549 (500 ml) on 2026-12-17; sale prices change.",
-      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/kunoichi-miticide-file-9689.png?v=1737442308&width=800",
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/kunoichi-miticide-file-9689.png?v=1737442308",
       "seller": "BigHaat (online retailer)",
       "source_url": "https://www.bighaat.com/products/kunoichi-miticide",
       "official_info_url": "",
       "retailer_url": "https://www.bighaat.com/products/kunoichi-miticide",
-      "stock_status": "unknown",
       "verification_status": "verified",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-18",
       "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 7 days (chilli), 15 days (apple).",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-FUNG-AMISTAR-TOP",
+      "product_name": "Amistar Top Fungicide",
+      "brand": "Syngenta",
+      "manufacturer": "Syngenta",
+      "category": "fungicides",
+      "subcategory": "Systemic fungicide",
+      "description": "Early and late blight of tomato; other diseases on the crops listed on its label.",
+      "crops": [
+        "Tomato",
+        "Corn / Maize",
+        "Soybean"
+      ],
+      "intended_use": "Early and late blight of tomato; other diseases on the crops listed on its label.",
+      "nutrients": "",
+      "active_ingredient": "Azoxystrobin 18.2% + Difenoconazole 11.4%",
+      "formulation": "Suspension concentrate (SC)",
+      "packs": [
+        {
+          "size": "100 ml",
+          "price_inr": 593,
+          "mrp_inr": 749,
+          "in_stock": true
+        },
+        {
+          "size": "200 ml",
+          "price_inr": 1029,
+          "mrp_inr": 1427,
+          "in_stock": true
+        },
+        {
+          "size": "500 ml",
+          "price_inr": 2419,
+          "mrp_inr": 3439,
+          "in_stock": true
+        },
+        {
+          "size": "1 ltr",
+          "price_inr": 4396,
+          "mrp_inr": 6559,
+          "in_stock": false
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/amistar-top-fungicide-file-3948.webp?v=1737470611",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/amistar-top-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/amistar-top-fungicide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 5 days (tomato).",
+      "label_targets": [
+        "Tomato___Early_blight",
+        "Tomato___Late_blight"
+      ],
+      "label_doses": {
+        "Tomato___Early_blight": {
+          "text": "200 ml in 200 litres of water per acre (1 ml per litre).",
+          "label_rate": 1.0,
+          "dosage_unit": "ml",
+          "dosage_type": "per_litre"
+        },
+        "Tomato___Late_blight": {
+          "text": "200 ml in 200 litres of water per acre (1 ml per litre).",
+          "label_rate": 1.0,
+          "dosage_unit": "ml",
+          "dosage_type": "per_litre"
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-KAVACH",
+      "product_name": "Kavach Fungicide",
+      "brand": "Syngenta",
+      "manufacturer": "Syngenta",
+      "category": "fungicides",
+      "subcategory": "Contact fungicide",
+      "description": "Early and late blight of potato; apple scab; anthracnose and downy mildew of grapes.",
+      "crops": [
+        "Potato",
+        "Apple",
+        "Grape"
+      ],
+      "intended_use": "Early and late blight of potato; apple scab; anthracnose and downy mildew of grapes.",
+      "nutrients": "",
+      "active_ingredient": "Chlorothalonil 75%",
+      "formulation": "Wettable powder (WP)",
+      "packs": [
+        {
+          "size": "100 gms",
+          "price_inr": 229,
+          "mrp_inr": 240,
+          "in_stock": true
+        },
+        {
+          "size": "250 gms",
+          "price_inr": 520,
+          "mrp_inr": 575,
+          "in_stock": true
+        },
+        {
+          "size": "500 gms",
+          "price_inr": 989,
+          "mrp_inr": 1129,
+          "in_stock": true
+        },
+        {
+          "size": "1 kg",
+          "price_inr": 1941,
+          "mrp_inr": 2225,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/kavach-fungicide-file-4909.webp?v=1737471853",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/kavach-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/kavach-fungicide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 14 days (potato), 45 days (apple).",
+      "label_targets": [
+        "Potato___Early_blight",
+        "Potato___Late_blight",
+        "Apple___Apple_scab"
+      ],
+      "label_doses": {
+        "Potato___Early_blight": {
+          "text": "350–500 g per acre in 240–320 litres of water (about 1.1–2.1 g per litre)."
+        },
+        "Potato___Late_blight": {
+          "text": "350–500 g per acre in 240–320 litres of water (about 1.1–2.1 g per litre)."
+        },
+        "Apple___Apple_scab": {
+          "text": "200 g per 100 litres of water (2 g per litre), 10 litres of spray per tree.",
+          "label_rate": 2.0,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-MERIVON",
+      "product_name": "Merivon Fungicide",
+      "brand": "BASF",
+      "manufacturer": "BASF",
+      "category": "fungicides",
+      "subcategory": "Systemic fungicide",
+      "description": "Early blight and Septoria leaf spot of tomato; powdery mildew of grape and apple.",
+      "crops": [
+        "Tomato",
+        "Grape",
+        "Apple"
+      ],
+      "intended_use": "Early blight and Septoria leaf spot of tomato; powdery mildew of grape and apple.",
+      "nutrients": "",
+      "active_ingredient": "Fluxapyroxad 250 g/L + Pyraclostrobin 250 g/L",
+      "formulation": "Suspension concentrate (SC)",
+      "packs": [
+        {
+          "size": "40 ml",
+          "price_inr": 642,
+          "mrp_inr": 849,
+          "in_stock": true
+        },
+        {
+          "size": "80 ml",
+          "price_inr": 1286,
+          "mrp_inr": 1682,
+          "in_stock": true
+        },
+        {
+          "size": "250 ml",
+          "price_inr": 3773,
+          "mrp_inr": 4954,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/merivon-fungicide-file-4633.webp?v=1737471461",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/merivon-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/merivon-fungicide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 10 days (tomato).",
+      "label_targets": [
+        "Tomato___Early_blight",
+        "Tomato___Septoria_leaf_spot"
+      ],
+      "label_doses": {
+        "Tomato___Early_blight": {
+          "text": "80–100 ml per acre in 200 litres of water (0.4–0.5 ml per litre)."
+        },
+        "Tomato___Septoria_leaf_spot": {
+          "text": "80–100 ml per acre in 200 litres of water (0.4–0.5 ml per litre)."
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-REVUS",
+      "product_name": "Revus Fungicide",
+      "brand": "Syngenta",
+      "manufacturer": "Syngenta",
+      "category": "fungicides",
+      "subcategory": "Late blight and downy mildew fungicide",
+      "description": "Late blight of potato and tomato; downy mildew of grapes.",
+      "crops": [
+        "Potato",
+        "Tomato",
+        "Grape"
+      ],
+      "intended_use": "Late blight of potato and tomato; downy mildew of grapes.",
+      "nutrients": "",
+      "active_ingredient": "Mandipropamid 23.4%",
+      "formulation": "Suspension concentrate (SC)",
+      "packs": [
+        {
+          "size": "160 ml",
+          "price_inr": 1301,
+          "mrp_inr": 1599,
+          "in_stock": true
+        },
+        {
+          "size": "500 ml",
+          "price_inr": 3555,
+          "mrp_inr": 4429,
+          "in_stock": false
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/revus-fungicide-file-11013.webp?v=1737473820",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/revus-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/revus-fungicide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 40 days (potato), 5 days (tomato).",
+      "label_targets": [
+        "Potato___Late_blight",
+        "Tomato___Late_blight"
+      ],
+      "label_doses": {
+        "Potato___Late_blight": {
+          "text": "0.8 ml per litre of water.",
+          "label_rate": 0.8,
+          "dosage_unit": "ml",
+          "dosage_type": "per_litre"
+        },
+        "Tomato___Late_blight": {
+          "text": "0.8 ml per litre of water.",
+          "label_rate": 0.8,
+          "dosage_unit": "ml",
+          "dosage_type": "per_litre"
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-SCORE",
+      "product_name": "Score Fungicide",
+      "brand": "Syngenta",
+      "manufacturer": "Syngenta",
+      "category": "fungicides",
+      "subcategory": "Systemic fungicide",
+      "description": "Apple scab; anthracnose and powdery mildew of grape.",
+      "crops": [
+        "Apple",
+        "Grape"
+      ],
+      "intended_use": "Apple scab; anthracnose and powdery mildew of grape.",
+      "nutrients": "",
+      "active_ingredient": "Difenoconazole 25%",
+      "formulation": "Emulsifiable concentrate (EC)",
+      "packs": [
+        {
+          "size": "50 ml",
+          "price_inr": 327,
+          "mrp_inr": 339,
+          "in_stock": true
+        },
+        {
+          "size": "100 ml",
+          "price_inr": 590,
+          "mrp_inr": 629,
+          "in_stock": true
+        },
+        {
+          "size": "250 ml",
+          "price_inr": 1258,
+          "mrp_inr": 1459,
+          "in_stock": false
+        },
+        {
+          "size": "500 ml",
+          "price_inr": 2319,
+          "mrp_inr": 2729,
+          "in_stock": false
+        },
+        {
+          "size": "1 ltr",
+          "price_inr": 4378,
+          "mrp_inr": 5279,
+          "in_stock": false
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/score-fungicide-file-3189.webp?v=1737468207",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/score-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/score-fungicide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 14 days (apple).",
+      "label_targets": [
+        "Apple___Apple_scab"
+      ],
+      "label_doses": {
+        "Apple___Apple_scab": {
+          "text": "15 ml per 100 litres of water (0.15 ml per litre).",
+          "label_rate": 0.15,
+          "dosage_unit": "ml",
+          "dosage_type": "per_litre"
+        }
+      }
+    },
+    {
+      "product_id": "GEN-FUNG-ANTRACOL",
+      "product_name": "Antracol Fungicide",
+      "brand": "Bayer",
+      "manufacturer": "Bayer",
+      "category": "fungicides",
+      "subcategory": "Contact fungicide",
+      "description": "Apple scab; early and late blight of potato; buckeye rot of tomato; downy mildew of grapes.",
+      "crops": [
+        "Apple",
+        "Potato",
+        "Tomato",
+        "Grape"
+      ],
+      "intended_use": "Apple scab; early and late blight of potato; buckeye rot of tomato; downy mildew of grapes.",
+      "nutrients": "",
+      "active_ingredient": "Propineb 70%",
+      "formulation": "Wettable powder (WP)",
+      "packs": [
+        {
+          "size": "100 gms",
+          "price_inr": 144,
+          "mrp_inr": 150,
+          "in_stock": true
+        },
+        {
+          "size": "250 gms",
+          "price_inr": 277,
+          "mrp_inr": 350,
+          "in_stock": true
+        },
+        {
+          "size": "500 gms",
+          "price_inr": 499,
+          "mrp_inr": 600,
+          "in_stock": true
+        },
+        {
+          "size": "1 kg",
+          "price_inr": 929,
+          "mrp_inr": 1160,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/antracol-file-659.jpg?v=1737430916",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/bayer-antracol-fungicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/bayer-antracol-fungicide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 15 days (potato), 30 days (apple).",
+      "label_targets": [
+        "Potato___Early_blight",
+        "Potato___Late_blight",
+        "Apple___Apple_scab"
+      ],
+      "label_doses": {
+        "Potato___Early_blight": {
+          "text": "300 g per 100 litres of water (0.30%, 3 g per litre).",
+          "label_rate": 3.0,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        },
+        "Potato___Late_blight": {
+          "text": "300 g per 100 litres of water (0.30%, 3 g per litre).",
+          "label_rate": 3.0,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        },
+        "Apple___Apple_scab": {
+          "text": "300 g per 100 litres of water (0.30%, 3 g per litre).",
+          "label_rate": 3.0,
+          "dosage_unit": "g",
+          "dosage_type": "per_litre"
+        }
+      }
+    },
+    {
+      "product_id": "GEN-INSECT-OBERON",
+      "product_name": "Oberon Insecticide",
+      "brand": "Bayer",
+      "manufacturer": "Bayer",
+      "category": "insecticides",
+      "subcategory": "Insecticide and miticide",
+      "description": "Whitefly and mites on tomato; red spider mites on apple.",
+      "crops": [
+        "Tomato",
+        "Apple"
+      ],
+      "intended_use": "Whitefly and mites on tomato; red spider mites on apple.",
+      "nutrients": "",
+      "active_ingredient": "Spiromesifen 22.90%",
+      "formulation": "Suspension concentrate (SC)",
+      "packs": [
+        {
+          "size": "100 ml",
+          "price_inr": 698,
+          "mrp_inr": 810,
+          "in_stock": true
+        },
+        {
+          "size": "200 ml",
+          "price_inr": 1365,
+          "mrp_inr": 1580,
+          "in_stock": true
+        },
+        {
+          "size": "500 ml",
+          "price_inr": 3014,
+          "mrp_inr": 3700,
+          "in_stock": true
+        },
+        {
+          "size": "1 ltr",
+          "price_inr": 5725,
+          "mrp_inr": 7150,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/oberon-insecticide-file-20016.jpg?v=1747131515",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/oberon-insecticide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/oberon-insecticide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 3 days (tomato), 30 days (apple).",
+      "label_targets": [
+        "Tomato___Spider_mites Two-spotted_spider_mite"
+      ],
+      "label_doses": {
+        "Tomato___Spider_mites Two-spotted_spider_mite": {
+          "text": "250 ml in 200 litres of water per acre (1.25 ml per litre).",
+          "label_rate": 1.25,
+          "dosage_unit": "ml",
+          "dosage_type": "per_litre"
+        }
+      }
+    },
+    {
+      "product_id": "GEN-MICRO-ALLBOR",
+      "product_name": "Multiplex Allbor Boron 20% Fertilizer",
+      "brand": "Multiplex",
+      "manufacturer": "Multiplex",
+      "category": "micronutrients",
+      "subcategory": "Boron",
+      "description": "Corrects boron deficiency in fruit and vegetable crops.",
+      "crops": [
+        "Apple",
+        "Blueberry",
+        "Cherry",
+        "Grape",
+        "Orange",
+        "Peach",
+        "Bell Pepper",
+        "Potato",
+        "Raspberry",
+        "Squash",
+        "Strawberry",
+        "Tomato"
+      ],
+      "intended_use": "Corrects boron deficiency in fruit and vegetable crops.",
+      "nutrients": "Boron 20%",
+      "active_ingredient": "",
+      "formulation": "",
+      "packs": [
+        {
+          "size": "100 gms",
+          "price_inr": 100,
+          "mrp_inr": 150,
+          "in_stock": true
+        },
+        {
+          "size": "250 gms",
+          "price_inr": 224,
+          "mrp_inr": 295,
+          "in_stock": true
+        },
+        {
+          "size": "500 gms",
+          "price_inr": 368,
+          "mrp_inr": 525,
+          "in_stock": true
+        },
+        {
+          "size": "1 kg",
+          "price_inr": 718,
+          "mrp_inr": 995,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/allbor-20-boron-minimum-multi-micronutrient-fertilizer-file-20116_765913b3-cc37-48a3-8936-e7dca2e990dc.jpg?v=1747131399",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/boron-21",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/boron-21",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Follow the dose on the product label. Keep away from children and animals.",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-MICRO-GENERAL-LIQUID",
+      "product_name": "General Liquid Micronutrient Fertilizer",
+      "brand": "Multiplex",
+      "manufacturer": "Multiplex",
+      "category": "micronutrients",
+      "subcategory": "Multi-micronutrient",
+      "description": "Foliar micronutrient supply for field, vegetable and horticulture crops.",
+      "crops": [
+        "Apple",
+        "Blueberry",
+        "Cherry",
+        "Corn / Maize",
+        "Grape",
+        "Orange",
+        "Peach",
+        "Bell Pepper",
+        "Potato",
+        "Raspberry",
+        "Soybean",
+        "Squash",
+        "Strawberry",
+        "Tomato"
+      ],
+      "intended_use": "Foliar micronutrient supply for field, vegetable and horticulture crops.",
+      "nutrients": "Multi-micronutrient liquid (see label)",
+      "active_ingredient": "",
+      "formulation": "",
+      "packs": [
+        {
+          "size": "100 ml",
+          "price_inr": 81,
+          "mrp_inr": 125,
+          "in_stock": true
+        },
+        {
+          "size": "250 ml",
+          "price_inr": 159,
+          "mrp_inr": 225,
+          "in_stock": true
+        },
+        {
+          "size": "500 ml",
+          "price_inr": 311,
+          "mrp_inr": 375,
+          "in_stock": true
+        },
+        {
+          "size": "1 ltr",
+          "price_inr": 484,
+          "mrp_inr": 650,
+          "in_stock": true
+        },
+        {
+          "size": "5 ltr",
+          "price_inr": 2226,
+          "mrp_inr": 3035,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/general-liquid-multi-micronutrient-fertilizer-file-20052_718d746c-2b59-4bb2-b365-9f76b7a9204a.jpg?v=1747131257",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/general-liquid-micronutrient-fertilizer",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/general-liquid-micronutrient-fertilizer",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Follow the dose on the product label. Keep away from children and animals.",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-MICRO-SRUSHTI",
+      "product_name": "Multiplex Srushti (Zinc High)",
+      "brand": "Multiplex",
+      "manufacturer": "Multiplex",
+      "category": "micronutrients",
+      "subcategory": "Zinc",
+      "description": "Soil-applied zinc for field, vegetable and horticulture crops.",
+      "crops": [
+        "Potato",
+        "Tomato",
+        "Bell Pepper",
+        "Squash",
+        "Orange",
+        "Grape",
+        "Rice",
+        "Wheat"
+      ],
+      "intended_use": "Soil-applied zinc for field, vegetable and horticulture crops.",
+      "nutrients": "High-zinc micronutrient fertilizer (see label)",
+      "active_ingredient": "",
+      "formulation": "",
+      "packs": [
+        {
+          "size": "5 kg",
+          "price_inr": 729,
+          "mrp_inr": 825,
+          "in_stock": true
+        },
+        {
+          "size": "10 kg",
+          "price_inr": 1285,
+          "mrp_inr": 1660,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/multiplex-zinc-high-srusti-file-3763.jpg?v=1737428081",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/multiplex-zinc-high-srusti",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/multiplex-zinc-high-srusti",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Follow the dose on the product label. Keep away from children and animals.",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-HERB-SENCOR",
+      "product_name": "Sencor Herbicide",
+      "brand": "Bayer",
+      "manufacturer": "Bayer",
+      "category": "herbicides",
+      "subcategory": "Selective herbicide",
+      "description": "Control of the weeds listed on its label in the listed crops.",
+      "crops": [
+        "Tomato",
+        "Potato",
+        "Soybean",
+        "Wheat"
+      ],
+      "intended_use": "Control of the weeds listed on its label in the listed crops.",
+      "nutrients": "",
+      "active_ingredient": "Metribuzin 70%",
+      "formulation": "Wettable powder (WP)",
+      "packs": [
+        {
+          "size": "100 gms",
+          "price_inr": 264,
+          "mrp_inr": 450,
+          "in_stock": false
+        },
+        {
+          "size": "500 gms",
+          "price_inr": 1498,
+          "mrp_inr": 2250,
+          "in_stock": false
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/sencor-file-770.jpg?v=1737431907",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/sencor",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/sencor",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 30 days.",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-HERB-LAUDIS",
+      "product_name": "Laudis Herbicide",
+      "brand": "Bayer",
+      "manufacturer": "Bayer",
+      "category": "herbicides",
+      "subcategory": "Post-emergence herbicide",
+      "description": "Control of broadleaf and grassy weeds in maize.",
+      "crops": [
+        "Corn / Maize"
+      ],
+      "intended_use": "Control of broadleaf and grassy weeds in maize.",
+      "nutrients": "",
+      "active_ingredient": "Tembotrione 34.4%",
+      "formulation": "Suspension concentrate (SC)",
+      "packs": [
+        {
+          "size": "57.5 ml",
+          "price_inr": 778,
+          "mrp_inr": 1120,
+          "in_stock": true
+        },
+        {
+          "size": "115 ml",
+          "price_inr": 1280,
+          "mrp_inr": 2220,
+          "in_stock": true
+        },
+        {
+          "size": "230 ml",
+          "price_inr": 2368,
+          "mrp_inr": 3980,
+          "in_stock": false
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/laudis-herbicide-file-3530.jpg?v=1737428341",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/laudis-herbicide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/laudis-herbicide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Toxic: wear gloves, mask and full clothing while mixing and spraying. Observe the label waiting period before harvest. Keep away from children, animals and water sources. Waiting period: 55 days.",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-ORG-ECODERMA",
+      "product_name": "Ecoderma Trichoderma Viride Bio Fungicide",
+      "brand": "Margo",
+      "manufacturer": "Margo",
+      "category": "organic",
+      "subcategory": "Bio-fungicide",
+      "description": "Biological control of seed rot and root rot.",
+      "crops": [
+        "Tomato",
+        "Grape",
+        "Orange",
+        "Chilli",
+        "Banana",
+        "Groundnut",
+        "Cotton",
+        "Rice"
+      ],
+      "intended_use": "Biological control of seed rot and root rot.",
+      "nutrients": "",
+      "active_ingredient": "Trichoderma viride",
+      "formulation": "",
+      "packs": [
+        {
+          "size": "1 kg",
+          "price_inr": 279,
+          "mrp_inr": 375,
+          "in_stock": false
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/ecoderma-trichoderma-viride-biopesticide-file-3181.webp?v=1737468193",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/ecoderma-trichoderma-viride-biopesticide",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/ecoderma-trichoderma-viride-biopesticide",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Follow the dose on the product label. Keep away from children and animals.",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-SEED-ABHILASH",
+      "product_name": "Abhilash Tomato Seeds",
+      "brand": "Seminis",
+      "manufacturer": "Seminis",
+      "category": "seeds",
+      "subcategory": "Hybrid tomato",
+      "description": "Hybrid tomato seed, ready 65–70 days after transplanting.",
+      "crops": [
+        "Tomato"
+      ],
+      "intended_use": "Hybrid tomato seed, ready 65–70 days after transplanting.",
+      "nutrients": "",
+      "active_ingredient": "",
+      "formulation": "",
+      "packs": [
+        {
+          "size": "10 gms",
+          "price_inr": 782,
+          "mrp_inr": 860,
+          "in_stock": true
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/abhilash-tomato-seeds-file-20022.jpg?v=1747131830",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/abhilash-tomato-seeds",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/abhilash-tomato-seeds",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Treated seed: do not use as food or feed.",
+      "label_targets": [],
+      "label_doses": {}
+    },
+    {
+      "product_id": "GEN-SOIL-BIOVITA",
+      "product_name": "Biovita Liquid Biofertilizer",
+      "brand": "PI Industries",
+      "manufacturer": "PI Industries",
+      "category": "soil_health",
+      "subcategory": "Seaweed extract",
+      "description": "Seaweed extract that supports plant growth.",
+      "crops": [
+        "Tomato",
+        "Soybean",
+        "Chilli",
+        "Rice",
+        "Cotton",
+        "Wheat"
+      ],
+      "intended_use": "Seaweed extract that supports plant growth.",
+      "nutrients": "Seaweed extract (Ascophyllum nodosum)",
+      "active_ingredient": "",
+      "formulation": "",
+      "packs": [
+        {
+          "size": "100 ml",
+          "price_inr": 152,
+          "mrp_inr": 184,
+          "in_stock": false
+        },
+        {
+          "size": "250 ml",
+          "price_inr": 281,
+          "mrp_inr": 390,
+          "in_stock": true
+        },
+        {
+          "size": "500 ml",
+          "price_inr": 465,
+          "mrp_inr": 755,
+          "in_stock": true
+        },
+        {
+          "size": "1 ltr",
+          "price_inr": 806,
+          "mrp_inr": 1426,
+          "in_stock": true
+        },
+        {
+          "size": "5 ltr",
+          "price_inr": 3686,
+          "mrp_inr": 6563,
+          "in_stock": false
+        }
+      ],
+      "price_note": "",
+      "image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/biovita-liquid-biofertilizer-file-20047.jpg?v=1772222413",
+      "seller": "BigHaat (online retailer)",
+      "source_url": "https://www.bighaat.com/products/biovita-liquid-biofertilizer",
+      "official_info_url": "",
+      "retailer_url": "https://www.bighaat.com/products/biovita-liquid-biofertilizer",
+      "verification_status": "verified",
+      "last_verified": "2026-12-18",
+      "warnings": "Follow the dose on the product label. Keep away from children and animals.",
       "label_targets": [],
       "label_doses": {}
     }

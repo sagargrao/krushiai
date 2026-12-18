@@ -1,6 +1,7 @@
 """Streamlit views for the KrishiAI Agri Store (store page + detection-page recommendations)."""
 from __future__ import annotations
 
+import re
 from html import escape
 
 import streamlit as st
@@ -14,10 +15,29 @@ def _price(T, value) -> str:
     return f"₹{value:,.0f}" if value is not None else T["store_price_unavailable"]
 
 
+def _pack_label(T, pack) -> str:
+    """Store price, MRP when higher, and availability when the store publishes it."""
+    text = _price(T, pack["price_inr"])
+    if pack["price_inr"] and pack["mrp_inr"] and pack["mrp_inr"] > pack["price_inr"]:
+        text += f" ({T['store_mrp']} {_price(T, pack['mrp_inr'])})"
+    if pack["in_stock"] is not None:
+        text += f" · {T['store_in_stock'] if pack['in_stock'] else T['store_out_of_stock']}"
+    return text
+
+
 def _badge(T, product) -> str:
-    if product["verification_status"] == "verified":
-        return f'<span class="status-pill status-healthy">✅ {T["store_verified"]} · {escape(product.get("last_verified", ""))}</span>'
-    return f'<span class="status-pill status-uncertain">⚠️ {T["store_illustrative"]}</span>'
+    return f'<span class="status-pill status-healthy">✅ {T["store_verified"]} · {escape(product.get("last_verified", ""))}</span>'
+
+
+def _buy_link(T, product, target=st):
+    if product["retailer_url"]:
+        target.link_button(f"🛒 {T['store_buy_retailer']}", product["retailer_url"], use_container_width=True)
+    else:
+        _search_link(T, re.split(r"[(–]", product["product_name"])[0].strip(), target)
+
+
+def _search_link(T, term: str, target=st):
+    target.link_button(f"🔎 {T['store_search_bighaat']}: {term}", store.search_url(term), use_container_width=True)
 
 
 def _image(T, product):
@@ -31,10 +51,7 @@ def _image(T, product):
 
 def _links(T, product):
     c1, c2 = st.columns(2)
-    if product["retailer_url"]:
-        c1.link_button(f"🛒 {T['store_buy_retailer']}", product["retailer_url"], use_container_width=True)
-    else:
-        c1.caption(T["store_no_retailer"])
+    _buy_link(T, product, c1)
     if product["official_info_url"]:
         c2.link_button(f"ℹ️ {T['store_official_info']}", product["official_info_url"], use_container_width=True)
 
@@ -49,19 +66,20 @@ def _card(T, product, prefix: str):
             f'<p style="margin:0.35rem 0">{escape(product.get("description", ""))}</p>'
             f'<p class="muted" style="margin:0;font-size:0.85rem">🌱 {escape(", ".join(product["crops"]) or "—")}</p>',
             unsafe_allow_html=True)
-        sizes = [p["size"] for p in product["packs"]]
-        size = st.selectbox(T["store_pack"], sizes, key=f"{prefix}_pack_{product['product_id']}",
-                            format_func=lambda s: f"{s} — {_price(T, next(p['price_inr'] for p in product['packs'] if p['size'] == s))}")
+        packs = {p["size"]: p for p in product["packs"]}
+        size = st.selectbox(T["store_pack"], list(packs), key=f"{prefix}_pack_{product['product_id']}",
+                            format_func=lambda s: f"{s} — {_pack_label(T, packs[s])}")
         b1, b2 = st.columns(2)
         if b1.button(T["store_view"], key=f"{prefix}_view_{product['product_id']}", use_container_width=True):
             ss.store_product = product["product_id"]
             st.rerun()
         if b2.button(f"➕ {T['store_add']}", key=f"{prefix}_add_{product['product_id']}", type="primary",
-                     use_container_width=True):
+                     use_container_width=True, disabled=packs[size]["in_stock"] is False):
             if store.cart_add(ss.cart, product, size):
                 st.toast(T["store_added"])
             else:
                 st.toast(T["store_price_unavailable"])
+        _buy_link(T, product)
 
 
 def _grid(T, products, prefix, cols=3):
@@ -102,7 +120,7 @@ def _details(T, product):
                 st.markdown(f"**{label}:** {escape(str(value))}")
         st.markdown(f"**{T['store_packs_prices']}:**")
         for pack in product["packs"]:
-            st.markdown(f"- {escape(pack['size'])}: **{_price(T, pack['price_inr'])}**")
+            st.markdown(f"- {escape(pack['size'])}: **{_pack_label(T, pack)}**")
         if product.get("price_note"):
             st.caption(escape(product["price_note"]))
         if product.get("warnings"):
@@ -112,8 +130,9 @@ def _details(T, product):
         if product["source_url"]:
             st.caption(f"{T['store_source']}: {product['source_url']}")
         _links(T, product)
-        size = st.selectbox(T["store_pack"], [p["size"] for p in product["packs"]], key="detail_pack")
-        if st.button(f"➕ {T['store_add']}", key="detail_add", type="primary"):
+        packs = {p["size"]: p for p in product["packs"]}
+        size = st.selectbox(T["store_pack"], list(packs), key="detail_pack")
+        if st.button(f"➕ {T['store_add']}", key="detail_add", type="primary", disabled=packs[size]["in_stock"] is False):
             st.toast(T["store_added"] if store.cart_add(ss.cart, product, size) else T["store_price_unavailable"])
 
 
@@ -149,8 +168,7 @@ def render_store(T: dict) -> None:
     ss = st.session_state
     ss.setdefault("cart", {})
     ss.setdefault("store_product", None)
-    data = store.load_store()
-    everything = data["genuine"] + data["demo"]
+    products = store.load_catalogue()
 
     count = store.cart_count(ss.cart)
     st.markdown(
@@ -160,7 +178,7 @@ def render_store(T: dict) -> None:
         unsafe_allow_html=True)
     st.caption(T["store_disclaimer"])
 
-    selected = store.find(everything, ss.store_product) if ss.store_product else None
+    selected = store.find(products, ss.store_product) if ss.store_product else None
     if selected:
         _details(T, selected)
         return
@@ -172,33 +190,28 @@ def render_store(T: dict) -> None:
         cat_options = [None] + store.CATEGORIES
         category = f2.selectbox(T["store_category"], cat_options, key="store_cat",
                                 format_func=lambda c: T["store_all"] if c is None else
-                                f"{T['store_cat_' + c]} ({sum(p['category'] == c for p in everything)})")
-        crops = sorted({c for p in everything for c in p["crops"]})
+                                f"{T['store_cat_' + c]} ({sum(p['category'] == c for p in products)})")
+        crops = sorted({c for p in products for c in p["crops"]})
         crop = f3.selectbox(T["store_crops"], [None] + crops, key="store_crop",
                             format_func=lambda c: T["store_all"] if c is None else c)
         sort = f4.selectbox(T["store_sort"], store.SORTS, key="store_sort", format_func=lambda s: T["store_sort_" + s])
 
-        genuine = store.search(data["genuine"], query, category, crop, sort)
-        demo = store.search(data["demo"], query, category, crop, sort)
-        st.markdown(f"### ✅ {T['store_genuine_title']} ({len(genuine)})")
-        if genuine:
-            _grid(T, genuine, "g")
+        found = store.search(products, query, category, crop, sort)
+        st.markdown(f"### ✅ {T['store_genuine_title']} ({len(found)})")
+        if found:
+            _grid(T, found, "g")
         else:
             st.info(T["store_no_results"])
-        st.markdown(f"### ⚠️ {T['store_demo_title']} ({len(demo)})")
-        st.caption(T["store_demo_note"])
-        if demo:
-            _grid(T, demo, "d")
-        else:
-            st.info(T["store_no_results"])
+        if query.strip():
+            _search_link(T, query.strip())
     with tab_cart:
-        _cart(T, everything)
+        _cart(T, products)
 
 
 def render_recommendations(T: dict, crop: str, raw_class: str) -> None:
     """'Recommended Products for Your Crop' block on the detection result page."""
     st.markdown(f"### 🛍️ {T['store_rec_title']}")
-    groups = store.recommend(store.load_store()["genuine"], crop, raw_class)
+    groups = store.recommend(store.load_catalogue(), crop, raw_class)
     if not any(groups.values()):
         st.info(T["store_rec_none"])
         return
@@ -207,15 +220,26 @@ def render_recommendations(T: dict, crop: str, raw_class: str) -> None:
         if products and name != "disease_management":  # shown in the treatment section above
             st.markdown(f"#### {T['store_rec_' + name]}")
             for p in products:
-                price = _price(T, store.min_price(p))
-                st.markdown(f"- **{escape(p['product_name'])}** ({escape(p['brand'])}) — {T['store_from']} {price}")
+                c1, c2, c3 = st.columns([0.5, 2, 1.3], vertical_alignment="center")
+                if p["image_url"]:
+                    c1.image(p["image_url"], use_container_width=True)
+                best = min(p["packs"], key=lambda k: (k["in_stock"] is False, k["price_inr"] or float("inf")))
+                c2.markdown(f"**{escape(p['product_name'])}** ({escape(p['brand'])}) — {escape(best['size'])}: {_pack_label(T, best)}")
+                _buy_link(T, p, c3)
 
 
 def render_treatment_products(T: dict, crop: str, raw_class: str) -> None:
-    """Genuine products whose label lists this exact crop + disease, with label dose and tank calculator."""
-    products = store.recommend(store.load_store()["genuine"], crop, raw_class)["disease_management"]
+    """Products whose label lists this exact crop + disease, with label dose and tank calculator.
+
+    Without a label match the farmer gets a BigHaat search link, not a guessed product.
+    """
+    products = store.recommend(store.load_catalogue(), crop, raw_class)["disease_management"]
     if not products:
         st.info(T["no_verified_product"])
+        term = store.disease_search_term(raw_class)
+        if term:
+            st.caption(T["store_search_note"])
+            _search_link(T, term)
         return
     st.caption(T["store_treat_note"])
     for product in products:
@@ -229,7 +253,7 @@ def render_treatment_products(T: dict, crop: str, raw_class: str) -> None:
                             unsafe_allow_html=True)
                 st.markdown(f"**{T['store_active']}:** {escape(product.get('active_ingredient', ''))}  \n"
                             f"**{T['store_packs_prices']}:** "
-                            + ", ".join(f"{escape(p['size'])} {_price(T, p['price_inr'])}" for p in product["packs"]))
+                            + ", ".join(f"{escape(p['size'])} {_pack_label(T, p)}" for p in product["packs"]))
                 dose = product.get("label_doses", {}).get(raw_class, {})
                 if dose.get("text"):
                     st.markdown(f"**{T['store_label_dose']}:** {escape(dose['text'])}")
@@ -247,4 +271,4 @@ def render_treatment_products(T: dict, crop: str, raw_class: str) -> None:
                     st.warning(T["dosage_unverified"])
             else:
                 st.caption(T["store_dose_range"] if dose.get("text") else T["dosage_unverified"])
-            st.caption(f"{T['store_source']}: {product['source_url']} · {escape(product.get('price_note', ''))}")
+            st.caption(f"{T['store_source']}: {product['source_url']}")
